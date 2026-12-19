@@ -4,6 +4,7 @@ import { synchroniserCatalogue } from './catalogue/catalogue'
 import { synchroniserAssociations } from './catalogue/associations'
 import { synchroniserRavageurs } from './catalogue/ravageurs'
 import { completerNiveaux, positionnerNiveaux } from './plan/vue'
+import { protectStorage, protectStorageAtStart } from './storage'
 
 const AppContext = createContext(null)
 
@@ -48,7 +49,10 @@ export function AppProvider({ children }) {
       await synchroniserRavageurs(db)
       const done = await getSetting('wizardDone')
       setWizardDone(!!done)
-      if (done) await reloadTerrain()
+      if (done) {
+        await reloadTerrain()
+        protectStorageAtStart() // not awaited: the browser may be asking the user
+      }
     }
     init()
   }, [])
@@ -101,6 +105,7 @@ export function AppProvider({ children }) {
     // L'assistant de départ est la première étape du parcours de création (F1.12)
     setPage('creation')
     setWizardDone(true)
+    protectStorage() // there is now a garden to keep; not awaited, as at start-up
   }
 
   // Après un import : tout relire depuis la base (le fichier peut ne pas avoir fini

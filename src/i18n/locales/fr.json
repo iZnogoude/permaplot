@@ -2016,6 +2016,13 @@
       "journal_other": "{{count}} entrées de journal",
       "semences_one": "{{count}} lot de semences",
       "semences_other": "{{count}} lots de semences"
+    },
+    "storage": {
+      "title": "Protection du stockage",
+      "protected": "Protégé : le navigateur n'effacera pas votre potager de lui-même, même s'il manque de place. Vider les données du navigateur l'efface toujours : gardez des sauvegardes.",
+      "unprotected": "Non protégé : si l'appareil manque de place, le navigateur peut effacer votre potager.",
+      "refused": "Le navigateur n'a pas accepté pour l'instant. Installer l'application ou l'ajouter aux favoris peut l'y aider. En attendant, téléchargez des sauvegardes régulièrement.",
+      "ask": "Demander la protection"
     }
   },
   "about": {

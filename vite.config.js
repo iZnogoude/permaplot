@@ -24,6 +24,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     setupFiles: ['./src/test/setup.js'],
+    testTimeout: 15000, // whole pages checked with axe: close to the default 5 s on a busy machine
   },
   plugins: [
     react(),
