@@ -9,10 +9,11 @@ import { lireCulture, lireDistanceVoisinage } from '../../cultures'
 import { GROUPES_ROTATION } from '../../catalogue/format'
 import { alerteRotation, familleDe, historiqueRotation, lireCycle } from '../../rotation'
 import { compareText, formatDay, formatTyped } from '../../i18n/format'
+import { familyName, plantName } from '../../i18n/sheets'
 
 // ─── Onglet Cultures d'une planche (CDC F1.1, F1.4 ; #12) ────────────────────
 
-const parNom = (a, b) => compareText(a.nom, b.nom)
+const parNom = (a, b) => compareText(plantName(a), plantName(b))
 
 const SAISIE_VIDE = () => ({
   planteId: '', saison: String(new Date().getFullYear()),
@@ -43,8 +44,7 @@ function Alertes({ alertes, nomPlante, role }) {
               {voisine ? t('associations.neighbourBed', { bed: planche.nom || t('plan.bed') }) : t('associations.sameBed')}
             </p>
             <p><span className={`niveau-badge niveau-${a.niveau ?? 'non-source'}`} title={niveau.sens}>{niveau.libelle}</span></p>
-            {/* Textes des associations : fiches encore en français */}
-            <p lang="fr">{formulation(a)}</p>
+            <p>{formulation(a)}</p>
             <p className="muted">{t('associations.mechanism', { mechanism: a.mecanisme ? MECANISMES[a.mecanisme] : t('associations.mechanismUnknown') })}</p>
             {source && <p className="muted">{t('common.source', { name: source.court })}</p>}
           </div>
@@ -58,7 +58,7 @@ function AlerteRotation({ alerte, nomPlante, cycle, role }) {
   const { t } = useTranslation()
   if (!alerte) return null
   const source = sourceDe('rhs-rotation')
-  const revient = alerte.famille ?? t('rotation.group', { group: GROUPES_ROTATION[alerte.groupe] })
+  const revient = alerte.famille ? familyName(alerte.famille) : t('rotation.group', { group: GROUPES_ROTATION[alerte.groupe] })
   return (
     <div className="alertes-association" role={role}>
       <div className="alerte-association">
@@ -82,7 +82,8 @@ function Historique({ historique, plantes, nomPlante }) {
   const familles = ids => {
     const groupes = new Map()
     for (const id of ids) {
-      const f = familleDe(plantes.get(id)) ?? t('crops.unknownFamily')
+      const nomFamille = familleDe(plantes.get(id))
+      const f = nomFamille ? familyName(nomFamille) : t('crops.unknownFamily')
       groupes.set(f, [...(groupes.get(f) ?? []), nomPlante(id)])
     }
     return [...groupes].map(([f, noms]) => `${f} (${noms.join(', ')})`).join(t('common.separator'))
@@ -116,7 +117,7 @@ export default function CulturesPlanche({ planche, planches }) {
   if (!donnees) return <p className="editor-hint">{t('common.loading')}</p>
   const { cultures, plantes, associations, distanceCm, journal, cycle } = donnees
   const parId = new Map(plantes.map(p => [p.id, p]))
-  const nomPlante = id => parId.get(id)?.nom ?? t('crops.deletedPlant')
+  const nomPlante = id => plantName(parId.get(id) ?? { nom: t('crops.deletedPlant') })
   const ici = cultures.filter(c => c.plancheId === planche.id)
     .sort((a, b) => b.saison - a.saison || compareText(nomPlante(a.planteId), nomPlante(b.planteId)))
   const alertesDe = (planteId, saison) => alertesAssociation({
@@ -189,7 +190,7 @@ export default function CulturesPlanche({ planche, planches }) {
           <select {...champ('planteId')}>
             <option value="">{t('crops.choose')}</option>
             {plantes.filter(p => !p.retiree || String(p.id) === saisie.planteId).sort(parNom)
-              .map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
+              .map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)}
           </select>
         </label>
         <label>{t('crops.season')}<input inputMode="numeric" {...champ('saison')} /></label>

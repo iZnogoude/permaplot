@@ -1,21 +1,22 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { db } from '../../db/database'
 import { sourceDe, NIVEAUX, NIVEAU_NON_SOURCE } from '../../catalogue/catalogue'
 import { compareText } from '../../i18n/format'
+import { companionText, plantName } from '../../i18n/sheets'
 import { NewTabLink } from '../ExternalLink'
-import { MECANISMES, RELATIONS, formulation, trierAssociations } from '../../catalogue/associations'
+import { MECANISMES, RELATIONS, formulation, minuscule, trierAssociations } from '../../catalogue/associations'
 
 // ─── Onglet Associations : consultation filtrable par plante (CDC F1.4, #10) ───
 // Chaque association montre sa relation, son niveau de preuve, son mécanisme et sa
 // source. Une tradition est toujours formulée comme telle (voir `formulation`).
 
-const parNom = (a, b) => compareText(a.nom, b.nom)
+const parNom = (a, b) => compareText(plantName(a), plantName(b))
 const RELATIONS_ANCIENNES = { bonne: 'favorable', mauvaise: 'defavorable' }
 
 function noms(ids, parId, ancien, t) {
-  const liste = (ids ?? []).map(id => parId.get(id)?.nom).filter(Boolean)
+  const liste = (ids ?? []).map(id => parId.get(id)).filter(Boolean).map(plantName)
   if (!liste.length && ancien) liste.push(ancien)
   return liste.join(', ') || t('associations.deletedPlant')
 }
@@ -32,14 +33,13 @@ function FicheAssociation({ a, parId }) {
         {relation && <span className={`relation-badge relation-${relation}`}>{RELATIONS[relation]}</span>}
         <span data-testid="niveau" className={`niveau-badge niveau-${a.niveau ?? 'non-source'}`} title={niveau.sens}>{niveau.libelle}</span>
       </p>
-      {/* what the sheets say is still in French */}
-      <p lang="fr">{formulation(a)}</p>
-      {a.constat && <p className="small"><Trans i18nKey="associations.finding" values={{ text: a.constat }} components={{ text: <span lang="fr" /> }} /></p>}
-      {a.mythe && <p className="small warn-text"><Trans i18nKey="associations.myth" values={{ text: a.mythe.charAt(0).toLowerCase() + a.mythe.slice(1) }} components={{ text: <span lang="fr" /> }} /></p>}
+      <p>{formulation(a)}</p>
+      {a.constat && <p className="small">{t('associations.finding', { text: companionText(a, 'constat') })}</p>}
+      {a.mythe && <p className="small warn-text">{t('associations.myth', { text: minuscule(companionText(a, 'mythe')) })}</p>}
       {a.niveau && (
         <p className="small muted">{t('associations.mechanism', { mechanism: a.mecanisme ? MECANISMES[a.mecanisme] : t('associations.mechanismUnknown') })}</p>
       )}
-      {a.note && <p className="small muted" lang="fr">{a.note}</p>}
+      {a.note && <p className="small muted">{companionText(a, 'note')}</p>}
       {source && (
         <p className="small muted">
           {t('common.source', { name: source.court + (source.annee && !source.court.includes(source.annee) ? `, ${source.annee}` : '') })} —{' '}
@@ -75,12 +75,12 @@ export default function TabAssociations() {
         <label>{t('associations.filter')}
           <select value={planteId} onChange={e => setPlanteId(e.target.value)}>
             <option value="">{t('associations.all')}</option>
-            {options.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
+            {options.map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)}
           </select>
         </label>
       </div>
       <p className="small" role="status">
-        {choisie ? t('associations.countFor', { count: n, plant: choisie.nom }) : t('associations.count', { count: n })}
+        {choisie ? t('associations.countFor', { count: n, plant: plantName(choisie) }) : t('associations.count', { count: n })}
       </p>
       <div className="liste-associations">
         {visibles.map(a => <FicheAssociation key={a.id} a={a} parId={parId} />)}

@@ -1,0 +1,242 @@
+{
+  "families": {
+    "Amaranthacées": "Amaranthaceae",
+    "Amaryllidacées (ex-Alliacées)": "Amaryllidaceae (formerly Alliaceae)",
+    "Apiacées": "Apiaceae",
+    "Astéracées": "Asteraceae",
+    "Boraginacées": "Boraginaceae",
+    "Brassicacées": "Brassicaceae",
+    "Cucurbitacées": "Cucurbitaceae",
+    "Fabacées": "Fabaceae",
+    "Lamiacées": "Lamiaceae",
+    "Poacées": "Poaceae",
+    "Rosacées": "Rosaceae",
+    "Solanacées": "Solanaceae",
+    "Tropaéolacées": "Tropaeolaceae"
+  },
+  "plants": {
+    "betterave": {
+      "name": "Beetroot",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "brocoli": {
+      "name": "Broccoli",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "chou": {
+      "name": "Cabbage",
+      "notes": {
+        "germination": "Optimum range illegible in the source (misprint).",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "chou-de-bruxelles": {
+      "name": "Brussels sprouts",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "chou-fleur": {
+      "name": "Cauliflower",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "chou-frise": {
+      "name": "Curly kale"
+    },
+    "chou-rave": {
+      "name": "Kohlrabi"
+    },
+    "carotte": {
+      "name": "Carrot",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "celeri": {
+      "name": "Celery",
+      "notes": {
+        "germination": "Diffuse light; nights 5 to 8 °C cooler than days.",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "epinard": {
+      "name": "Spinach",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "laitue": {
+      "name": "Lettuce (leaf)",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "navet": {
+      "name": "Turnip",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "oignon": {
+      "name": "Onion (from seed)",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "oignon-bulbilles": {
+      "name": "Onion (from sets)",
+      "notes": {
+        "miseEnPlace": "CSU rule for hardy vegetables (no specific date in the source).",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "oignon-blanc": {
+      "name": "Spring onion",
+      "notes": {
+        "miseEnPlace": "CSU rule for hardy vegetables (no specific date in the source).",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "panais": {
+      "name": "Parsnip"
+    },
+    "persil": {
+      "name": "Parsley"
+    },
+    "poireau": {
+      "name": "Leek",
+      "notes": {
+        "frileuse": "Missing from the CSU hardiness lists; classed with cool-season crops in its table."
+      }
+    },
+    "pois": {
+      "name": "Pea",
+      "notes": {
+        "espacementCm": "or 8 cm × 20 cm",
+        "kc": "Kc mid 1.20 if grown up tall supports (1.5 to 2 m)."
+      }
+    },
+    "pomme-de-terre": {
+      "name": "Potato",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table. Kc end ≈ 0.40 for a long-season variety whose foliage is killed off."
+      }
+    },
+    "radis": {
+      "name": "Radish",
+      "notes": {
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "blette": {
+      "name": "Swiss chard"
+    },
+    "aubergine": {
+      "name": "Aubergine (eggplant)",
+      "notes": {
+        "semisAbri": "CSU: 6 to 9 week old transplants.",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "basilic": {
+      "name": "Basil"
+    },
+    "concombre": {
+      "name": "Cucumber",
+      "notes": {
+        "semisAbri": "CSU: transplants no more than 2 to 3 weeks old.",
+        "espacementCm": "on supports; 61 to 91 cm on the ground",
+        "kc": "Kc mid 1.15 if grown up tall supports (1.5 to 2 m)."
+      }
+    },
+    "courge-hiver": {
+      "name": "Winter squash, pumpkin",
+      "notes": {
+        "semisAbri": "CSU: transplants no more than 2 to 3 weeks old.",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "courgette": {
+      "name": "Courgette (zucchini), summer squash",
+      "notes": {
+        "semisAbri": "CSU: transplants no more than 2 to 3 weeks old.",
+        "kc": "Kc ini: group value in the FAO table."
+      }
+    },
+    "haricot-vert": {
+      "name": "French bean (green bean)",
+      "notes": {
+        "espacementCm": "or 10 cm × 30 cm",
+        "kc": "Kc mid 1.15 for climbing beans (1.5 to 2 m)."
+      }
+    },
+    "mais-doux": {
+      "name": "Sweetcorn",
+      "notes": {
+        "espacementCm": "within the row, rows 76 cm apart (or 23 cm × 91 cm)",
+        "kc": "Kc ini: value of the cereal group. Kc end for a crop picked fresh."
+      }
+    },
+    "melon": {
+      "name": "Melon",
+      "notes": {
+        "semisAbri": "CSU: transplants no more than 2 to 3 weeks old.",
+        "kc": "FAO \"sweet melons\" row; Kc ini: group value."
+      }
+    },
+    "pasteque": {
+      "name": "Watermelon",
+      "notes": {
+        "miseEnPlace": "CSU rule for very tender vegetables; transplants no more than 2 to 3 weeks old."
+      }
+    },
+    "poivron": {
+      "name": "Sweet pepper",
+      "notes": {
+        "semisAbri": "CSU: 6 to 8 week old transplants.",
+        "kc": "Kc ini: group value. Kc mid 1.15 if grown up tall supports."
+      }
+    },
+    "tomate": {
+      "name": "Tomato",
+      "notes": {
+        "semisAbri": "CSU: 5 to 7 week old transplants.",
+        "espacementCm": "on supports",
+        "kc": "Kc ini: group value. Kc mid 1.20 if grown up tall supports."
+      }
+    },
+    "oeillet-d-inde": {
+      "name": "French marigold",
+      "notes": {
+        "nomScientifique": "GBIF lists it as a synonym of Tagetes erecta; studies on nematodes tell the two apart (T. patula is more effective): the name used in the studies is kept."
+      }
+    },
+    "trefle": {
+      "name": "Clover"
+    },
+    "bleuet": {
+      "name": "Cornflower"
+    },
+    "capucine": {
+      "name": "Nasturtium"
+    },
+    "bourrache": {
+      "name": "Borage"
+    },
+    "sauge": {
+      "name": "Sage"
+    },
+    "romarin": {
+      "name": "Rosemary"
+    },
+    "fraisier": {
+      "name": "Strawberry"
+    }
+  }
+}

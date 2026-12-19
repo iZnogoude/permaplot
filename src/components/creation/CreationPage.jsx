@@ -9,6 +9,7 @@ import { TYPES_SECTEUR } from '../../zones'
 import { formaterPlage } from '../../catalogue/materiel'
 import { Cite } from '../sol/ConseilSol'
 import { formatNumber, formatRange } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Assistant de création d'un potager (CDC F1.12, #24) ─────────────────────
 // Un parcours dans l'ordre de la conception permacole. Chaque étape lit son état dans les
@@ -48,7 +49,7 @@ function Plants({ planches, cultures, plantes, saison, ouvrir }) {
         {lignes.map(({ planche, culture, plante, plants, manque }) => (
           <tr key={culture.id}>
             <th scope="row"><button type="button" className="btn-lien" onClick={() => ouvrir(planche)}>{planche.nom}</button></th>
-            <td>{plante?.nom ?? t('common.removedPlant')}</td>
+            <td>{plante ? plantName(plante) : t('common.removedPlant')}</td>
             <td>{plants ? <strong>{formatRange(plants)}</strong> : t('common.notProvided')}</td>
             <td className="small">
               {plants

@@ -13,7 +13,9 @@ import ASSOCIATIONS from '../data/associations.json'
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
 import { planchesVoisines } from '../cultures.js'
+import i18n from '../i18n/index.js'
 import { labels } from '../i18n/labels.js'
+import { companionText } from '../i18n/sheets/index.js'
 
 /** Mécanismes du CDC (F1.4), plus l'action sur les nématodes du sol. */
 export const MECANISMES = labels('associations.mechanisms',
@@ -67,7 +69,7 @@ export function associationsLivrees() {
 }
 
 // ─── formulation ─────────────────────────────────────────────────────────────
-const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1)
+export const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1)
 
 /**
  * La phrase à afficher. Une tradition n'est jamais énoncée comme un fait : elle est
@@ -75,10 +77,11 @@ const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1)
  * source est donnée comme non sourcée.
  */
 export function formulation(a) {
-  if (!a.niveau) return `Non sourcé : ${minuscule(a.raison || 'association sans explication.')}`
-  if (a.niveau === 'tradition') return `Selon la tradition (non démontré) : ${minuscule(a.affirmation)}`
-  if (a.niveau === 'mythe') return `Mythe : ${minuscule(a.affirmation)}`
-  return a.affirmation
+  if (!a.niveau) return i18n.t('associations.unsourced', { text: minuscule(a.raison || i18n.t('associations.noExplanation')) })
+  const texte = companionText(a, 'affirmation')
+  if (a.niveau === 'tradition') return i18n.t('associations.tradition', { text: minuscule(texte) })
+  if (a.niveau === 'mythe') return i18n.t('associations.myth', { text: minuscule(texte) })
+  return texte
 }
 
 const rang = a => (a.niveau ? ORDRE_NIVEAUX.indexOf(a.niveau) : ORDRE_NIVEAUX.length)

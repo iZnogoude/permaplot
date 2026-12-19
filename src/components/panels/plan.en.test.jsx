@@ -33,7 +33,7 @@ beforeEach(async () => {
   ])
   const potatoes = { famille: { valeur: 'Solanaceae' }, groupeRotation: { valeur: 'solanacees' } }
   await db.plantes.bulkAdd([{ id: 1, nom: 'Tomato', ...potatoes }, { id: 2, nom: 'Potato', ...potatoes }, { id: 3, nom: 'Fennel' }])
-  await db.associations.add({ relation: 'defavorable', mecanisme: 'allelopathie', niveau: 'tradition', affirmation: 'Le fenouil gêne la tomate.', source: 'rhs-rotation', plantes1Ids: [1], plantes2Ids: [3], planteIds: [1, 3] })
+  await db.associations.add({ relation: 'defavorable', mecanisme: 'allelopathie', niveau: 'tradition', affirmation: 'Fennel hampers tomatoes.', source: 'rhs-rotation', plantes1Ids: [1], plantes2Ids: [3], planteIds: [1, 3] })
   await db.cultures.bulkAdd([
     { plancheId: 1, planteId: 2, saison: year - 1 }, { plancheId: 1, planteId: 3, saison: year },
     { plancheId: 1, planteId: 1, saison: year, dateSemis: `${year}-03-05`, quantite: 1, surfaceM2: 1.5 },
@@ -74,7 +74,7 @@ describe('right panel in English', () => {
     expect(panel.textContent).toContain(`sown on 05/03/${year} · 1 plant · 1.5 m²`)
     expect(panel.textContent).toContain(`Back too soon: Solanaceae already in this bed in ${year - 1} (Potato).`)
     expect(panel.textContent).toContain(`${year - 1}: Solanaceae (Potato)`)
-    expect(within(panel).getAllByText(/Le fenouil gêne/i)[0].lang).toBe('fr')
+    expect(panel.textContent).toContain('According to tradition (not proven): fennel hampers tomatoes.')
     await check()
     await u.click(screen.getByRole('button', { name: 'Add crop' }))
     expect(screen.getByRole('alert').textContent).toBe('Plant: choose a plant.')

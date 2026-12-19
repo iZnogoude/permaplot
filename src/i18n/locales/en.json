@@ -517,8 +517,8 @@
     "none": "No companion planting data for this plant.",
     "with": "with",
     "deletedPlant": "deleted plant",
-    "finding": "What the source shows: <text>{{text}}</text>",
-    "myth": "Myth: <text>{{text}}</text>",
+    "finding": "What the source shows: {{text}}",
+    "myth": "Myth: {{text}}",
     "relations": {
       "favorable": "Good",
       "defavorable": "Bad",
@@ -527,7 +527,10 @@
     "count_one": "{{count}} combination",
     "count_other": "{{count}} combinations",
     "countFor_one": "{{count}} combination for {{plant}}",
-    "countFor_other": "{{count}} combinations for {{plant}}"
+    "countFor_other": "{{count}} combinations for {{plant}}",
+    "unsourced": "No source: {{text}}",
+    "noExplanation": "no explanation given.",
+    "tradition": "According to tradition (not proven): {{text}}"
   },
   "rotation": {
     "tooSoon": "<strong>Back too soon</strong>: {{what}} already in this bed in {{year}} ({{plants}}).",
