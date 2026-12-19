@@ -1,14 +1,14 @@
-## Quoi et pourquoi
+## What and why
 
-<!-- Une pull request = un sujet. Liez l'issue : « corrige #N ». -->
+<!-- One pull request = one topic. Link the issue: "fixes #N". -->
 
-## Comment c'est vérifié
+## How it was checked
 
-<!-- Ce que vous avez testé dans l'application, commandes lancées. -->
+<!-- What you tested in the app, commands you ran. -->
 
-## Points de contrôle
+## Checklist
 
-- [ ] `npm run build` passe
-- [ ] Aucune donnée envoyée hors du navigateur sans action de l'utilisateur
-- [ ] Si le schéma de données change : nouvelle version Dexie avec migration
-- [ ] Interface et textes en français
+- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [ ] No data leaves the browser without the user's action
+- [ ] If the data schema changes: new Dexie version with its migration
+- [ ] New code and documentation in English; interface text in French for now

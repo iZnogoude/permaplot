@@ -1,19 +1,57 @@
-# Contribuer à Potager Manager
+# Contributing to Permaplot
 
-Merci de votre intérêt ! Jardinier, développeur ou les deux : toute aide compte, et les
-questions dans les issues sont les bienvenues.
+Thank you for your interest! Whether you garden, write code or both, every bit of help
+counts, and questions are welcome in the issues, **in English or French**.
 
-## Par où commencer
+## Where to start
 
-- Le [cahier des charges](docs/cdc.md) décrit ce que l'application doit devenir, les
-  défauts connus et l'ordre des chantiers.
-- Les issues étiquetées `bon premier ticket` sont un bon point d'entrée.
-- Pas besoin de coder pour aider : signaler un bug, proposer une amélioration, corriger
-  une donnée de plante ou une association, relire la documentation.
+- The [requirements document](docs/cdc.md) (in French) describes what the app should
+  become, the known defects and the order of work. Requirements are numbered (F1.3, F2.5…)
+  and the code refers to those numbers. If you don't read French, ask in an issue.
+- Issues labelled `good first issue` are a good entry point.
+- You don't need to code to help: report a bug, suggest an improvement, correct plant data
+  or a companion planting entry, or proofread the documentation.
 
-## Installer le projet
+## Language
 
-Prérequis : Node.js 22 (22.12 ou plus récent), Git.
+The project started in French and is moving to English step by step.
+
+- **New code, comments, commit messages and documentation: in English.** Existing French
+  code is translated when someone works on it; please don't open a pull request that only
+  renames things.
+- **Interface text: in French for now.** Until the app is multilingual, keep new text
+  consistent with the screens around it. If you don't write French, put the English text in
+  the pull request and we will translate it.
+- **Keep these names in French**: database tables and fields, the keys used in
+  `src/data/*.json`, and the `potager-manager` identifier in backup files. Changing them
+  would break existing gardens and backups.
+
+Words you will meet often in the code:
+
+| French | English |
+|---|---|
+| `planche` | garden bed |
+| `niveau` | level, terrace |
+| `cuve` | water tank |
+| `arbre` | tree |
+| `poulailler` | chicken coop |
+| `arrosage` | watering |
+| `culture` | crop (a plant in a bed for a season) |
+| `semis` | sowing |
+| `récolte` | harvest |
+| `semences` | seeds |
+| `gel`, `gelée` | frost |
+| `sol` | soil |
+| `ravageur` | pest |
+| `fruitier` | fruit tree |
+| `engrais vert` | green manure |
+| `sauvegarde` | backup |
+| `jardinier` | gardener (the user) |
+| `cle` | key, stable identifier |
+
+## Set up the project
+
+You need Node.js 22 (22.12 or later) and Git.
 
 ```bash
 git clone https://github.com/iZnogoude/permaplot.git
@@ -22,92 +60,94 @@ npm ci
 npm run dev
 ```
 
-## Façon de travailler
+## How we work
 
-1. Ouvrez ou choisissez une issue avant de commencer, pour éviter de faire deux fois
-   le même travail.
-2. Créez une branche depuis `main` : `feat/export-json`, `fix/pression-cuve`…
-3. Une pull request = un seul sujet. Remplissez le modèle proposé.
-4. La CI doit passer : `npm ci`, `npm run lint`, `npm test`, `npm run build`, puis
-   les contrôles `npm run verifier:confidentialite` et `npm run verifier:licences`. Une
-   pull request dont l'un de ces contrôles échoue ne doit pas être fusionnée.
+1. Open or pick an issue before you start, so that nobody does the same work twice.
+2. Create a branch from `main`: `feat/json-export`, `fix/tank-pressure`…
+3. One pull request covers one topic. Fill in the template.
+4. CI must pass: `npm ci`, `npm run lint`, `npm test`, `npm run build`, then the
+   `npm run verifier:confidentialite` (privacy) and `npm run verifier:licences` (licences)
+   checks. A pull request that fails any of them must not be merged.
 
-## Tests et lint
+## Tests and lint
 
 ```bash
-npm test            # lance les tests une fois (Vitest)
-npm run test:watch  # relance les tests à chaque modification
+npm test            # runs the tests once (Vitest)
+npm run test:watch  # reruns the tests on every change
 npm run lint        # ESLint (React, hooks)
 ```
 
-- Les tests vivent à côté du code (`*.test.js`). Une base IndexedDB simulée
-  (`fake-indexeddb`, chargée par `src/test/setup.js`) est disponible : le code qui
-  utilise Dexie se teste sans navigateur. Videz les tables au début de chaque test.
-- Le lint garde 33 avertissements hérités du code antérieur (imports et variables
-  inutilisés, apostrophes dans le JSX, trois règles des hooks dans `GardenCanvas.jsx`).
-  `npm run lint` échoue s'ils deviennent plus nombreux : **ne l'augmentez pas**, et
-  baissez le plafond (`--max-warnings` dans `package.json`) quand vous en corrigez.
+- Tests live next to the code (`*.test.js`, `*.test.jsx`). A simulated IndexedDB database
+  (`fake-indexeddb`, loaded by `src/test/setup.js`) is available, so code that uses Dexie
+  can be tested without a browser. Clear the tables at the start of each test.
+- Lint still reports 33 warnings inherited from older code (unused imports and variables,
+  apostrophes in JSX, three hooks rules in `GardenCanvas.jsx`). `npm run lint` fails if
+  there are more: **don't raise the limit**, and lower it (`--max-warnings` in
+  `package.json`) when you fix some.
 
-## Règles du projet
+## Project rules
 
-- **Accessibilité** (CDC §5) : tout se fait au clavier hors du plan dessiné, chaque
-  bouton à icône a un libellé (`aria-label`), chaque champ un libellé visible ou
-  `aria-label`, le focus est visible, Échap ferme menus et fenêtres. **Tout nouvel
-  écran, onglet, menu ou fenêtre doit être ajouté à `src/a11y/pages.test.jsx`** (rendu
-  puis `ok(container)`, qui lance axe-core) ; `npm test` échoue sur une violation. Les
-  couleurs de texte viennent des variables de `global.css` ; leur contraste (AA, 4,5:1) est
-  vérifié par `src/a11y/contraste.test.js` : un nouveau couple texte / fond s'y ajoute.
+- **Accessibility** (requirements §5): everything outside the drawn plan works from the
+  keyboard, every icon button has a label (`aria-label`), every field has a visible label or
+  an `aria-label`, focus is visible, and Escape closes menus and dialogs. **Every new
+  screen, tab, menu or dialog must be added to `src/a11y/pages.test.jsx`** (render it, then
+  call `ok(container)`, which runs axe-core); `npm test` fails on a violation. Text colours
+  come from the variables in `global.css`; their contrast (AA, 4.5:1) is checked by
+  `src/a11y/contraste.test.js`, so add any new text / background pair there.
+- **Data stays with the user.** Nothing is sent to a server without the user's action, and
+  there are no trackers. A feature that needs the network (map, weather) must be optional,
+  and the app must remain complete without it.
+- **New network destination**: declare it first in `src/data/destinations-reseau.json`
+  (exact host, directive, what is sent), which feeds the build's CSP, then in the table in
+  `docs/reseau.md`. Nothing else is allowed: no external resource (font, image, script,
+  stylesheet), no tracker, no analytics. Otherwise `npm run verifier:confidentialite` (run
+  by CI after `npm run build`) fails.
+- **Offline first**: anything essential must work without a network connection.
+- **Data schema**: every change goes through a new Dexie version with its migration, so that
+  data already saved by users keeps working. In practice, add an entry to `SCHEMAS` in
+  `src/db/database.js` (never change an existing version), with an `upgrade` function if
+  data must be transformed. The same migration applies to old backup files on import. A new
+  table also needs its merge rule in `REGLES_FUSION` (`src/db/sauvegarde.js`); a test fails
+  until it has one.
+- **No hard-coded location**: climate, sowing dates and plants are set in the app.
+- **Licences**: only dependencies and data compatible with AGPL-3.0. If a data source
+  requires a credit, it must appear in the app. The "À propos" (About) screen takes its list
+  of shipped licences from `scripts/licences.mjs`; otherwise `npm run verifier:licences`
+  (run by CI after the build) fails.
+- **Input limits**: the bounds of numeric fields (dimensions, altitudes, capacities,
+  heights) are in `src/data/bornes.json`, not in the code. To change them, edit `min` /
+  `max` on the relevant line; `npm test` checks that they are consistent.
 
-- **Les données restent chez l'utilisateur.** Aucun envoi vers un serveur, aucun
-  traqueur. Une fonction qui a besoin du réseau (carte, météo) doit être facultative,
-  et l'application doit rester complète sans elle.
-- **Nouvelle destination réseau** : elle passe d'abord par `src/data/destinations-reseau.json`
-  (hôte exact, directive, ce qui est envoyé), qui alimente la CSP du build, puis par le
-  tableau de `docs/reseau.md`. Rien d'autre n'est autorisé : aucune ressource externe
-  (police, image, script, feuille de style), aucun traqueur, aucune mesure d'audience. Après
-  `npm run build`, `npm run verifier:confidentialite` (lancé par la CI) échoue sinon.
-- **Hors ligne d'abord** : ce qui est essentiel doit marcher sans réseau.
-- **Schéma de données** : tout changement passe par une nouvelle version Dexie avec sa
-  migration, pour ne pas casser les données déjà enregistrées par les utilisateurs.
-  Concrètement : ajouter une entrée à `SCHEMAS` dans `src/db/database.js` (jamais
-  modifier une version existante), avec sa fonction `upgrade` si les données doivent
-  être transformées. La même migration s'applique aux fichiers de sauvegarde anciens à
-  l'import. Une nouvelle table reçoit aussi sa règle de fusion dans `REGLES_FUSION`
-  (`src/db/sauvegarde.js`) ; un test échoue tant qu'elle manque.
-- **Données de jardinage** (CDC §5 Fiabilité) : le catalogue de plantes vit dans
-  `src/data/plantes.json`, ses sources dans `src/data/sources.json`. Chaque valeur est un
-  objet qui porte sa `source` (l'`id` d'une entrée de `sources.json`, qui donne le niveau
-  de preuve : prouvé, reconnu, tradition, mythe). Une fiche dont une valeur n'a pas de
-  source connue est refusée au chargement, et `npm test` échoue. Une valeur que la source
-  ne donne pas s'omet : l'application affiche « non renseigné », elle ne devine pas. Les
-  unités sont converties (cm, °C) ; les semaines de semis et de plantation se comptent
-  par rapport à la dernière gelée (négatif = avant). Pour une nouvelle source : ajouter
-  son entrée (titre, nom court, auteur, URL, date de lecture, niveau, droits).
-  Les associations vivent dans `src/data/associations.json` : deux groupes de plantes
-  (par leur `cle`), une relation, un mécanisme si la source en donne un, un niveau de
-  preuve, l'affirmation, ce que la source montre vraiment (`constat`) et la source. Une
-  association incomplète est refusée au chargement. Une tradition n'est jamais écrite
-  comme un fait : l'écran ajoute « Selon la tradition (non démontré) ».
-  Les fiches ravageurs, maladies et auxiliaires vivent dans `src/data/ravageurs.json` :
-  textes rédigés pour le projet (jamais copiés), plantes touchées par leur `cle`, seulement
-  celles que la source désigne, `page` lue chez la source, et un niveau de preuve par
-  méthode. Un remède que la source dit non démontré est une `tradition`. Pas de pesticide
-  minéral (cuivre, soufre). Un auxiliaire cite les ravageurs qu'il combat (`contre`).
-  Les types de matériel d'arrosage vivent dans `src/data/materiel.json` : une plage est
-  le chiffre d'un modèle précis, en bar, avec le texte `annonce` et sa `source` (niveau
-  « fabricant »). Un type sans chiffre publié le dit (`sansPlage`).
-- **Rien de codé en dur pour un lieu** : climat, mois de semis, plantes se règlent dans
-  l'application.
-- **Licences** : seulement des dépendances et des données compatibles avec l'AGPL-3.0.
-  Si une source de données exige un crédit, il doit apparaître dans l'application.
-  L'écran « À propos » tire la liste des licences livrées de `scripts/licences.mjs` ;
-  `npm run verifier:licences` (lancé par la CI après le build) échoue sinon.
-- **Garde-fous de saisie** : les bornes des champs numériques (dimensions, altitudes,
-  capacités, hauteurs) sont dans `src/data/bornes.json`, pas dans le code. Pour les
-  changer, modifiez `min` / `max` de la ligne concernée ; `npm test` vérifie leur cohérence.
-- **Interface et documentation en français.**
+## Gardening data
+
+All gardening data must be reliable (requirements §5): it cites a source and a level of
+evidence, which are *prouvé* (proven by studies), *reconnu* (recognised: a reference
+organisation), *tradition* (not demonstrated) or *mythe* (contradicted).
+
+- **Plants**: the catalogue is in `src/data/plantes.json` and its sources are in
+  `src/data/sources.json`. Each value is an object carrying its `source` (the `id` of an
+  entry in `sources.json`, which gives the level of evidence). A sheet with a value whose
+  source is unknown is rejected on loading, and `npm test` fails. Leave out any value the
+  source does not give: the app shows "non renseigné" (not provided) and never guesses.
+  Convert units (cm, °C); sowing and planting weeks are counted from the last frost
+  (negative = before).
+- **New source**: add its entry (title, short name, author, URL, date read, level, rights).
+- **Companion planting**: entries are in `src/data/associations.json`. Each has two groups
+  of plants (by their `cle`), a relation, a mechanism if the source gives one, a level of
+  evidence, the claim (`affirmation`), what the source actually shows (`constat`) and the
+  source. An incomplete entry is rejected on loading. Never write a tradition as a fact:
+  the screen adds "Selon la tradition (non démontré)" (according to tradition, not
+  demonstrated).
+- **Pests, diseases and beneficial insects**: sheets are in `src/data/ravageurs.json`. The
+  text is written for this project, never copied. List only the affected plants the source
+  names (by their `cle`), the `page` read at the source, and a level of evidence for each
+  method. A remedy the source calls undemonstrated is a `tradition`. No mineral pesticides
+  (copper, sulphur). A beneficial insect lists the pests it fights (`contre`).
+- **Watering equipment**: types are in `src/data/materiel.json`. A range is the figure for
+  one specific model, in bar, with the `annonce` text and its `source` (level "fabricant",
+  manufacturer). A type with no published figure says so (`sansPlage`).
 
 ## Licence
 
-En contribuant, vous acceptez que votre contribution soit publiée sous la licence du
-projet, [AGPL-3.0](LICENSE).
+By contributing, you agree that your contribution is released under the project's licence,
+[AGPL-3.0](LICENSE).

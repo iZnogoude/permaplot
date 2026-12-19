@@ -1,0 +1,20 @@
+name: Suggest an idea
+description: A feature, an improvement, or plant data to add (English or French)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: What problem in the garden does this solve? Start from the use, not the solution. Vous pouvez écrire en français.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+  - type: input
+    id: requirement
+    attributes:
+      label: Related requirement
+      description: Requirement number in docs/cdc.md if there is one (e.g. F1.3), otherwise leave empty.

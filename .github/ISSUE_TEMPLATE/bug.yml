@@ -1,30 +1,30 @@
-name: Signaler un bug
-description: Quelque chose ne marche pas comme prévu
+name: Report a bug
+description: Something doesn't work as expected (English or French)
 labels: [bug]
 body:
   - type: textarea
-    id: quoi
+    id: what
     attributes:
-      label: Ce qui se passe
-      description: Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé.
+      label: What happens
+      description: What you did, what you expected, and what happened instead. Vous pouvez écrire en français.
     validations:
       required: true
   - type: textarea
-    id: reproduire
+    id: reproduce
     attributes:
-      label: Pour reproduire
+      label: Steps to reproduce
       placeholder: |
-        1. Ouvrir l'écran Arrosage
-        2. Ajouter une cuve…
+        1. Open the watering screen (Arrosage)
+        2. Add a tank…
     validations:
       required: true
   - type: input
-    id: navigateur
+    id: browser
     attributes:
-      label: Navigateur et système
-      placeholder: Firefox 133 sur Linux, Chrome sur Android…
+      label: Browser and system
+      placeholder: Firefox on Linux, Chrome on Android…
   - type: markdown
     attributes:
       value: |
-        Merci de ne pas joindre d'export contenant des informations personnelles
-        (adresse, coordonnées GPS précises) : les issues sont publiques.
+        Please don't attach an export that contains personal information
+        (address, precise GPS coordinates): issues are public.
