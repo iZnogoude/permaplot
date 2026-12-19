@@ -624,6 +624,10 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   en anglais s'il n'en demande aucune des deux. Un choix fait dans le menu des langues passe
   avant. Remplace « français par défaut pour tous » ; l'anglais reste « beta » jusqu'à sa
   relecture.
+- 19/12/2026 : versions numérotées **0.X.Y** (X : étape importante ; Y : toute autre PR
+  fusionnée), une version par PR, tag `v0.X.Y` sur le commit de fusion, liste dans
+  `CHANGELOG.md`. L'historique est numéroté après coup, de 0.1.0 à 0.10.11. Remplace le
+  « 2.0.0 » hérité du projet précédent.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
