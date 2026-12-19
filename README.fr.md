@@ -19,8 +19,9 @@ des cuves d'eau de pluie.
 - **Libre** : licence [AGPL-3.0](LICENSE). Les contributions sont bienvenues.
 
 > **L'interface est en cours de traduction en anglais** (*English (beta)* dans le menu des
-> langues) : l'assistant de démarrage, la barre d'outils et le plan sont faits, les autres
-> écrans sont encore en français.
+> langues) : l'assistant de démarrage, le plan et les écrans de tous les jours (au jardin,
+> calendrier, récoltes, rotation, grainothèque) sont faits, les autres sont encore en
+> français.
 
 > **État : en développement actif.** Votre potager vit dans votre navigateur : vider ses
 > données l'efface. Exportez régulièrement une sauvegarde (*Administration › Sauvegarde*).

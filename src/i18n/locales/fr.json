@@ -513,7 +513,47 @@
       "solanacees": "solanacées",
       "racines": "racines",
       "hors-rotation": "hors rotation"
-    }
+    },
+    "title": "Plan de rotation",
+    "planGroups": {
+      "pommes-de-terre": "Pommes de terre et tomates",
+      "legumineuses-alliacees-racines": "Légumineuses, alliacées et racines",
+      "choux": "Choux",
+      "legumineuses": "Légumineuses",
+      "alliacees-racines": "Alliacées et racines"
+    },
+    "intro": "Placez un groupe sur chaque planche pour l'année 1 : chaque planche avance ensuite d'un groupe par an, dans l'ordre {{order}}, puis recommence. Les plantes hors rotation (cucurbitacées, salades, maïs, poivron, aubergine, vivaces) vont où l'on veut.",
+    "confirmCycle": "Changer de cycle efface les groupes placés et les engrais verts choisis. Continuer ?",
+    "firstYear": "Année 1 du plan",
+    "cycle": "Cycle",
+    "years": "{{years}} ans",
+    "alertCycle": "L'alerte de rotation des planches utilise un cycle de {{years}} ans (Administration › Terrain).",
+    "gaps": "Écarts avec ce qui est cultivé",
+    "gapsHint": "D'après les cultures et le journal de chaque planche, de l'année 1 à {{year}}. Les plantes hors rotation ne comptent pas.",
+    "notStarted": "Le plan commence en {{year}} : rien à comparer pour l'instant.",
+    "noGaps": "Aucun écart : ce qui est noté suit le plan.",
+    "planned": "<strong>{{bed}}, {{year}}</strong> : prévu « {{group}} »",
+    "offPlan": "cultivé hors du plan : {{plants}}",
+    "noGroup": "sans groupe de rotation connu, non comparé : {{plants}}",
+    "gap": "écart",
+    "coverCrops": "Intercultures (engrais verts)",
+    "placeGroup": "Placez un groupe sur une planche pour voir ses intercultures.",
+    "between": "Entre {{year}} ({{before}}) et {{nextYear}} ({{after}})",
+    "noGreenManure": "Aucun engrais vert",
+    "sameFamily": "{{name}} est de la même famille qu'un groupe voisin : à éviter.",
+    "excluded": "Écartés, même famille que « {{group}} » : {{names}}.",
+    "greenManures": "Engrais verts sourcés",
+    "greenManuresHint": "Dates françaises de la SNHF quand elle les donne, sinon celles de la RHS (repère britannique, à décaler selon votre climat). Les familles autres que choux et légumineuses n'ont pas de règle de rotation dans les sources lues.",
+    "greenManure": "Engrais vert",
+    "family": "Famille",
+    "sowing": "Semis",
+    "winter": "Hiver et durée",
+    "notes": "À savoir",
+    "noBeds": "Aucune planche. Dessinez-en sur le plan.",
+    "bed": "Planche",
+    "unnamedBed": "planche",
+    "groupOf": "Groupe de {{bed}} en {{year}}",
+    "notInPlan": "Hors plan"
   },
   "evidence": {
     "prouve": {
@@ -580,5 +620,122 @@
     "zone": "zone {{number}}",
     "noAdvice": "Le diagnostic ne donne aucun conseil particulier pour les planches.",
     "preferRaisedBed": "Le diagnostic du sol conseille plutôt un bac surélevé que : {{type}}."
+  },
+  "garden": {
+    "title": "Au jardin",
+    "noBeds": "Aucune planche : ajoutez-en une sur le plan, puis revenez noter ce que vous faites.",
+    "removedBed": "planche retirée",
+    "bed": "Planche",
+    "recorded": "Noté : {{title}} sur {{bed}}.",
+    "latest": "Dernières notes",
+    "empty": "Rien de noté pour l'instant."
+  },
+  "harvests": {
+    "title": "Récoltes",
+    "empty": "Aucune récolte notée. Notez-les dans l'onglet « journal » d'une planche.",
+    "season": "Saison {{year}}",
+    "crop": "Culture",
+    "total": "Total récolté",
+    "count": "Récoltes notées"
+  },
+  "frost": {
+    "risks": {
+      "mediane": "1 année sur 2 avec une gelée plus tardive",
+      "quintile": "1 année sur 5 avec une gelée plus tardive"
+    },
+    "notSet": "non renseigné",
+    "reminder": "Votre date de dernière gelée retenue : {{date}} ({{risk}}).",
+    "missing": "Date de dernière gelée non renseignée : les dates de semis ne peuvent pas être calculées.",
+    "enter": "Saisir ma date de gel",
+    "firstOfMonth": "1er {{month}}"
+  },
+  "calendar": {
+    "title": "Calendrier",
+    "stages": {
+      "semisAbri": "Semis sous abri",
+      "semis": "Semis en place",
+      "repiquage": "Repiquage",
+      "plantation": "Plantation",
+      "recolte": "Récolte"
+    },
+    "modes": {
+      "repiquage": "Repiquer",
+      "semis": "Semer en place",
+      "plantation": "Planter"
+    },
+    "tasks": {
+      "semisAbri": "Semer sous abri",
+      "semis": "Semer en place",
+      "repiquage": "Repiquer",
+      "plantation": "Planter",
+      "recolte": "Récolter",
+      "compost": "Apporter du compost"
+    },
+    "from": "à partir du {{start}}",
+    "on": "le {{start}}",
+    "range": "du {{start}} au {{end}}",
+    "stage": "{{stage}} : {{period}}",
+    "enteredDate": "(date saisie)",
+    "shifted": "(décalé de {{days}} jours)",
+    "method": "Façon de mettre en place",
+    "shift": "Décaler : {{stage}} (jours)",
+    "shiftHint": "Positif : plus tard ; négatif : plus tôt. Les dates saisies sur la planche se changent sur la planche.",
+    "saveShifts": "Enregistrer les décalages",
+    "reset": "Revenir aux dates calculées",
+    "sources": "Sources des écarts : {{names}}",
+    "adjust": "Ajuster les dates",
+    "adjustNamed": "Ajuster les dates de {{title}}",
+    "todo": "À faire",
+    "over": "Sur les",
+    "weeks": "{{weeks}} prochaines semaines",
+    "nothingToDo": "Rien à faire sur cette période, d'après vos cultures et votre journal.",
+    "task": "<strong>{{task}}</strong> — {{bed}}, {{period}}",
+    "plantTask": "<strong>{{task}}</strong> : {{plant}} — {{bed}}, {{period}}",
+    "compost": "Compost : environ {{depth}} cm en surface en fin d'hiver (repère britannique, {{source}}).",
+    "taskHint": "Notez-le dans le journal de la planche : la tâche disparaît.",
+    "catalogueRow": "{{plant}} — repères du catalogue",
+    "season": "Saison",
+    "bed": "Planche",
+    "allBeds": "Toutes les planches",
+    "plant": "Plante",
+    "allPlants": "Toutes les plantes",
+    "hint": "Repères indicatifs : ajustez-les à ce que vous observez chez vous. Les traits verticaux marquent vos dates de gel.",
+    "empty": "Aucune culture pour ce choix. Ajoutez des cultures dans l'onglet « cultures » d'une planche.",
+    "missing": {
+      "catalogue": "Pas de dates de semis ou de plantation dans le catalogue.",
+      "soilTemperature": "Mise en place quand le sol atteint {{temperature}} °C : à saisir, elle ne se calcule pas depuis la gelée.",
+      "soilThawed": "Mise en place dès que le sol est dégelé : à saisir, elle ne se calcule pas depuis la gelée.",
+      "harvestTime": "Durée jusqu'à la récolte non renseignée.",
+      "harvestStart": "Récolte non calculable : la source la compte depuis une étape sans date."
+    }
+  },
+  "seeds": {
+    "title": "Grainothèque",
+    "form": "Ajouter des semences",
+    "units": {
+      "graines": "graines",
+      "g": "g",
+      "sachets": "sachet(s)"
+    },
+    "plant": "Plante",
+    "choose": "— Choisir",
+    "variety": "Variété",
+    "origin": "Provenance",
+    "originExample": "achat, échange, récolte…",
+    "seedYear": "Année des graines",
+    "year": "Année",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "add": "Ajouter",
+    "empty": "Aucune semence notée.",
+    "storage": "Conservation",
+    "lifeUnknown": "durée non renseignée",
+    "yearUnknown": "année non renseignée",
+    "life_one": "environ {{count}} an",
+    "life_other": "environ {{count}} ans",
+    "lastYear": "Dernière année de conservation ({{life}}).",
+    "tooOld": "Trop anciennes : conservation d’{{life}}, ces graines ont {{age}} ans.",
+    "removeNamed": "Retirer {{name}}",
+    "note": "Durées de conservation : {{source}} (recommandation d'un organisme de référence), pour des graines bien sèches gardées au froid dans un récipient étanche. Ailleurs, elles durent moins."
   }
 }

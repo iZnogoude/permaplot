@@ -20,6 +20,9 @@ import MeteoPage from './components/meteo/MeteoPage'
 import CreationPage from './components/creation/CreationPage'
 import JardinPage from './components/jardin/JardinPage'
 
+// The other pages are still in French only: they are marked as such for screen readers
+const TRANSLATED_PAGES = ['canvas', 'jardin', 'calendrier', 'recoltes', 'rotation', 'semences']
+
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()
 
@@ -38,8 +41,7 @@ function AppInner() {
   return (
     <div className="app-layout">
       <Toolbar />
-      {/* Except the plan, these screens are still in French only: tell screen readers (remove once translated) */}
-      <div className="app-body" lang={page === 'canvas' ? undefined : 'fr'}>
+      <div className="app-body" lang={TRANSLATED_PAGES.includes(page) ? undefined : 'fr'}>
         {page === 'canvas' && (
           <>
             <GardenCanvas />
