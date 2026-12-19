@@ -68,14 +68,14 @@ app so that it works offline.
 - `npm test` fails if a key, a placeholder or a plural form is missing.
 - What the gardener types (names of beds, levels…) is never translated.
 
-The **sheets** are translated apart from the interface: plant names and notes in
-`src/i18n/sheets/plants.en.json`, companion planting in `companions.en.json`, by the `cle` of
-each entry. `src/data` and the database keep the French text, shown when a translation is
-missing. When you add or change an entry in `src/data`, update its English text too: `npm test`
-checks that every text is there, with the same figures.
+The **sheets** are translated apart from the interface, in `src/i18n/sheets/`, by the `cle` of
+each entry: plant names and notes (`plants.en.json`), companion planting (`companions.en.json`),
+pests, diseases and beneficial animals (`pests.en.json`). `src/data` and the database keep the
+French text, shown when a translation is missing. When you add or change an entry in `src/data`,
+update its English text too: `npm test` checks that every text is there, with the same figures.
 
-The pest, fruit tree and green manure sheets and the descriptions of the sources are still in
-French only. They are marked with `lang="fr"` for screen readers until they are done.
+The fruit tree page, the fruit tree and green manure sheets and the descriptions of the sources
+are still in French only. They are marked with `lang="fr"` for screen readers until they are done.
 
 ## Set up the project
 

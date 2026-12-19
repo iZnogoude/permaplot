@@ -11,8 +11,10 @@
 import RAVAGEURS from '../data/ravageurs.json'
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
+import { compareText } from '../i18n/format.js'
+import { labels } from '../i18n/labels.js'
 
-export const CATEGORIES = { ravageur: 'Ravageur', maladie: 'Maladie', auxiliaire: 'Auxiliaire' }
+export const CATEGORIES = labels('pests.categories', ['ravageur', 'maladie', 'auxiliaire'])
 
 const texte = t => typeof t === 'string' && t.trim() !== ''
 const liste = l => Array.isArray(l) && l.length > 0
@@ -75,7 +77,7 @@ export function urlFiche(f) {
   return s ? `${s.url}${f.page ?? ''}` : null
 }
 
-const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr')
+const parNom = (a, b) => compareText(a.nom, b.nom)
 
 /**
  * Depuis une plante : { menaces (fiches qui la citent), largeSpectre (fiches qui touchent

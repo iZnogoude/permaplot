@@ -191,7 +191,7 @@
       "meteo": "Weather forecast",
       "chaleur": "Heat and drought",
       "semences": "Seed inventory",
-      "ravageurs": "Pests and beneficial insects",
+      "ravageurs": "Pests and beneficial animals",
       "fruitiers": "Fruit trees and perennials",
       "arrosage": "Watering",
       "admin": "Administration",
@@ -1629,6 +1629,37 @@
       "No first-rank French source found; the sources are British and American.",
       "Official heatwave threshold of your French department (Météo-France): will come with the weather forecast."
     ]
+  },
+  "pests": {
+    "title": "Pests and beneficial animals",
+    "intro": "Recognise what is attacking your plants and protect them without pesticides. Each method shows its level of evidence; each sheet links to the page it is based on. The list is not exhaustive.",
+    "forPlant": "For the plant",
+    "all": "All sheets",
+    "groups": {
+      "ravageur": "Pests",
+      "maladie": "Diseases",
+      "auxiliaire": "Beneficial animals"
+    },
+    "categories": {
+      "ravageur": "Pest",
+      "maladie": "Disease",
+      "auxiliaire": "Beneficial"
+    },
+    "against": "against: {{names}}",
+    "affected": "Plants affected: {{names}}",
+    "fights": "Fights: {{names}}",
+    "recognise": "How to recognise it",
+    "favoured": "What favours it: {{text}}",
+    "welcome": "How to welcome it",
+    "protect": "Protecting without pesticides",
+    "helpers": "Beneficial animals: {{names}}",
+    "source": "Source: {{name}} ({{level}}) —",
+    "original": "original sheet",
+    "originalOf": "for {{name}} (opens in a new tab)",
+    "threats": "What may attack it",
+    "noThreat": "No sheet mentions this plant. That does not mean that nothing can harm it.",
+    "wide": "Attack many crops",
+    "plantHelpers": "Beneficial animals that help it"
   },
   "admin": {
     "tabs": {

@@ -1,0 +1,499 @@
+{
+  "pucerons": {
+    "nom": "Aphids",
+    "hotes": "The sheet consulted is about melons.",
+    "reconnaitre": [
+      "Colonies of small green wingless insects; winged adults are larger, with black markings.",
+      "Curled or crinkled leaves.",
+      "Sticky honeydew, sometimes covered with a black deposit (sooty mould).",
+      "Most serious of all: they transmit viruses."
+    ],
+    "methodes": [
+      "Keep pollen-rich flowers (phacelia, nettles) to attract beneficial insects.",
+      "Plant nasturtiums as trap plants.",
+      "Treat with soft soap (black soap), reported as very effective.",
+      "Introduce shop-bought ladybird larvae, choosing a native species.",
+      "Steeped nettle, fern or lemon balm: effectiveness not demonstrated."
+    ],
+    "remarque": "Predatory bugs feed on them too."
+  },
+  "limaces": {
+    "nom": "Slugs",
+    "hotes": "A great many crops, especially leafy vegetables.",
+    "reconnaitre": [
+      "Holes and notches at the edge of leaves, with the veins left intact.",
+      "Slimy trails and dried mucus.",
+      "Blackish adult 3 to 4 cm long, active at night; 2 mm eggs in batches of 10 to 50 in the soil."
+    ],
+    "favorise": "Rain, dew, frequent watering, more than 10 °C, cloddy or stony soil, young crops. Frost below −3 °C and long droughts slow them down.",
+    "methodes": [
+      "Destroy the remains of the previous crop at least a month before replanting.",
+      "Hoe in summer to bring the eggs to the surface.",
+      "Set shelter traps (upturned tile, board) and pick slugs up by hand.",
+      "Surround rows of lettuce with sawdust, ash, eggshells, flax shives or ferns.",
+      "Nematodes that parasitise slugs, sold in shops, to be introduced with care."
+    ],
+    "remarque": "Slow worms and frogs eat them too. No beer traps: ground beetles drown in them."
+  },
+  "mouche-carotte": {
+    "nom": "Carrot fly",
+    "reconnaitre": [
+      "Yellowish-white maggots 6 to 7 mm long that tunnel into the roots (bitter taste, rot).",
+      "Foliage that turns yellow or red, slowed growth.",
+      "Damage from June to November (two generations)."
+    ],
+    "methodes": [
+      "Cover with fine insect-proof mesh. It is useless if the plot was attacked the year before.",
+      "Rotate with crops that are not susceptible: garlic, onion, leek, chives.",
+      "Let air through between the rows.",
+      "Keep parsley, fennel, celery and dill away: they attract the fly.",
+      "Pull up and dispose of affected plants.",
+      "Sow near onions or leeks, which are said to keep it away.",
+      "Lavender or tansy infusion, steeped wormwood: effectiveness not demonstrated."
+    ]
+  },
+  "pieride-chou": {
+    "nom": "Cabbage white butterfly",
+    "reconnaitre": [
+      "Velvety greyish-green caterpillars 4 to 5 cm long that often leave only the veins.",
+      "Yellow eggs in clusters of 20 to 40 under the leaves.",
+      "White butterflies in May, then in August; damage mostly from August to October."
+    ],
+    "methodes": [
+      "Keep watch and crush the eggs and young caterpillars by hand.",
+      "Plant borage, sage or rosemary near cabbages as repellents (no study cited)."
+    ],
+    "remarque": "The source sheet knows of no biological control method."
+  },
+  "doryphore": {
+    "nom": "Colorado potato beetle",
+    "reconnaitre": [
+      "Striped beetles and their larvae, which devour the foliage.",
+      "Adults, larvae and eggs present at the same time from April."
+    ],
+    "favorise": "Adults emerge in spring when the soil reaches 14 °C.",
+    "methodes": [
+      "Pick off and destroy adults, larvae and eggs by hand.",
+      "Plant early, and keep watch on late aubergines and tomatoes.",
+      "Rotate crops: no potatoes in the same place every year.",
+      "Remove volunteer potatoes and any nearby nightshades, thorn apple, physalis, boxthorn and tobacco."
+    ],
+    "remarque": "The source sheet knows of no biological control method."
+  },
+  "altises": {
+    "nom": "Flea beetles",
+    "reconnaitre": [
+      "Small beetles about 3 mm long that jump or drop as soon as the plant is touched.",
+      "Small round holes in the leaves, from emergence onwards."
+    ],
+    "favorise": "Heat and dry weather.",
+    "methodes": [
+      "Put up insect-proof netting with a very fine mesh before attacks: the most effective method according to the sheet.",
+      "Sprinkle the plants regularly in hot weather.",
+      "Hoe between the plants.",
+      "Tansy or wormwood infusion, fermented nettle: effectiveness not demonstrated."
+    ],
+    "remarque": "Birds and toads eat them."
+  },
+  "cecidomyie-chou": {
+    "nom": "Swede midge",
+    "reconnaitre": [
+      "Curved, puckered leaves; a head that does not form.",
+      "Small larvae at the growing point; the adults (less than 2 mm) are barely visible.",
+      "The same distortions can come from intense heat or a nutrient deficiency."
+    ],
+    "favorise": "Damp. Three generations from May to early autumn.",
+    "methodes": [
+      "Rotate cabbages and radishes over 3 years: the insect overwinters in the soil."
+    ],
+    "remarque": "Small wasps parasitise the larvae, but are not enough on their own."
+  },
+  "punaises-chou": {
+    "nom": "Cabbage bugs",
+    "reconnaitre": [
+      "Red and black bugs less than 1 cm long (larvae are yellow and black).",
+      "Leaves that turn white where they are pierced, slowed growth.",
+      "Red and black firebugs do no damage to cabbages."
+    ],
+    "favorise": "Hot weather.",
+    "methodes": [
+      "Remove them by hand without crushing them.",
+      "Put up insect-proof mesh."
+    ]
+  },
+  "aleurodes-chou": {
+    "nom": "Cabbage whitefly",
+    "reconnaitre": [
+      "Tiny \"white flies\" (1.5 mm) that fly off when the plant is touched.",
+      "Motionless larvae on the underside of young leaves.",
+      "Honeydew and a black deposit (sooty mould), slowed growth."
+    ],
+    "favorise": "More than 20 °C. Adults survive the winter.",
+    "methodes": [
+      "Set yellow sticky traps and shake the leaves in sunny weather.",
+      "Water the foliage of plants that are not prone to fungal diseases.",
+      "Remove amaranth, sow thistle and fat hen, which harbour it.",
+      "Encourage the beneficial insects that lay eggs in the larvae."
+    ],
+    "remarque": "The small wasp Encarsia formosa is not enough to control an infestation."
+  },
+  "thrips": {
+    "nom": "Thrips",
+    "reconnaitre": [
+      "Elongated greyish-white or silvery marks on young leaves.",
+      "Dead leaf tips, small black dots (droppings).",
+      "Insects about 1 mm long."
+    ],
+    "favorise": "Heat and dry air; heavy rain and overhead watering kill many of them.",
+    "methodes": [
+      "Set blue sticky traps.",
+      "If the crop tolerates damp, water little and often and spray the underside of the leaves.",
+      "Do not grow leeks and onions one after the other several years running."
+    ],
+    "remarque": "The beneficial species that hunt them are poorly suited to outdoor use, according to the sheet."
+  },
+  "pegomyie": {
+    "nom": "Beet leaf miner",
+    "reconnaitre": [
+      "Round grey spots edged with red, then tunnels inside the leaves.",
+      "Leaves that dry out and turn brown; young plants may die."
+    ],
+    "favorise": "Egg-laying in dry weather from 15 °C, from May to June for the first generation.",
+    "methodes": [
+      "Weed out fat hen and wild orache.",
+      "Encourage small parasitoid wasps."
+    ]
+  },
+  "mildiou-tomate": {
+    "nom": "Tomato blight",
+    "reconnaitre": [
+      "Yellow then brown spots on the leaves, which dry quickly; large brown patches on the stems.",
+      "Fruit mottled with brown and lumpy.",
+      "Not to be confused with blossom end rot (calcium and irregular watering)."
+    ],
+    "favorise": "10 to 25 °C and wet foliage (storms, dew, overhead watering in the evening). Risk from April to October.",
+    "methodes": [
+      "Choose tolerant varieties.",
+      "Water at the base, never from overhead in the evening.",
+      "Plant in full sun, space plants out, remove some leaves and shelter from rain.",
+      "Remove the diseased parts.",
+      "Keep away from potatoes and rotate crops.",
+      "Horsetail decoction as a preventive: effectiveness not demonstrated.",
+      "Running a copper wire through the stem: no demonstrated effectiveness."
+    ]
+  },
+  "mildiou-pomme-de-terre": {
+    "nom": "Potato blight",
+    "hotes": "Also other plants of the tomato family (Solanaceae).",
+    "reconnaitre": [
+      "Oily spots with a blackish centre; the leaf curls up.",
+      "Whitish down in very damp weather.",
+      "Brown rot of the tubers, which appears in storage."
+    ],
+    "favorise": "10 to 25 °C, humidity above 90%, from April to October. Attacks are sometimes devastating.",
+    "methodes": [
+      "Choose certified seed potatoes of tolerant varieties.",
+      "Water in the morning in fine weather, space plants out and hoe.",
+      "Keep away from tomatoes and rotate crops.",
+      "Remove and destroy the first affected leaves.",
+      "Horsetail decoction as a preventive: effectiveness not demonstrated."
+    ]
+  },
+  "mildiou-oignon": {
+    "nom": "Onion downy mildew",
+    "reconnaitre": [
+      "Elongated yellowish spots, on the lower leaves first.",
+      "Purplish felt; distorted leaves that wither."
+    ],
+    "favorise": "Rain or fog, especially between 11 and 13 °C. Spread by sets and plant debris.",
+    "methodes": [
+      "Choose varieties that are not very susceptible.",
+      "Space plants out, let air through and hoe.",
+      "Do not wet the foliage; water in the morning in fine weather.",
+      "Bicarbonate of soda as a curative treatment, 3 to 10 g per litre."
+    ]
+  },
+  "oidium-pois": {
+    "nom": "Pea powdery mildew",
+    "reconnaitre": [
+      "Powdery white spots, on the old leaves first, then on stems and pods."
+    ],
+    "favorise": "16 to 28 °C, dry weather and damp nights. Late crops are more exposed.",
+    "methodes": [
+      "Choose resistant or tolerant varieties.",
+      "Avoid dense sowing and excess nitrogen.",
+      "Water in the morning sun, with no overhead watering in overcast weather.",
+      "Remove the first affected leaves and destroy the remains at the end of the crop.",
+      "Rotate crops; get rid of groundsel and sow thistle.",
+      "Horsetail decoction, which might strengthen the plant's defences."
+    ]
+  },
+  "mildiou-haricot": {
+    "nom": "Bean downy mildew",
+    "reconnaitre": [
+      "Yellowish spots often edged with red, white felt on the underside.",
+      "Lesions on the pods; the plants can disappear in a few days."
+    ],
+    "favorise": "Heat and water (summer storms), shaded plants.",
+    "methodes": [
+      "Rotate crops and space plants so that the leaves dry.",
+      "Water at the base.",
+      "Disinfect tools; remove and destroy the diseased parts.",
+      "Bicarbonate of soda as a curative treatment from the first signs, 3 to 10 g per litre."
+    ]
+  },
+  "mildiou-cucurbitacees": {
+    "nom": "Downy mildew of squashes, cucumbers and melons",
+    "reconnaitre": [
+      "Angular yellow spots, bounded by the veins, then brown.",
+      "Greyish to mauve down under the leaves."
+    ],
+    "favorise": "Damp air and 15 to 27 °C; summer storms.",
+    "methodes": [
+      "Rotate crops and space plants so that the leaves dry.",
+      "Water at the base.",
+      "Disinfect tools; remove and destroy the diseased parts."
+    ]
+  },
+  "septoriose-celeri": {
+    "nom": "Celery leaf spot (septoria)",
+    "reconnaitre": [
+      "Small brown spots 1 to 4 mm across, with black dots in the centre.",
+      "Yellow then dry leaves; smaller celeriac."
+    ],
+    "favorise": "Lasting damp and 20 to 25 °C, overhead watering, watering in the evening. From April to October.",
+    "methodes": [
+      "Keep watch from the seedling stage; remove the affected parts or pull up the plant.",
+      "Water without keeping the foliage damp.",
+      "Rotate crops."
+    ],
+    "remarque": "The source sheet knows of no biological control method."
+  },
+  "sclerotinia": {
+    "nom": "Sclerotinia",
+    "hotes": "A very large number of densely sown, very leafy plants.",
+    "reconnaitre": [
+      "Soft rot with a cottony white felt on stems and pods.",
+      "Small hard grains inside, white then black."
+    ],
+    "favorise": "15 to 20 °C and very damp air, at flowering. Stays in the soil for 8 to 10 years.",
+    "methodes": [
+      "Sow with wide spacing, in rows that follow the wind.",
+      "Do not water during flowering; let the soil dry between two waterings.",
+      "Choose varieties with small leaves and an upright habit; avoid too much fertiliser.",
+      "Avoid green manures of mustard, phacelia or legumes beforehand."
+    ],
+    "remarque": "The source sheet knows of no biological control method."
+  },
+  "bacteriose-choux": {
+    "nom": "Bacterial diseases of cabbage",
+    "reconnaitre": [
+      "Stem that rots and plant that collapses.",
+      "Large black veins starting from the edge of the leaf; bad smell at an advanced stage."
+    ],
+    "favorise": "Too much organic matter and nitrogen, wet years. Can come from the seeds.",
+    "sansMethode": "The sheet consulted gives no details of any protection method."
+  },
+  "bacteriose-cucurbitacees": {
+    "nom": "Bacterial wilt of squashes and melons",
+    "reconnaitre": [
+      "Brown triangular scorch marks along the main veins.",
+      "Leaf edges that roll up, then a scorched leaf."
+    ],
+    "favorise": "Passed from plant to plant by beetles, while the fruit is growing.",
+    "sansMethode": "The sheet consulted gives no details of any protection method."
+  },
+  "fletrissement-pomme-de-terre": {
+    "nom": "Bacterial wilt (brown rot)",
+    "reconnaitre": [
+      "Permanent wilting, day and night, sometimes on one side only.",
+      "Brown vessels in the cut stem and tuber."
+    ],
+    "favorise": "About 25 °C; irrigation water, tools, contaminated plants. Stays in the soil for about 3 years.",
+    "methodes": [
+      "Plant certified seed potatoes or ones whose health has been checked.",
+      "Rotate crops, get rid of weeds and volunteer plants.",
+      "Disinfect tools; do not store waste near a permanent body of water."
+    ],
+    "remarque": "A regulated disease with no effective means of control: if in doubt, notify the DRAAF (French regional food and agriculture office) for your region."
+  },
+  "coccinelles": {
+    "nom": "Ladybirds (ladybugs)",
+    "mange": "Mostly aphids, also scale insects, whiteflies and mites. Larvae and adults.",
+    "reconnaitre": [
+      "Domed, spotted body, 1 to 10 mm long.",
+      "The larva, grey with yellow spots (up to 1 cm), is often mistaken for a pest: leave it alone."
+    ],
+    "methodes": [
+      "Do not spray.",
+      "Leave nettles, elder, groundsel, mullein and fennel.",
+      "Keep dead leaves, dry stone walls and evergreen shrubs for the winter."
+    ],
+    "remarque": "The harlequin ladybird (Asian lady beetle) is invasive: if you buy ladybirds, choose a native species."
+  },
+  "syrphes": {
+    "nom": "Hoverflies",
+    "mange": "The larvae eat aphids; the adults pollinate.",
+    "reconnaitre": [
+      "Adult striped yellow and black like a wasp, with no sting, that hovers on the spot.",
+      "Legless larva, white or translucent green, 8 to 15 mm long."
+    ],
+    "methodes": [
+      "Avoid insecticides.",
+      "Spread flowering over the season: poppy, mint, phacelia, yarrow, calendula, cosmos, ivy.",
+      "Leave hedges, piles of leaves and hollow stems as shelter."
+    ]
+  },
+  "chrysopes": {
+    "nom": "Lacewings",
+    "mange": "The larvae eat aphids, thrips, mites, whiteflies and scale insects.",
+    "reconnaitre": [
+      "Green adult with transparent wings and coppery eyes.",
+      "Green eggs at the end of a thread, not to be mistaken for mould."
+    ],
+    "methodes": [
+      "Do not use pesticides.",
+      "Grow flowers: borage, nasturtium, phacelia, alyssum, dill, fennel.",
+      "Put up a box with holes (10 to 15 mm) filled with straw, brought indoors in winter."
+    ]
+  },
+  "carabes": {
+    "nom": "Ground beetles",
+    "mange": "Slugs, snails, aphids, wireworms, caterpillars. Larvae and adults.",
+    "reconnaitre": [
+      "Dark beetles with a metallic sheen and long antennae, which do not fly.",
+      "Active mostly at night."
+    ],
+    "methodes": [
+      "Avoid pesticides and beer traps, in which they drown.",
+      "Disturb the soil little and keep it covered with plants.",
+      "Leave an old stump and stones as refuges."
+    ]
+  },
+  "herisson": {
+    "nom": "Hedgehog",
+    "mange": "Slugs, snails, earthworms, caterpillars, cockchafers.",
+    "reconnaitre": [
+      "Long snout, brown to beige spines; comes out at night."
+    ],
+    "methodes": [
+      "Give up pesticides.",
+      "Leave a 15 cm gap at the bottom of fences, and piles of leaves or wood.",
+      "Check before clearing undergrowth; put out a saucer of water, never milk."
+    ],
+    "remarque": "A protected species in France since 1981. Nets laid on the ground are deadly traps."
+  },
+  "crapaud": {
+    "nom": "Common toad",
+    "mange": "Slugs, snails, caterpillars, woodlice, ants and insects.",
+    "reconnaitre": [
+      "Large grey-brown toad with warty skin and coppery eyes."
+    ],
+    "methodes": [
+      "Avoid chemical products.",
+      "Leave piles of stones, wood or leaves and an unmown corner.",
+      "Do not move it, and watch out with the mower."
+    ]
+  },
+  "guepes-parasitoides": {
+    "nom": "Parasitoid wasps",
+    "mange": "They lay eggs in the eggs or larvae of many pests, including aphids, whiteflies and bugs.",
+    "reconnaitre": [
+      "Tiny (about 1 mm), with a very narrow waist; harmless to humans."
+    ],
+    "methodes": [
+      "Do not spray.",
+      "Grow flowers of the carrot family (Apiaceae): carrot, fennel, dill, parsnip.",
+      "Keep grassy paths and do not turn the soil over."
+    ]
+  },
+  "merle": {
+    "nom": "Blackbird",
+    "mange": "Worms, insect larvae, snails and slugs; also fruit.",
+    "reconnaitre": [
+      "Black male with an orange-yellow beak; brown female."
+    ],
+    "methodes": [
+      "Do not use pesticides.",
+      "Plant dense bushes (elder, hawthorn, holly) and leave the ivy.",
+      "Protect strawberries with nets."
+    ]
+  },
+  "musaraigne": {
+    "nom": "Shrew",
+    "mange": "Larvae, caterpillars, aphids, slugs, snails, woodlice.",
+    "reconnaitre": [
+      "Small mammal with a pointed snout and tiny eyes."
+    ],
+    "methodes": [
+      "Do not use plant protection products.",
+      "Leave piles of leaves, stones and a wild corner near the compost."
+    ]
+  },
+  "tachinaires": {
+    "nom": "Tachinid flies",
+    "mange": "Their larvae parasitise caterpillars (including those of cabbage whites), Colorado potato beetles, weevils and some bugs.",
+    "reconnaitre": [
+      "Grey to black flies covered with stiff bristles, from 2 mm to 2 cm long."
+    ],
+    "methodes": [
+      "Grow flowers: fennel, wild carrot, asters, phacelia, oregano, mints.",
+      "Avoid blanket treatments, even with natural pyrethrins."
+    ]
+  },
+  "cantharides": {
+    "nom": "Soldier beetles",
+    "mange": "Adults: aphids, caterpillars. Larvae: also slugs and snails.",
+    "reconnaitre": [
+      "Soft, elongated beetles 1 to 1.5 cm long, often found on umbels."
+    ],
+    "methodes": [
+      "Grow flowers: fennel, carrot, cumin, elder, bird's-foot trefoil, red clover.",
+      "Keep wild areas and hedges."
+    ],
+    "remarque": "Do not handle them with bare hands: their secretion burns the skin and eyes."
+  },
+  "opilions": {
+    "nom": "Harvestmen",
+    "mange": "Aphids, scale insects, mites; in some species, slugs and snails.",
+    "reconnaitre": [
+      "Oval body on four pairs of very long legs; no venom and no web."
+    ],
+    "methodes": [
+      "Leave tall grass and large stones in the vegetable garden."
+    ]
+  },
+  "acariens-predateurs": {
+    "nom": "Predatory mites",
+    "mange": "Thrips, aphids, scale insects, harmful mites, eggs and larvae of whiteflies.",
+    "reconnaitre": [
+      "Usually invisible to the naked eye."
+    ],
+    "methodes": [
+      "Diversify the plants; keep hazel, elder, hornbeam or ivy.",
+      "Avoid blanket treatments."
+    ]
+  },
+  "cecidomyies-predatrices": {
+    "nom": "Predatory midges",
+    "mange": "The larvae eat aphids, scale insects, whiteflies and mites.",
+    "reconnaitre": [
+      "Orange larvae about 2.5 mm long, in the middle of the aphids."
+    ],
+    "methodes": [
+      "Do not use plant protection products.",
+      "Limit tillage, which destroys their cocoons; keep hedges and grass strips."
+    ]
+  },
+  "sauterelle-verte": {
+    "nom": "Great green bush-cricket",
+    "mange": "Aphids, flies, caterpillars, larvae and sometimes adults of the Colorado potato beetle.",
+    "reconnaitre": [
+      "Green all over, 3 to 4 cm long, with very long antennae."
+    ],
+    "methodes": [
+      "Mow high along paths and keep wild areas.",
+      "Do not turn the soil over: its eggs are buried there."
+    ]
+  }
+}

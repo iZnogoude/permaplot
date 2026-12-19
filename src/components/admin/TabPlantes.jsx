@@ -142,7 +142,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
         </section>
       )}
       {/* not translated yet */}
-      <div lang="fr"><SantePlante planteId={plante.id} niveau="h4" /></div>
+      <SantePlante planteId={plante.id} niveau="h4" />
       <div className="admin-actions">
         <button className="btn-secondary" onClick={onCorriger}><Pencil size={14} aria-hidden="true"/> {t('plants.correct')}</button>
         {plante.origine === 'catalogue' && plante.modifie && (
