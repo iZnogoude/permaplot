@@ -6,7 +6,9 @@ import PLANTS from '../data/plantes.json'
 import COMPANIONS from '../data/associations.json'
 import PESTS from '../data/ravageurs.json'
 import FRUITS from '../data/fruitiers.json'
-import { db, setSetting } from '../db/database'
+import GREEN_MANURES from '../data/engrais-verts.json'
+import SOURCES from '../data/sources.json'
+import { db, setSetting, seedDefaultData } from '../db/database'
 import { doublures } from '../a11y/axe'
 import { formulation } from '../catalogue/associations'
 import { ficheDeLEssence, formaterPlage } from '../catalogue/fruitiers'
@@ -15,6 +17,9 @@ import plantsEn from './sheets/plants.en.json'
 import companionsEn from './sheets/companions.en.json'
 import pestsEn from './sheets/pests.en.json'
 import fruitsEn from './sheets/fruits.en.json'
+import greenManuresEn from './sheets/greenManures.en.json'
+import breedsEn from './sheets/breeds.en.json'
+import sourcesEn from './sheets/sources.en.json'
 import { plantName, familyName, storedFamily } from './sheets'
 import { frenchLeft, openPage } from './frenchLeft'
 
@@ -122,6 +127,49 @@ describe('fruit trees, soft fruit and perennial herbs', () => {
     expect(formaterPlage({ min: 4.5, max: null })).toBe('more than 4.5 m')
     await check()
   }, 20000)
+})
+
+describe('green manures, sources and chicken breeds', () => {
+  it('every green manure and rule has the same texts as in French, with the same figures', () => {
+    expect(greenManuresEn.rules.map(numbers)).toEqual(GREEN_MANURES.regles.map(r => numbers(r.texte)))
+    expect(Object.keys(greenManuresEn.species)).toEqual(GREEN_MANURES.especes.map(e => e.cle))
+    for (const e of GREEN_MANURES.especes) {
+      const own = greenManuresEn.species[e.cle]
+      const values = list => (list ?? []).map(v => numbers(v.valeur ?? v))
+      expect(own.nom, e.cle).toBeTruthy()
+      expect(plantsEn.families[e.famille.valeur], e.cle).toBeTruthy()
+      expect(numbers(own.semis), e.cle).toEqual(numbers(e.semis.texte))
+      expect(own.enPlace && numbers(own.enPlace), e.cle).toEqual(e.enPlace && numbers(e.enPlace.valeur))
+      for (const k of ['hiver', 'remarques']) expect(values(own[k]), `${e.cle} ${k}`).toEqual(values(e[k]))
+    }
+  })
+
+  it('every source says in English what it is used for and its rights, with the same figures', () => {
+    expect(Object.keys(sourcesEn)).toEqual(SOURCES.sources.map(s => s.id))
+    for (const s of SOURCES.sources) {
+      for (const [k, text] of Object.entries({ utiliseePour: '', droits: '', ...sourcesEn[s.id] })) {
+        expect(text, `${s.id} ${k}`).toBeTruthy()
+        expect(numbers(text), `${s.id} ${k}`).toEqual(numbers(String(s[k])))
+      }
+    }
+  })
+
+  it('breeds supplied with the app: translated on screen, stored in French', async () => {
+    for (const t of db.tables) await t.clear()
+    await seedDefaultData()
+    for (const { adaptation } of await db.races.toArray()) expect(breedsEn.suitedTo[adaptation], adaptation).toBeTruthy()
+    await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0 })
+    await setSetting('wizardDone', true)
+    const { u } = await openPage('Administration')
+    await u.click(screen.getByRole('button', { name: 'Breeds' }))
+    const field = await screen.findByDisplayValue('Excellent for cold climates')
+    const stored = async () => (await db.races.where('nom').equals('Wyandotte').first()).adaptation
+    fireEvent.blur(field)
+    await new Promise(r => setTimeout(r, 50))
+    expect(await stored()).toBe('Excellent pour climat froid')
+    fireEvent.blur(field, { target: { value: 'My cold yard' } })
+    await waitFor(async () => expect(await stored()).toBe('My cold yard'))
+  })
 })
 
 describe('at display time', () => {

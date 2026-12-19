@@ -6,6 +6,7 @@
 // rotation (choux, légumineuses).
 import DONNEES from '../data/engrais-verts.json'
 import SOURCES from '../data/sources.json'
+import i18n from '../i18n/index.js'
 
 const GROUPES_SUIVIS = ['choux', 'legumineuses']
 const texte = t => typeof t === 'string' && t.trim() !== ''
@@ -52,6 +53,4 @@ const charge = chargerEngraisVerts()
 export const ENGRAIS_VERTS = charge.especes
 export const REGLES_ENGRAIS_VERTS = charge.regles
 
-export const engraisVert = cle => ENGRAIS_VERTS.find(e => e.cle === cle) ?? null
-
-export const formaterSemis = s => (s.repere === 'britannique' ? `${s.texte} (repère britannique)` : s.texte)
+export const formaterSemis = s => (s.repere === 'britannique' ? i18n.t('rotation.britishTiming', { text: s.texte }) : s.texte)

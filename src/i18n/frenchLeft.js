@@ -7,6 +7,7 @@ import App from '../App'
 import { db } from '../db/database'
 import { violations } from '../a11y/axe'
 import SOURCES from '../data/sources.json'
+import sourcesEn from './sheets/sources.en.json'
 
 /** Opens a page from the toolbar; `check` looks for leftover French and accessibility problems. */
 export async function openPage(name) {
@@ -22,13 +23,13 @@ export async function openPage(name) {
   return { u, body, check }
 }
 
-// Names, titles and addresses of sources are data too
-const sourceNames = SOURCES.sources.flatMap(s => [s.court, s.titre, s.auteur, s.url])
+// Titles and authors with no translation are shown as published; addresses too
+const sourceNames = SOURCES.sources.flatMap(s => [s.url, ...['titre', 'auteur'].filter(k => !sourcesEn[s.id][k]).map(k => s[k])])
 
 // Accents or common French words in what is read or announced, outside lang="fr"
 const FRENCH = /[àâçéèêëîïôûùœ«»]|\b(le|la|les|un|une|des|du|de|et|est|dans|avec|planche|cuve|niveau|arbre|poules?|semis|aucune?|année|plante|récolte|jours|semaines?)\b/i
 export async function frenchLeft(panel) {
-  // Names of chicken breeds are data: still in French
+  // Names of chicken breeds are proper names
   const names = (await db.races.toArray())
     .map(x => x.nom).concat(sourceNames).sort((a, b) => b.length - a.length)
   const withoutNames = text => names.reduce((rest, name) => rest.replaceAll(name, ''), text)
@@ -39,5 +40,5 @@ export async function frenchLeft(panel) {
     ...['aria-label', 'title', 'placeholder'].map(a => e.getAttribute(a) ?? ''),
   ])
   // French names that stay as they are in an English sentence
-  return texts.map(x => withoutNames(x).replace(/Québec\.ca|Météo-France/g, '')).filter(x => FRENCH.test(x) || /\b[a-z]+\.[a-z]+[.\w]*[A-Z]\w*/.test(x))
+  return texts.map(x => withoutNames(x).replace(/Québec\.ca|Météo-France|Centre-Val de Loire|Loir-et-Cher|Paupière|et al\./g, '')).filter(x => FRENCH.test(x) || /\b[a-z]+\.[a-z]+[.\w]*[A-Z]\w*/.test(x))
 }

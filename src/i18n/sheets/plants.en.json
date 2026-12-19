@@ -12,7 +12,11 @@
     "Poacées": "Poaceae",
     "Rosacées": "Rosaceae",
     "Solanacées": "Solanaceae",
-    "Tropaéolacées": "Tropaeolaceae"
+    "Tropaéolacées": "Tropaeolaceae",
+    "Hydrophyllacées": "Hydrophyllaceae",
+    "Limnanthacées": "Limnanthaceae",
+    "Polygonacées": "Polygonaceae",
+    "Poacées et légumineuses": "Poaceae and legumes"
   },
   "plants": {
     "betterave": {

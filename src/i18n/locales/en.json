@@ -584,7 +584,9 @@
     "bed": "Bed",
     "unnamedBed": "bed",
     "groupOf": "Group for {{bed}} in {{year}}",
-    "notInPlan": "Not in the plan"
+    "notInPlan": "Not in the plan",
+    "britishTiming": "{{text}} (British timing)",
+    "greenManureOption": "{{name}} — sown {{sowing}}"
   },
   "evidence": {
     "prouve": {
@@ -2028,8 +2030,8 @@
     "sourcesIntro": "Each piece of gardening data in the app has its source and a level of evidence. A value missing from the sources is never guessed: the sheet shows \"not provided\". To correct some data, open an issue or a pull request on the project repository (files <plants>src/data/plantes.json</plants> and <sources>src/data/sources.json</sources>).",
     "evidence": "Levels of evidence",
     "gardeningSources": "Sources of the gardening data",
-    "usedFor": "Used for: <text>{{text}}</text>",
-    "rights": "Rights: <text>{{text}}</text>",
+    "usedFor": "Used for: {{text}}",
+    "rights": "Rights: {{text}}",
     "readOn": "— read on {{date}}",
     "online": "Online data (optional features)",
     "onlineIntro": "These services are only contacted if you turn on the matching feature. Their data requires a credit, also shown next to the results.",

@@ -68,15 +68,18 @@ app so that it works offline.
 - `npm test` fails if a key, a placeholder or a plural form is missing.
 - What the gardener types (names of beds, levels…) is never translated.
 
-The **sheets** are translated apart from the interface, in `src/i18n/sheets/`, by the `cle` of
-each entry: plant names and notes (`plants.en.json`), companion planting (`companions.en.json`),
-pests, diseases and beneficial animals (`pests.en.json`), fruit trees and perennials
-(`fruits.en.json`, with the words that link a tree on the plan to its sheet). `src/data` and the
-database keep the French text, shown when a translation is missing. When you add or change an
-entry in `src/data`, update its English text too: `npm test` checks that every text is there,
-with the same figures.
+The **sheets** are translated apart from the interface, in `src/i18n/sheets/`, by the `cle` (or
+`id`) of each entry: plant names and notes (`plants.en.json`), companion planting
+(`companions.en.json`), pests, diseases and beneficial animals (`pests.en.json`), fruit trees and
+perennials (`fruits.en.json`, with the words that link a tree on the plan to its sheet), green
+manures (`greenManures.en.json`), sources (`sources.en.json`) and chicken breeds
+(`breeds.en.json`). `src/data` and the database keep the French text, shown when a translation is
+missing. When you add or change an entry in `src/data`, update its English text too: `npm test`
+checks that every text is there, with the same figures.
 
-The green manure sheets and the descriptions of the sources are still in French only. They are marked with `lang="fr"` for screen readers until they are done.
+Two things stay in their original language: the titles of the sources (`langue` in
+`src/data/sources.json` gives the language when it is not English) and the official French texts
+on water restrictions.
 
 ## Set up the project
 
