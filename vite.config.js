@@ -38,8 +38,8 @@ export default defineConfig({
         navigateFallback: '/permaplot/index.html',
       },
       manifest: {
-        name: 'Potager Manager',
-        short_name: 'Potager',
+        name: 'Permaplot',
+        short_name: 'Permaplot',
         description: 'Concevoir et suivre un potager en permaculture, hors ligne.',
         lang: 'fr',
         start_url: '/permaplot/',

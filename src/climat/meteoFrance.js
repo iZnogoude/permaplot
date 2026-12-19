@@ -14,7 +14,7 @@ export const ATTRIBUTION = {
   url: 'https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes',
   licence: 'Licence Ouverte 2.0',
   licenceUrl: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
-  modifications: 'Indicateurs calculés par Potager Manager à partir des températures et de la pluie quotidiennes.',
+  modifications: 'Indicateurs calculés par Permaplot à partir des températures et de la pluie quotidiennes.',
 }
 
 /** Listage des fichiers d'un département (seule information envoyée : son numéro). */

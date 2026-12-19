@@ -1,0 +1,214 @@
+{
+  "language": {
+    "label": "Langue / Language"
+  },
+  "common": {
+    "back": "Retour",
+    "next": "Suivant",
+    "notProvided": "Non renseigné"
+  },
+  "input": {
+    "number": "{{label}} : saisir un nombre entre {{min}} et {{max}}{{unit}}.",
+    "integer": "{{label}} : saisir un nombre entier entre {{min}} et {{max}}{{unit}}.",
+    "latitudeAndLongitude": "Position : renseigner la latitude et la longitude, ou aucune des deux."
+  },
+  "limits": {
+    "longueurTerrainM": "Longueur du terrain",
+    "largeurTerrainM": "Largeur du terrain",
+    "nordDeg": "Angle du nord",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "altitudeGpsM": "Altitude du terrain",
+    "altitudeNiveauCm": "Altitude du niveau",
+    "dimensionNiveauCm": "Dimension du niveau",
+    "capaciteCuveL": "Capacité de la cuve",
+    "hauteurCuveCm": "Hauteur de la cuve",
+    "hauteurSupportCm": "Hauteur du support",
+    "dimensionPlancheCm": "Dimension de la planche",
+    "profondeurBacCm": "Profondeur du bac",
+    "rayonSecteurM": "Taille du secteur",
+    "pressionBar": "Pression",
+    "et0MmJour": "ET0",
+    "pluieMm": "Pluie",
+    "surfaceToitureM2": "Surface de toiture",
+    "quantiteSemence": "Quantité de semences",
+    "hauteurArbreCm": "Hauteur de l'arbre",
+    "rayonCouronneM": "Rayon de la couronne",
+    "capacitePoules": "Capacité du poulailler",
+    "surfaceInterieureM2": "Surface intérieure",
+    "surfaceParcoursM2": "Surface du parcours",
+    "semainesGelee": "Semaines par rapport à la dernière gelée",
+    "semainesSemisAbri": "Durée du semis sous abri",
+    "temperatureSolC": "Température du sol",
+    "espacementPlanteCm": "Espacement des plantes",
+    "profondeurSemisCm": "Profondeur de semis",
+    "dureeLeveeJours": "Durée de levée",
+    "dureeRecolteJours": "Durée jusqu'à la récolte",
+    "coefficientCultural": "Coefficient cultural (Kc)",
+    "saison": "Saison (année)",
+    "quantitePlants": "Quantité",
+    "surfaceCultureM2": "Surface cultivée",
+    "voisinageCm": "Distance de voisinage",
+    "decalageJours": "Décalage",
+    "quantiteRecolte": "Quantité récoltée",
+    "phSol": "pH du sol",
+    "rubanSolCm": "Longueur du ruban",
+    "coucheBocalCm": "Épaisseur de couche",
+    "baisseDrainageCm": "Baisse du niveau d'eau",
+    "dureeDrainageH": "Durée de la mesure"
+  },
+  "units": {
+    "mm par jour": "mm par jour",
+    "poules": "poules",
+    "semaines": "semaines",
+    "jours": "jours",
+    "plants": "plants"
+  },
+  "wizard": {
+    "about": "À propos et licences",
+    "backToWizard": "Retour à l'assistant",
+    "steps": {
+      "welcome": "Bienvenue",
+      "terrain": "Terrain",
+      "gps": "Localisation",
+      "niveaux": "Niveaux",
+      "cuves": "Cuves IBC",
+      "poulailler": "Poulailler",
+      "recap": "Récap"
+    },
+    "welcome": {
+      "intro": "Configurons ensemble ton espace de culture.",
+      "duration": "Cet assistant prend environ 3 minutes et tout reste modifiable depuis l'Administration.",
+      "start": "Commencer"
+    },
+    "plot": {
+      "title": "Dimensions de la propriété",
+      "name": "Nom de la propriété",
+      "namePlaceholder": "Ex: La Ferme du Gardon",
+      "nameMissing": "Nom du jardin : saisir un nom.",
+      "length": "Longueur (m)",
+      "width": "Largeur (m)",
+      "north": "Angle Nord (°) — 0 = haut du plan = Nord"
+    },
+    "gps": {
+      "title": "Localisation GPS",
+      "hint": "Utilisée pour les calculs d'ensoleillement et les alertes météo.",
+      "detect": "Détecter ma position",
+      "detecting": "Détection…",
+      "unavailable": "Géolocalisation non disponible",
+      "failed": "Impossible de détecter la position",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "altitude": "Altitude (m)"
+    },
+    "levels": {
+      "title": "Niveaux / Terrasses",
+      "hint": "Définis les différentes hauteurs de terrain (terrasses, buttes…). L'altitude 0 correspond au point le plus bas.",
+      "defaultName": "Niveau {{number}}",
+      "firstName": "Niveau 1 (bas)",
+      "nameMissing": "Niveau {{number}} : saisir un nom.",
+      "altitudeOf": "Altitude du niveau {{number}}",
+      "nameLabel": "Nom du niveau {{number}}",
+      "altitudeLabel": "Altitude du niveau {{number}} (cm)",
+      "remove": "Supprimer le niveau {{number}}",
+      "add": "Ajouter un niveau"
+    },
+    "tanks": {
+      "title": "Cuves IBC",
+      "hint": "Ajoute tes cuves de stockage d'eau. La pression disponible se calcule ensuite, par planche raccordée, depuis le dénivelé entre la cuve et la planche.",
+      "capacityOf": "Capacité de {{name}}",
+      "standHeightOf": "Hauteur du support de {{name}}",
+      "heightOf": "Hauteur de {{name}}",
+      "nameLabel": "Nom de la cuve {{number}}",
+      "namePlaceholder": "Nom de la cuve",
+      "remove": "Supprimer la cuve {{number}}",
+      "capacity": "Capacité (L)",
+      "level": "Niveau",
+      "standHeight": "Hauteur support (cm)",
+      "height": "Hauteur cuve (cm)",
+      "heightPlaceholder": "fiche du fabricant",
+      "add": "Ajouter une cuve",
+      "pressure": "1 mètre de dénivelé entre la cuve et la planche = <strong>{{pressure}} bar</strong>. La hauteur de la cuve permet de calculer la pression cuve pleine ; tu peux la renseigner plus tard."
+    },
+    "coop": {
+      "title": "Poulailler",
+      "has": "J'ai (ou prévois) un poulailler",
+      "capacity": "Capacité max (poules)",
+      "indoorArea": "Surface intérieure (m²)",
+      "runArea": "Surface parcours (m²)",
+      "hint": "Tu pourras ajouter les occupants et leurs races depuis l'Administration."
+    },
+    "recap": {
+      "title": "Tout est prêt !",
+      "size": "{{length}} m × {{width}} m · Nord {{north}}°",
+      "gps": "GPS",
+      "levels_one": "{{count}} niveau",
+      "levels_other": "{{count}} niveaux",
+      "level": "{{name}} ({{altitude}} cm)",
+      "tanks_one": "{{count}} cuve IBC",
+      "tanks_other": "{{count}} cuves IBC",
+      "totalCapacity": "{{litres}} L au total",
+      "coop": "Poulailler prévu",
+      "noCoop": "Pas de poulailler",
+      "coopCapacity_one": "Capacité {{count}} poule · {{area}} m² int.",
+      "coopCapacity_other": "Capacité {{count}} poules · {{area}} m² int.",
+      "editHint": "Clique sur une carte pour la modifier. Tout sera modifiable depuis Administration.",
+      "nextHint": "Ensuite, la page « Créer mon potager » guide la suite : observer le terrain, placer zones et planches, diagnostiquer le sol, choisir les plantes, liste de courses.",
+      "finish": "Démarrer mon potager"
+    }
+  },
+  "toolbar": {
+    "label": "Barre d'outils",
+    "pagesLabel": "Pages",
+    "pages": {
+      "canvas": "Plan",
+      "jardin": "Au jardin",
+      "creation": "Créer mon potager",
+      "calendrier": "Calendrier",
+      "recoltes": "Récoltes",
+      "rotation": "Plan de rotation",
+      "sol": "Diagnostic du sol",
+      "climat": "Climat du terrain",
+      "meteo": "Météo à venir",
+      "chaleur": "Chaleur et sécheresse",
+      "semences": "Grainothèque",
+      "ravageurs": "Ravageurs et auxiliaires",
+      "fruitiers": "Fruitiers et vivaces",
+      "arrosage": "Arrosage",
+      "admin": "Administration",
+      "apropos": "À propos"
+    },
+    "add": "Ajouter un objet",
+    "objects": {
+      "planche": "Planche",
+      "arbre": "Arbre",
+      "niveau": "Niveau"
+    },
+    "sectors": {
+      "vent": "Secteur : vent dominant",
+      "soleil": "Secteur : course du soleil",
+      "ruissellement": "Secteur : ruissellement",
+      "gel": "Secteur : creux de gel"
+    },
+    "newObject": {
+      "bed": "Planche",
+      "tree": "Chêne",
+      "level": "Nouveau niveau"
+    },
+    "filters": "Filtres d'affichage",
+    "layers": {
+      "planches": "Planches",
+      "arbres": "Arbres",
+      "cuves": "Cuves",
+      "poulailler": "Poulailler",
+      "niveaux": "Niveaux",
+      "secteurs": "Secteurs",
+      "ombres": "Ombres portées"
+    },
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "recentre": "Recentrer sur le terrain",
+    "recentreShortcut": "Recentrer sur le terrain (Ctrl+0)",
+    "zoomLevel": "Niveau de zoom"
+  }
+}

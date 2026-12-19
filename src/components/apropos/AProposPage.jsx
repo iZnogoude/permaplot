@@ -11,7 +11,7 @@ export default function AProposPage() {
       <h2>À propos</h2>
 
       <section>
-        <h3>Potager Manager {version}</h3>
+        <h3>Permaplot {version}</h3>
         <p className="small">
           Logiciel libre sous licence GNU AGPL-3.0 : vous pouvez l&apos;utiliser, l&apos;étudier, le
           modifier et le partager. Toute version modifiée, même hébergée en ligne, doit publier son code.

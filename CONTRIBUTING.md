@@ -19,9 +19,10 @@ The project started in French and is moving to English step by step.
 - **New code, comments, commit messages and documentation: in English.** Existing French
   code is translated when someone works on it; please don't open a pull request that only
   renames things.
-- **Interface text: in French for now.** Until the app is multilingual, keep new text
-  consistent with the screens around it. If you don't write French, put the English text in
-  the pull request and we will translate it.
+- **Interface text: in French and English**, through the translation files (see
+  [Translations](#translations)). Screens are being moved there one by one; on a screen that
+  is still French only, keep new text consistent with what is around it. If you don't write
+  French, say so in the pull request and we will translate it.
 - **Keep these names in French**: database tables and fields, the keys used in
   `src/data/*.json`, and the `potager-manager` identifier in backup files. Changing them
   would break existing gardens and backups.
@@ -48,6 +49,24 @@ Words you will meet often in the code:
 | `sauvegarde` | backup |
 | `jardinier` | gardener (the user) |
 | `cle` | key, stable identifier |
+
+## Translations
+
+All translated text is in `src/i18n/locales/`, one JSON file per language, shipped with the
+app so that it works offline.
+
+- **In a component**: `const { t } = useTranslation()`, then `t('wizard.plot.title')`. Add
+  the key to **every** language file. Never build a sentence by joining pieces: use
+  placeholders (`{{name}}`) and plural forms (`_one`, `_other`).
+- **Numbers and dates**: use `formatNumber` and `formatDate` from `src/i18n/format.js`.
+- **New language**: copy `en.json`, translate the values (not the keys or the `{{…}}`
+  placeholders), then add the language to `LANGUAGES` and `resources` in
+  `src/i18n/index.js`. Please only suggest a language you can proofread.
+- `npm test` fails if a key, a placeholder or a plural form is missing.
+- What the gardener types (names of beds, levels…) is never translated.
+
+Most screens are still in French only, and so are the plant, pest and companion planting
+sheets. `App.jsx` marks these screens with `lang="fr"` for screen readers until they are done.
 
 ## Set up the project
 
@@ -80,7 +99,7 @@ npm run lint        # ESLint (React, hooks)
 - Tests live next to the code (`*.test.js`, `*.test.jsx`). A simulated IndexedDB database
   (`fake-indexeddb`, loaded by `src/test/setup.js`) is available, so code that uses Dexie
   can be tested without a browser. Clear the tables at the start of each test.
-- Lint still reports 33 warnings inherited from older code (unused imports and variables,
+- Lint still reports 22 warnings inherited from older code (unused imports and variables,
   apostrophes in JSX, three hooks rules in `GardenCanvas.jsx`). `npm run lint` fails if
   there are more: **don't raise the limit**, and lower it (`--max-warnings` in
   `package.json`) when you fix some.

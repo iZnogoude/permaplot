@@ -13,17 +13,19 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --max-warnings 33",
+    "lint": "eslint . --max-warnings 22",
     "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs",
     "verifier:licences": "node scripts/licences.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
+    "i18next": "^27.2.15",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@babel/core": "^7.29.17",

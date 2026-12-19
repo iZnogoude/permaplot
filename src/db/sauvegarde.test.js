@@ -86,10 +86,10 @@ describe('fichier refusé avec une erreur claire', () => {
     expect(lireFichierSauvegarde(JSON.stringify(valide())).schema).toBe(1)
   })
 
-  it('fichier qui ne vient pas de Potager Manager', async () => {
-    await refus({ ...valide(), application: 'autre' }, 'pas une sauvegarde de Potager Manager')
-    await refus([1, 2], 'pas une sauvegarde de Potager Manager')
-    await refus(null, 'pas une sauvegarde de Potager Manager')
+  it('fichier qui ne vient pas de Permaplot', async () => {
+    await refus({ ...valide(), application: 'autre' }, 'pas une sauvegarde de Permaplot')
+    await refus([1, 2], 'pas une sauvegarde de Permaplot')
+    await refus(null, 'pas une sauvegarde de Permaplot')
   })
 
   it('version de format ou de schéma plus récente que l\'application', async () => {

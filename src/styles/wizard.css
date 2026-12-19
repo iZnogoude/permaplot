@@ -147,3 +147,10 @@
 .recap-card .recap-texte { display: flex; flex-direction: column; gap: 2px }
 .recap-card strong { font-size: 14px; color: var(--text-0) }
 .recap-card .recap-texte > span { font-size: 11px; color: var(--text-2) }
+
+/* ── Footer: language and licences ── */
+.wizard-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--s3); padding: 0 var(--s6) var(--s4);
+}
+.wizard-footer .lien-apropos { margin-top: 0 }
