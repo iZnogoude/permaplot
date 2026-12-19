@@ -1,7 +1,7 @@
 {
   "name": "potager-manager-v2",
   "private": true,
-  "version": "0.10.17",
+  "version": "0.10.18",
   "repository": {
     "type": "git",
     "url": "https://github.com/iZnogoude/permaplot"
@@ -48,5 +48,10 @@
     "vitest": "^5.1.2",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.9"
+    }
   }
 }
