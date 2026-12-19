@@ -126,6 +126,9 @@ npm run lint        # ESLint (React, hooks)
   there are more: **don't raise the limit**, and lower it (`--max-warnings` in
   `package.json`) when you fix some.
 
+`overrides` in `package.json` gives `workbox-build` a newer `glob` than the one it asks for, which
+has security alerts (issue 83). Remove it once `workbox-build` asks for a fixed version itself.
+
 ## README screenshots
 
 When a change is visible on the plan, the calendar or the watering screen, take the

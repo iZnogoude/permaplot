@@ -14,6 +14,7 @@ format and database version.
 
 ## 0.10 — Multilingual app
 
+- **0.10.18** (2026-12-19): Security alerts fixed in the build tools; the app itself does not change — [PR 104](https://github.com/iZnogoude/permaplot/pull/104), [issue 83](https://github.com/iZnogoude/permaplot/issues/83)
 - **0.10.17** (2026-12-19): Administration usable on a phone: menu above the content, tables as cards — [PR 103](https://github.com/iZnogoude/permaplot/pull/103)
 - **0.10.16** (2026-12-19): Reminder to download a backup after 7 days — [PR 102](https://github.com/iZnogoude/permaplot/pull/102)
 - **0.10.15** (2026-12-19): Automatic backup to a folder of your computer, which your cloud can synchronise — [PR 101](https://github.com/iZnogoude/permaplot/pull/101)
