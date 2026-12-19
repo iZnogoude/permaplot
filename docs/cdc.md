@@ -340,11 +340,12 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   sur la stack finale.
 
 ## 8. Gouvernance open source
-- Dépôt public `permaplot`, licence AGPL-3.0, documentation en français.
+- Dépôt public `permaplot`, licence AGPL-3.0. Documentation des contributeurs en anglais,
+  README aussi en français ; ce CDC reste en français pour l'instant.
 - Guide de contribution, modèles d'issues et de pull requests, CI sur chaque pull
   request.
 - Les exigences de ce CDC deviennent des issues ; les plus simples sont étiquetées
-  `bon premier ticket` pour accueillir de nouveaux contributeurs.
+  `good first issue` pour accueillir de nouveaux contributeurs.
 
 ## 9. Feuille de route
 | Lot | Contenu | Exigences |
@@ -609,6 +610,10 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   préparer une application multilingue et accueillir des contributions hors de la
   francophonie. L'adresse du site devient `/permaplot/`. L'identifiant `potager-manager`
   des fichiers de sauvegarde ne change pas : c'est un contrat.
+- 19/12/2026 : le projet passe à l'anglais par étapes, pour s'ouvrir aux contributions
+  (remplace « documentation en français », décision du 06/12/2026). README, guide de
+  contribution et modèles GitHub en anglais d'abord ; nouveau code en anglais ; interface
+  multilingue ensuite. Tables, champs et clés de données restent en français.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

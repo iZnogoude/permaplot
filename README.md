@@ -1,69 +1,88 @@
-# Potager Manager
+# Permaplot
 
-Application libre pour concevoir et suivre un potager en permaculture : plan du terrain
-en terrasses, planches, arbres, cuves de récupération d'eau, poulailler, et
-dimensionnement d'un arrosage gravitaire.
+**English** · [Français](README.fr.md)
 
-- **Vos données restent chez vous** : pas de serveur, pas de compte. Tout est stocké
-  dans votre navigateur (IndexedDB).
-- **Hors ligne** : application web installable (PWA), utilisable au jardin sans réseau.
-- **Libre** : licence [AGPL-3.0](LICENSE). Les contributions sont bienvenues.
+A free and open source app to design and run a permaculture kitchen garden: a map of your
+plot, what grows where and when, companion planting, crop rotation, and gravity-fed
+watering from rainwater tanks.
 
-> **État : prototype.** Le plan, l'arrosage et l'administration fonctionnent, mais il
-> manque encore la sauvegarde (export/import) et plusieurs défauts sont connus. Ne
-> comptez pas encore dessus pour garder vos données : vider les données du navigateur
-> efface tout. Le détail est dans le [cahier des charges](docs/cdc.md).
+**[Open the app](https://iznogoude.github.io/permaplot/)**
 
-## Fonctionnalités actuelles
+- **Your data stays with you**: no server, no account. Everything is stored in your
+  browser (IndexedDB).
+- **Offline first**: an installable web app (PWA) that works in the garden without a
+  network connection.
+- **Sourced advice**: gardening data cites its source and shows how strong the evidence is
+  (proven, recognised, tradition, myth).
+- **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
-- **Assistant de démarrage** en 7 étapes : terrain, orientation, position, terrasses,
-  cuves IBC, poulailler.
-- **Plan interactif** : zoom à la molette, déplacement (clic molette ou Ctrl + glisser),
-  sélection et déplacement des objets, filtres par type.
-- **Arrosage** : stock d'eau total, pression gravitaire par planche, matériel et avertissement
-  quand la pression est sous son minimum, besoin en eau des planches, autonomie et remplissage des cuves.
-- **Administration** : terrasses, cuves, poulailler, base de plantes, races de poules.
+> **The interface is in French only for now**, and still shows the project's former name,
+> "Potager Manager" (*potager* is French for kitchen garden). Making the app multilingual,
+> starting with English, is the next milestone.
 
-Ce qui vient ensuite (cultures par planche, calendrier cultural, associations de
-plantes, carte…) est décrit et priorisé dans le [cahier des charges](docs/cdc.md).
+> **Status: under active development.** Your garden lives in your browser: clearing the
+> browser's data erases it. Export a backup regularly (*Administration › Sauvegarde*).
 
-## Lancer le projet
+## Features
 
-Prérequis : [Node.js](https://nodejs.org/) 20 ou plus récent.
+- **Plan**: an interactive map of the plot with terraces, beds, trees, water tanks and a
+  chicken coop; permaculture zones and sectors; tree shadows by season and time of day.
+- **Creation guide**: observe the site, test the soil, choose and place the beds, then work
+  out plant numbers and a shopping list.
+- **Crops**: crops per bed and season, a calendar based on your last frost date, a dated
+  journal, harvests, crop rotation and a seed inventory.
+- **Reference sheets**: vegetables, companion planting, green manures, fruit trees and
+  perennials, pests, diseases and beneficial insects.
+- **Watering**: gravity pressure for each bed, equipment check, water needs and how long
+  the tanks will last.
+- **Climate and weather** (optional, needs a network connection): frost dates from past
+  weather, forecasts, heat and drought advice.
+- **Backup**: export and import all your data as a JSON file.
+
+Some online features only cover **France**: Météo-France station records, projections of
+very hot days, and water restrictions. Network features are optional and off by default;
+[docs/reseau.md](docs/reseau.md) (in French) lists exactly what each one sends and to whom.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 22 (22.12 or later).
 
 ```bash
+git clone https://github.com/iZnogoude/permaplot.git
+cd permaplot
 npm ci
 npm run dev
 ```
 
-Puis ouvrir l'adresse affichée (par défaut `http://localhost:5173/permaplot/`).
+Then open the address shown (by default `http://localhost:5173/permaplot/`).
 
-Construire la version de production : `npm run build` (résultat dans `dist/`).
+To build for production, run `npm run build`; the result goes to `dist/`.
 
-## Structure du code
+## Code layout
 
 ```
 src/
-├── main.jsx                 # Point d'entrée, styles globaux
-├── App.jsx                  # Choix de l'écran (assistant, plan, arrosage, admin)
-├── AppContext.jsx           # État global et chargement des données
-├── db/database.js           # Schéma Dexie (IndexedDB) et données de départ
-├── components/
-│   ├── wizard/Wizard.jsx    # Assistant de démarrage
-│   ├── canvas/              # Plan (GardenCanvas) et barre d'outils (Toolbar)
-│   ├── panels/RightPanel.jsx# Panneau latéral, éditeur par type d'objet
-│   ├── arrosage/            # Écran arrosage
-│   └── admin/               # Écran administration
-└── styles/                  # CSS par écran
+├── App.jsx, AppContext.jsx  # Screen switching, global state
+├── *.js                     # Calculations: watering, calendar, rotation, soil, shadows…
+├── components/              # React screens, one folder per screen
+├── catalogue/               # Loading and checking the gardening data
+├── data/                    # Gardening data and its sources (JSON)
+├── db/                      # Database schema, migrations, backups (Dexie / IndexedDB)
+├── climat/, meteo/, eau/    # Optional network features
+└── styles/                  # CSS
 ```
 
-## Contribuer
+File names and identifiers are in French for historical reasons. The
+[contributing guide](CONTRIBUTING.md#language) has a short glossary.
 
-Lisez le [guide de contribution](CONTRIBUTING.md). Les idées et les bugs passent par les
-[issues](../../issues).
+## Contributing
+
+Gardener, developer or both: start with the [contributing guide](CONTRIBUTING.md). Bugs and
+ideas go through the [issues](https://github.com/iZnogoude/permaplot/issues), in English or
+French.
 
 ## Licence
 
-[GNU Affero General Public License v3.0](LICENSE). Vous pouvez utiliser, modifier et
-redistribuer ce logiciel ; toute version modifiée, y compris mise en ligne, doit être
-publiée sous la même licence avec son code source.
+[GNU Affero General Public License v3.0](LICENSE). You may use, modify and redistribute
+this software; any modified version, including one offered over a network, must be released
+under the same licence with its source code.
