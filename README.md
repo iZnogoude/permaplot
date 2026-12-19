@@ -8,6 +8,8 @@ watering from rainwater tanks.
 
 **[Open the app](https://iznogoude.github.io/permaplot/)**
 
+![The plan: two terraces with beds, trees, water tanks and a chicken coop](docs/screenshots/en/plan.png)
+
 - **Your data stays with you**: no server, no account. Everything is stored in your
   browser (IndexedDB).
 - **Offline first**: an installable web app (PWA) that works in the garden without a
@@ -38,6 +40,12 @@ watering from rainwater tanks.
 - **Climate and weather** (optional, needs a network connection): frost dates from past
   weather, forecasts, heat and drought advice.
 - **Backup**: export and import all your data as a JSON file.
+
+| Calendar, from your last frost date | Watering, with the pressure for each bed |
+|---|---|
+| ![Calendar with the sowing, planting and harvest periods of each crop](docs/screenshots/en/calendar.png) | ![Watering screen: tanks, connected beds and available pressure](docs/screenshots/en/watering.png) |
+
+*Example garden. The parts still in French are being translated.*
 
 Some online features only cover **France**: Météo-France station records, projections of
 very hot days, and water restrictions. Network features are optional and off by default;
