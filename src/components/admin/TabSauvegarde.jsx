@@ -6,6 +6,7 @@ import {
   nomFichierSauvegarde, resumeSauvegarde, ErreurSauvegarde,
 } from '../../db/sauvegarde'
 import { formatDateTime } from '../../i18n/format'
+import AutoBackup from './AutoBackup'
 import StorageProtection from './StorageProtection'
 
 /** Propose au navigateur de télécharger toutes les données dans un fichier JSON. */
@@ -164,6 +165,7 @@ export default function TabSauvegarde({ onImport }) {
       {erreur && <p className="field-error" role="alert">{erreur}</p>}
       {bilan && <p className="info-badge" role="status">{bilan}</p>}
 
+      <AutoBackup />
       <StorageProtection />
     </div>
   )

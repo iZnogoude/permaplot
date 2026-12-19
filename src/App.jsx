@@ -5,6 +5,7 @@ import Toolbar from './components/canvas/Toolbar'
 import GardenCanvas from './components/canvas/GardenCanvas'
 import RightPanel from './components/panels/RightPanel'
 import AdminPage from './components/admin/AdminPage'
+import { AutoBackupNotice } from './components/admin/AutoBackup'
 import ArrosagePage from './components/arrosage/ArrosagePage'
 import CalendrierPage from './components/calendrier/CalendrierPage'
 import RecoltesPage from './components/recoltes/RecoltesPage'
@@ -38,6 +39,7 @@ function AppInner() {
   return (
     <div className="app-layout">
       <Toolbar />
+      <AutoBackupNotice />
       <div className="app-body">
         {page === 'canvas' && (
           <>

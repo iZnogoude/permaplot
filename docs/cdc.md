@@ -632,6 +632,12 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   (`navigator.storage.persist`) : à la création du potager, puis à l'ouverture tant que ce
   n'est pas accordé, au plus tous les 30 jours. État et bouton dans Administration ›
   Sauvegarde. Le navigateur décide ; les sauvegardes restent nécessaires.
+- 19/12/2026 : **sauvegarde automatique** facultative dans un dossier choisi par le jardinier
+  (File System Access, Chrome et Edge sur ordinateur) : un fichier par jour et par appareil,
+  réécrit après chaque changement, jamais supprimé, au format de F0.1. Le cloud passe par le
+  logiciel de synchronisation du jardinier : l'application n'envoie rien et ne demande aucun
+  compte. Le dossier reste propre à l'appareil, hors des sauvegardes. La synchronisation
+  entre appareils n'est pas traitée.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module
