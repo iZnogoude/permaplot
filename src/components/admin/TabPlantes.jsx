@@ -77,8 +77,8 @@ function LigneFiche({ plante, champ, rendu }) {
     <tr>
       <th scope="row">{t(`plants.fields.${champ}`)}</th>
       <td>{valeur}</td>
-      <td className="muted">{source}</td>
-      <td><Niveau niveau={niveau} /></td>
+      <td className="muted" data-label={t('plants.columns.source')}>{source}</td>
+      <td data-label={t('plants.columns.evidence')}><Niveau niveau={niveau} /></td>
     </tr>
   )
 }
@@ -121,7 +121,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
         <span className="info-badge">{origine(plante)}</span>
       </div>
       <RappelGel onSaisir={onSaisirGel} />
-      <table className="admin-table fiche-plante">
+      <table className="admin-table fiche-plante cards-on-phone">
         <thead><tr><th scope="col">{t('plants.columns.field')}</th><th scope="col">{t('plants.columns.value')}</th><th scope="col">{t('plants.columns.source')}</th><th scope="col">{t('plants.columns.evidence')}</th></tr></thead>
         <tbody>
           {LIGNES.map(([champ, rendu]) => (

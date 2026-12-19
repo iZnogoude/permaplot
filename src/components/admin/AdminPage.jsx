@@ -178,13 +178,13 @@ function TabNiveaux({ niveaux, onUpdate }) {
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> {t('common.add')}</button>
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <table className="admin-table">
+      <table className="admin-table cards-on-phone">
         <thead><tr><th>{t('common.name')}</th><th>{t('admin.levels.altitude')}</th><th><span className="sr-only">{t('common.actions')}</span></th></tr></thead>
         <tbody>
           {niveaux.map(n => (
             <tr key={n.id}>
-              <td><input aria-label={t('admin.levels.nameOf', { name: n.nom })} defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
-              <td><input aria-label={t('admin.levels.altitudeOf', { name: n.nom })} type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value, e.target)} /></td>
+              <td data-label={t('common.name')}><input aria-label={t('admin.levels.nameOf', { name: n.nom })} defaultValue={n.nom} onBlur={e => update(n.id, 'nom', e.target.value)} /></td>
+              <td data-label={t('admin.levels.altitude')}><input aria-label={t('admin.levels.altitudeOf', { name: n.nom })} type="number" defaultValue={n.altitudeCm} onBlur={e => update(n.id, 'altitudeCm', e.target.value, e.target)} /></td>
               <td><button className="btn-icon danger" onClick={() => del(n.id)} aria-label={t('admin.levels.remove', { name: n.nom })} title={t('admin.levels.remove', { name: n.nom })}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
@@ -233,7 +233,7 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> {t('common.add')}</button>
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <table className="admin-table">
+      <table className="admin-table cards-on-phone">
         <thead><tr><th>{t('common.name')}</th><th>{t('wizard.tanks.capacity')}</th><th>{t('wizard.tanks.level')}</th><th>{t('admin.tanks.stand')}</th><th>{t('wizard.tanks.height')}</th><th>{t('admin.tanks.bottom')}</th><th><span className="sr-only">{t('common.actions')}</span></th></tr></thead>
         <tbody>
           {cuves.map(c => {
@@ -241,17 +241,17 @@ function TabCuves({ cuves, niveaux, onUpdate }) {
             const fond = niv ? niv.altitudeCm + (c.hauteurSupportCm || 0) : null
             return (
               <tr key={c.id}>
-                <td><input aria-label={t('admin.tanks.nameOf', { name: c.nom })} defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
-                <td><input aria-label={t('admin.tanks.capacityOf', { name: c.nom })} type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value, e.target)} /></td>
-                <td>
+                <td data-label={t('common.name')}><input aria-label={t('admin.tanks.nameOf', { name: c.nom })} defaultValue={c.nom} onBlur={e => update(c.id, 'nom', e.target.value)} /></td>
+                <td data-label={t('wizard.tanks.capacity')}><input aria-label={t('admin.tanks.capacityOf', { name: c.nom })} type="number" defaultValue={c.capaciteL} onBlur={e => update(c.id, 'capaciteL', e.target.value, e.target)} /></td>
+                <td data-label={t('wizard.tanks.level')}>
                   <select aria-label={t('admin.tanks.levelOf', { name: c.nom })} defaultValue={c.niveauId || ''} onChange={e => update(c.id, 'niveauId', e.target.value)}>
                     <option value="">—</option>
                     {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
                   </select>
                 </td>
-                <td><input aria-label={t('admin.tanks.standHeightOf', { name: c.nom })} type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value, e.target)} /></td>
-                <td><input aria-label={t('admin.tanks.heightOf', { name: c.nom })} type="number" min="0" placeholder={t('panel.toFillIn')} defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value, e.target)} /></td>
-                <td title={t('admin.tanks.bottomHint')}>{fond === null ? t('admin.tanks.noLevel') : fond}</td>
+                <td data-label={t('admin.tanks.stand')}><input aria-label={t('admin.tanks.standHeightOf', { name: c.nom })} type="number" defaultValue={c.hauteurSupportCm} onBlur={e => update(c.id, 'hauteurSupportCm', e.target.value, e.target)} /></td>
+                <td data-label={t('wizard.tanks.height')}><input aria-label={t('admin.tanks.heightOf', { name: c.nom })} type="number" min="0" placeholder={t('panel.toFillIn')} defaultValue={c.hauteurCuveCm ?? ''} onBlur={e => update(c.id, 'hauteurCuveCm', e.target.value, e.target)} /></td>
+                <td data-label={t('admin.tanks.bottom')} title={t('admin.tanks.bottomHint')}>{fond === null ? t('admin.tanks.noLevel') : fond}</td>
                 <td><button className="btn-icon danger" onClick={() => del(c.id)} aria-label={t('admin.tanks.remove', { name: c.nom })} title={t('admin.tanks.remove', { name: c.nom })}><Trash2 size={13} aria-hidden="true"/></button></td>
               </tr>
             )
@@ -314,18 +314,18 @@ function TabPoulailler({ poulailler, onUpdate }) {
         <h4>{t('admin.coop.occupants')}</h4>
         <button className="btn-secondary small" onClick={addOccupant}><Plus size={14}/> {t('admin.coop.add')}</button>
       </div>
-      <table className="admin-table">
+      <table className="admin-table cards-on-phone">
         <thead><tr><th>{t('admin.coop.name')}</th><th>{t('admin.coop.breed')}</th><th>{t('admin.coop.laying')}</th><th><span className="sr-only">{t('common.actions')}</span></th></tr></thead>
         <tbody>
           {(poulailler.occupants || []).map((o, i) => (
             <tr key={i}>
-              <td><input aria-label={t('admin.coop.nameOf', { number: i + 1 })} defaultValue={o.nom} onBlur={e => updateOccupant(i, 'nom', e.target.value)} placeholder={t('admin.coop.example')} /></td>
-              <td>
+              <td data-label={t('admin.coop.name')}><input aria-label={t('admin.coop.nameOf', { number: i + 1 })} defaultValue={o.nom} onBlur={e => updateOccupant(i, 'nom', e.target.value)} placeholder={t('admin.coop.example')} /></td>
+              <td data-label={t('admin.coop.breed')}>
                 <select aria-label={t('admin.coop.breedOf', { number: i + 1 })} value={o.raceNom} onChange={e => updateOccupant(i, 'raceNom', e.target.value)}>
                   {allRaces.map(r => <option key={r.id} value={r.nom}>{r.nom}</option>)}
                 </select>
               </td>
-              <td>{o.ponteJour}</td>
+              <td data-label={t('admin.coop.laying')}>{o.ponteJour}</td>
               <td><button className="btn-icon danger" onClick={() => removeOccupant(i)} aria-label={t('admin.coop.remove', { name: o.nom || i + 1 })} title={t('admin.coop.remove', { name: o.nom || i + 1 })}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
@@ -359,15 +359,15 @@ function TabRaces() {
         <h3>{t('admin.breeds.title')}</h3>
         <button className="btn-secondary small" onClick={add}><Plus size={14}/> {t('common.add')}</button>
       </div>
-      <table className="admin-table">
+      <table className="admin-table cards-on-phone">
         <thead><tr><th>{t('admin.coop.breed')}</th><th>{t('admin.breeds.laying')}</th><th>{t('admin.breeds.hardiness')}</th><th>{t('admin.breeds.suitedTo')}</th><th><span className="sr-only">{t('common.actions')}</span></th></tr></thead>
         <tbody>
           {races.map(r => (
             <tr key={r.id}>
-              <td><input aria-label={t('admin.breeds.nameOf', { name: r.nom })} defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
-              <td><input aria-label={t('admin.breeds.layingOf', { name: r.nom })} type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
-              <td><input aria-label={t('admin.breeds.hardinessOf', { name: r.nom })} type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
-              <td><input aria-label={t('admin.breeds.suitedToOf', { name: r.nom })} key={i18n.language} defaultValue={suitedTo(r.adaptation)} onBlur={e => update(r.id, 'adaptation', storedSuitedTo(e.target.value))} /></td>
+              <td data-label={t('admin.coop.breed')}><input aria-label={t('admin.breeds.nameOf', { name: r.nom })} defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
+              <td data-label={t('admin.breeds.laying')}><input aria-label={t('admin.breeds.layingOf', { name: r.nom })} type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
+              <td data-label={t('admin.breeds.hardiness')}><input aria-label={t('admin.breeds.hardinessOf', { name: r.nom })} type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
+              <td className="cell-wide" data-label={t('admin.breeds.suitedTo')}><input aria-label={t('admin.breeds.suitedToOf', { name: r.nom })} key={i18n.language} defaultValue={suitedTo(r.adaptation)} onBlur={e => update(r.id, 'adaptation', storedSuitedTo(e.target.value))} /></td>
               <td><button className="btn-icon danger" onClick={() => del(r.id)} aria-label={t('admin.breeds.remove', { name: r.nom })} title={t('admin.breeds.remove', { name: r.nom })}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}
