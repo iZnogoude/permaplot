@@ -6,6 +6,7 @@
 // `decalages` { semisAbri, miseEnPlace, recolte } décale les dates calculées, en jours ;
 // `mode` retient la façon de mettre en place quand le catalogue en propose plusieurs.
 import { dateGelRetenue } from './gel.js'
+import i18n from './i18n'
 import TACHES from './data/taches.json'
 
 export function ajouterJours(iso, jours) {
@@ -33,7 +34,7 @@ export function calendrierCulture({ plante, culture = {}, gel, annee }) {
   const etapes = []
   const manques = []
   if (!dateGel) return { modes, mode, etapes, manques }
-  if (!option) return { modes, mode, etapes, manques: ['Pas de dates de semis ou de plantation dans le catalogue.'] }
+  if (!option) return { modes, mode, etapes, manques: [i18n.t('calendar.missing.catalogue')] }
 
   const gelee = `${annee}-${dateGel}`
   const semaines = n => ajouterJours(gelee, Math.round(n * 7))
@@ -64,18 +65,19 @@ export function calendrierCulture({ plante, culture = {}, gel, annee }) {
 
   const place = ajouter('miseEnPlace', mode, miseEnPlace, mode === 'semis' ? culture.dateSemis : culture.datePlantation)
   if (!place) {
-    const quand = option.solMinC !== undefined ? `quand le sol atteint ${option.solMinC} °C` : 'dès que le sol est dégelé'
-    manques.push(`Mise en place ${quand} : à saisir, elle ne se calcule pas depuis la gelée.`)
+    manques.push(option.solMinC !== undefined
+      ? i18n.t('calendar.missing.soilTemperature', { temperature: option.solMinC })
+      : i18n.t('calendar.missing.soilThawed'))
   }
 
   const r = plante.recolteJours
   if (!r) {
-    manques.push('Durée jusqu\'à la récolte non renseignée.')
+    manques.push(i18n.t('calendar.missing.harvestTime'))
     return { modes, mode, etapes, manques }
   }
   const depart = r.depuis === 'semis' ? (mode === 'repiquage' ? semisAbri : place) : (mode === 'semis' ? null : place)
   if (!depart) {
-    if (place) manques.push('Récolte non calculable : la source la compte depuis une étape sans date.')
+    if (place) manques.push(i18n.t('calendar.missing.harvestStart'))
     return { modes, mode, etapes, manques }
   }
   ajouter('recolte', 'recolte', {

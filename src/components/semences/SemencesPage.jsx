@@ -1,15 +1,18 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Trash2, Plus } from 'lucide-react'
 import { db } from '../../db/database'
-import { UNITES_SEMENCE, SOURCE_CONSERVATION, dureeConservation, etatSemence, lireSemence } from '../../semences'
+import { UNITES_SEMENCE, SOURCE_CONSERVATION, dureeConservation, etatSemence, lireSemence, texteDuree } from '../../semences'
 import { sourceDe } from '../../catalogue/catalogue'
+import { compareText, formatNumber } from '../../i18n/format'
 
 // ─── Grainothèque : stock de semences et péremption (CDC F2.7, #35) ──────────
 
 const VIDE = { planteId: '', variete: '', provenance: '', annee: '', quantite: '', unite: 'graines' }
 
 export default function SemencesPage() {
+  const { t } = useTranslation()
   const donnees = useLiveQuery(async () => ({
     semences: await db.semences.toArray(),
     plantes: await db.plantes.toArray(),
@@ -17,9 +20,9 @@ export default function SemencesPage() {
   const [saisie, setSaisie] = useState(VIDE)
   const [erreur, setErreur] = useState('')
 
-  if (!donnees) return <p className="muted">Chargement…</p>
+  if (!donnees) return <p className="muted">{t('common.loading')}</p>
   const parId = new Map(donnees.plantes.map(p => [p.id, p]))
-  const nom = id => parId.get(id)?.nom ?? 'plante supprimée'
+  const nom = id => parId.get(id)?.nom ?? t('crops.deletedPlant')
   const champ = cle => ({ value: saisie[cle], onChange: e => setSaisie(s => ({ ...s, [cle]: e.target.value })) })
 
   async function ajouter(e) {
@@ -32,42 +35,42 @@ export default function SemencesPage() {
   }
 
   const lots = [...donnees.semences].sort((a, b) =>
-    nom(a.planteId).localeCompare(nom(b.planteId), 'fr') || (a.annee ?? 0) - (b.annee ?? 0))
-  const choix = donnees.plantes.filter(p => !p.retiree).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+    compareText(nom(a.planteId), nom(b.planteId)) || (a.annee ?? 0) - (b.annee ?? 0))
+  const choix = donnees.plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
   const source = sourceDe(SOURCE_CONSERVATION)
 
   return (
     <div className="page-calendrier">
-      <h2>Grainothèque</h2>
+      <h2>{t('seeds.title')}</h2>
 
-      <form className="form-semence" onSubmit={ajouter} aria-label="Ajouter des semences">
-        <label>Plante
+      <form className="form-semence" onSubmit={ajouter} aria-label={t('seeds.form')}>
+        <label>{t('seeds.plant')}
           <select {...champ('planteId')}>
-            <option value="">— Choisir</option>
+            <option value="">{t('seeds.choose')}</option>
             {choix.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
           </select>
         </label>
-        <label>Variété<input {...champ('variete')} /></label>
-        <label>Provenance<input {...champ('provenance')} placeholder="achat, échange, récolte…" /></label>
-        <label>Année des graines<input type="number" {...champ('annee')} /></label>
-        <label>Quantité<input type="number" {...champ('quantite')} /></label>
-        <label>Unité
+        <label>{t('seeds.variety')}<input {...champ('variete')} /></label>
+        <label>{t('seeds.origin')}<input {...champ('provenance')} placeholder={t('seeds.originExample')} /></label>
+        <label>{t('seeds.seedYear')}<input type="number" {...champ('annee')} /></label>
+        <label>{t('seeds.quantity')}<input type="number" {...champ('quantite')} /></label>
+        <label>{t('seeds.unit')}
           <select {...champ('unite')}>
             {Object.entries(UNITES_SEMENCE).map(([cle, libelle]) => <option key={cle} value={cle}>{libelle}</option>)}
           </select>
         </label>
-        <button type="submit" className="btn-primary small"><Plus size={13} aria-hidden="true"/> Ajouter</button>
+        <button type="submit" className="btn-primary small"><Plus size={13} aria-hidden="true"/> {t('seeds.add')}</button>
       </form>
       {erreur && <p className="field-error">{erreur}</p>}
 
       {lots.length === 0
-        ? <p className="panel-empty">Aucune semence notée.</p>
+        ? <p className="panel-empty">{t('seeds.empty')}</p>
         : (
           <table className="table-recoltes">
             <thead>
               <tr>
-                <th scope="col">Plante</th><th scope="col">Variété</th><th scope="col">Provenance</th>
-                <th scope="col">Année</th><th scope="col">Quantité</th><th scope="col">Conservation</th><th scope="col">Retirer</th>
+                <th scope="col">{t('seeds.plant')}</th><th scope="col">{t('seeds.variety')}</th><th scope="col">{t('seeds.origin')}</th>
+                <th scope="col">{t('seeds.year')}</th><th scope="col">{t('seeds.quantity')}</th><th scope="col">{t('seeds.storage')}</th><th scope="col">{t('common.remove')}</th>
               </tr>
             </thead>
             <tbody>
@@ -82,14 +85,14 @@ export default function SemencesPage() {
                     <td>{lot.variete || '—'}</td>
                     <td>{lot.provenance || '—'}</td>
                     <td>{lot.annee ?? '—'}</td>
-                    <td>{lot.quantite === null ? '—' : `${lot.quantite.toLocaleString('fr-FR')} ${UNITES_SEMENCE[lot.unite]}`}</td>
+                    <td>{lot.quantite === null ? '—' : `${formatNumber(lot.quantite)} ${UNITES_SEMENCE[lot.unite]}`}</td>
                     <td>
                       {etat
                         ? <span className={`semence-${etat.niveau}`}>{etat.message}</span>
-                        : <span className="muted">{!duree ? 'durée non renseignée' : !lot.annee ? 'année non renseignée' : `environ ${duree} an${duree > 1 ? 's' : ''}`}</span>}
+                        : <span className="muted">{!duree ? t('seeds.lifeUnknown') : !lot.annee ? t('seeds.yearUnknown') : texteDuree(duree)}</span>}
                     </td>
                     <td>
-                      <button className="btn-icon danger" aria-label={`Retirer ${libelle}`} title="Retirer"
+                      <button className="btn-icon danger" aria-label={t('seeds.removeNamed', { name: libelle })} title={t('common.remove')}
                         onClick={() => db.semences.delete(lot.id)}><Trash2 size={13} aria-hidden="true"/></button>
                     </td>
                   </tr>
@@ -100,8 +103,7 @@ export default function SemencesPage() {
         )}
 
       <p className="small muted">
-        Durées de conservation : {source.court} (recommandation d&apos;un organisme de référence), pour des
-        graines bien sèches gardées au froid dans un récipient étanche. Ailleurs, elles durent moins.
+        {t('seeds.note', { source: source.court })}
       </p>
     </div>
   )

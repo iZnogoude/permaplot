@@ -5,16 +5,16 @@
 // `derniere` : dernière gelée de printemps ; `premiere` : première gelée d'automne ;
 // `risque` : la date de dernière gelée retenue pour les calculs.
 import { getSetting, setSetting } from './db/database.js'
+import i18n from './i18n'
+import { formatDate } from './i18n/format'
+import { labels } from './i18n/labels'
 
 export const MOIS = [
   'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
   'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
 ]
 
-export const RISQUES = {
-  mediane: '1 année sur 2 avec une gelée plus tardive',
-  quintile: '1 année sur 5 avec une gelée plus tardive',
-}
+export const RISQUES = labels('frost.risks', ['mediane', 'quintile'])
 
 // Le 29 février est écarté : la date doit exister chaque année
 const JOURS_DU_MOIS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -66,9 +66,11 @@ export function dateGelRetenue(gel) {
 
 /** « 15 avril », « 1er mai » ; « non renseigné » sans date. */
 export function formaterJourMois(date) {
-  if (!date) return 'non renseigné'
-  const [m, j] = date.split('-').map(Number)
-  return `${j === 1 ? '1er' : j} ${MOIS[m - 1]}`
+  if (!date) return i18n.t('frost.notSet')
+  const jour = `2001-${date}T12:00:00`
+  return date.endsWith('-01')
+    ? i18n.t('frost.firstOfMonth', { month: formatDate(jour, { month: 'long' }) })
+    : formatDate(jour, { day: 'numeric', month: 'long' })
 }
 
 export const lireGelEnregistre = () => getSetting('gel')

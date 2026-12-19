@@ -14,3 +14,6 @@ export const formatDate = (date, options) => new Date(date).toLocaleDateString(l
 export const formatDay = iso => formatDate(`${iso}T12:00:00`)
 
 export const compareText = (a, b) => a.localeCompare(b, locale())
+
+/** "a, b and c" */
+export const formatList = items => new Intl.ListFormat(locale()).format(items)

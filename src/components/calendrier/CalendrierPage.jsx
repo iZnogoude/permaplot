@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
 import { calendrierCulture, tachesAVenir, COMPOST } from '../../calendrier'
@@ -7,12 +8,17 @@ import { sourceDe } from '../../catalogue/catalogue'
 import { dateGelRetenue, formaterJourMois, lireGelEnregistre } from '../../gel'
 import { BORNES, lireNombre } from '../../saisie'
 import RappelGel from '../gel/RappelGel'
+import i18n from '../../i18n'
+import { compareText, formatDate } from '../../i18n/format'
+import { labels } from '../../i18n/labels'
 
 // ─── Calendrier cultural : vue annuelle semis / plantation / récolte (CDC F1.3, #13) ───
 
-const NOMS = { semisAbri: 'Semis sous abri', semis: 'Semis en place', repiquage: 'Repiquage', plantation: 'Plantation', recolte: 'Récolte' }
-const MODES = { repiquage: 'Repiquer', semis: 'Semer en place', plantation: 'Planter' }
-const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+const ETAPES = ['semisAbri', 'semis', 'repiquage', 'plantation', 'recolte']
+const NOMS = labels('calendar.stages', ETAPES)
+const MODES = labels('calendar.modes', ['repiquage', 'semis', 'plantation'])
+const VERBES = labels('calendar.tasks', [...ETAPES, 'compost'])
+const moisCourts = () => Array.from({ length: 12 }, (_, m) => formatDate(new Date(2001, m, 15), { month: 'short' }))
 const FAMILLES = { semisAbri: 'semis', semis: 'semis', repiquage: 'plantation', plantation: 'plantation', recolte: 'recolte' }
 
 function jour(iso, annee) {
@@ -21,14 +27,14 @@ function jour(iso, annee) {
 }
 
 function periode(e, annee) {
-  if (e.ouvert) return `à partir du ${jour(e.debut, annee)}`
-  if (e.debut === e.fin) return `le ${jour(e.debut, annee)}`
-  return `du ${jour(e.debut, annee)} au ${jour(e.fin, annee)}`
+  if (e.ouvert) return i18n.t('calendar.from', { start: jour(e.debut, annee) })
+  if (e.debut === e.fin) return i18n.t('calendar.on', { start: jour(e.debut, annee) })
+  return i18n.t('calendar.range', { start: jour(e.debut, annee), end: jour(e.fin, annee) })
 }
 
 const mention = e => {
-  if (e.saisie) return ' (date saisie)'
-  if (e.decalage) return ` (décalé de ${e.decalage > 0 ? '+' : ''}${e.decalage} jours)`
+  if (e.saisie) return ` ${i18n.t('calendar.enteredDate')}`
+  if (e.decalage) return ` ${i18n.t('calendar.shifted', { days: `${e.decalage > 0 ? '+' : ''}${e.decalage}` })}`
   return ''
 }
 
@@ -59,6 +65,7 @@ function Frise({ etapes, annee, gel }) {
 }
 
 function Ajustement({ culture, calendrier, onFini }) {
+  const { t } = useTranslation()
   const decalables = calendrier.etapes.filter(e => !e.saisie)
   const [mode, setMode] = useState(calendrier.mode ?? '')
   const [textes, setTextes] = useState(() => Object.fromEntries(decalables.map(e => [e.cle, String(e.decalage ?? 0)])))
@@ -84,29 +91,30 @@ function Ajustement({ culture, calendrier, onFini }) {
   return (
     <form className="ajustement" onSubmit={enregistrer} noValidate>
       {calendrier.modes.length > 1 && (
-        <label>Façon de mettre en place
+        <label>{t('calendar.method')}
           <select value={mode} onChange={e => setMode(e.target.value)}>
             {calendrier.modes.map(m => <option key={m} value={m}>{MODES[m] ?? m}</option>)}
           </select>
         </label>
       )}
       {decalables.map(e => (
-        <label key={e.cle}>Décaler : {NOMS[e.type]} (jours)
-          <input inputMode="numeric" value={textes[e.cle]} onChange={ev => setTextes(t => ({ ...t, [e.cle]: ev.target.value }))} />
+        <label key={e.cle}>{t('calendar.shift', { stage: NOMS[e.type] })}
+          <input inputMode="numeric" value={textes[e.cle]} onChange={ev => setTextes(avant => ({ ...avant, [e.cle]: ev.target.value }))} />
         </label>
       ))}
-      <p className="muted small">Positif : plus tard ; négatif : plus tôt. Les dates saisies sur la planche se changent sur la planche.</p>
+      <p className="muted small">{t('calendar.shiftHint')}</p>
       {erreur && <p className="field-error" role="alert">{erreur}</p>}
       <div className="admin-actions">
-        <button type="submit" className="btn-primary small">Enregistrer les décalages</button>
-        <button type="button" className="btn-secondary small" onClick={revenir}>Revenir aux dates calculées</button>
-        <button type="button" className="btn-ghost small" onClick={onFini}>Annuler</button>
+        <button type="submit" className="btn-primary small">{t('calendar.saveShifts')}</button>
+        <button type="button" className="btn-secondary small" onClick={revenir}>{t('calendar.reset')}</button>
+        <button type="button" className="btn-ghost small" onClick={onFini}>{t('common.cancel')}</button>
       </div>
     </form>
   )
 }
 
 function Ligne({ titre, plante, culture, gel, annee }) {
+  const { t } = useTranslation()
   const [ouvert, setOuvert] = useState(false)
   const calendrier = calendrierCulture({ plante, culture, gel, annee })
   const sources = [...new Set([plante.semisAbri, plante.miseEnPlace, plante.recolteJours]
@@ -120,15 +128,15 @@ function Ligne({ titre, plante, culture, gel, annee }) {
         {calendrier.etapes.map(e => (
           <li key={e.cle}>
             <span className={`pastille barre-${FAMILLES[e.type]}`} aria-hidden="true" />
-            {NOMS[e.type]} : {periode(e, annee)}{mention(e)}
+            {t('calendar.stage', { stage: NOMS[e.type], period: periode(e, annee) })}{mention(e)}
           </li>
         ))}
       </ul>
       {calendrier.manques.map(m => <p key={m} className="muted small">{m}</p>)}
-      {sources.length > 0 && <p className="muted small">Sources des écarts : {sources.join(' ; ')}</p>}
+      {sources.length > 0 && <p className="muted small">{t('calendar.sources', { names: sources.join(t('common.separator')) })}</p>}
       {ajustable && !ouvert && (
-        <button type="button" className="btn-secondary small" aria-label={`Ajuster les dates de ${titre}`} onClick={() => setOuvert(true)}>
-          Ajuster les dates
+        <button type="button" className="btn-secondary small" aria-label={t('calendar.adjustNamed', { title: titre })} onClick={() => setOuvert(true)}>
+          {t('calendar.adjust')}
         </button>
       )}
       {ouvert && <Ajustement culture={culture} calendrier={calendrier} onFini={() => setOuvert(false)} />}
@@ -136,52 +144,48 @@ function Ligne({ titre, plante, culture, gel, annee }) {
   )
 }
 
-const VERBES = {
-  semisAbri: 'Semer sous abri', semis: 'Semer en place', repiquage: 'Repiquer',
-  plantation: 'Planter', recolte: 'Récolter', compost: 'Apporter du compost',
-}
-
 // Ce qui reste à faire ces prochaines semaines (CDC F1.10, #15)
 function AFaire({ donnees }) {
+  const { t } = useTranslation()
   const [semaines, setSemaines] = useState(4)
   const jour = aujourdhui()
   const annee = Number(jour.slice(0, 4))
   const taches = tachesAVenir({ ...donnees, jour, semaines })
   const nomPlante = new Map(donnees.plantes.map(p => [p.id, p.nom]))
-  const nomPlanche = new Map(donnees.planches.map(p => [p.id, p.nom || 'Planche']))
+  const nomPlanche = new Map(donnees.planches.map(p => [p.id, p.nom || t('plan.bed')]))
 
   return (
     <section className="a-faire" aria-labelledby="titre-a-faire">
-      <h3 id="titre-a-faire">À faire</h3>
-      <label>Sur les
+      <h3 id="titre-a-faire">{t('calendar.todo')}</h3>
+      <label>{t('calendar.over')}
         <select value={semaines} onChange={e => setSemaines(Number(e.target.value))}>
-          {[2, 4, 8].map(n => <option key={n} value={n}>{n} prochaines semaines</option>)}
+          {[2, 4, 8].map(n => <option key={n} value={n}>{t('calendar.weeks', { weeks: n })}</option>)}
         </select>
       </label>
       {taches.length === 0
-        ? <p className="muted small">Rien à faire sur cette période, d&apos;après vos cultures et votre journal.</p>
+        ? <p className="muted small">{t('calendar.nothingToDo')}</p>
         : (
           <ul>
-            {taches.map(t => (
-              <li key={t.cle}>
-                <strong>{VERBES[t.type]}</strong>
-                {t.planteId && ` : ${nomPlante.get(t.planteId)}`} — {nomPlanche.get(t.plancheId)}, {periode(t, annee)}
+            {taches.map(x => (
+              <li key={x.cle}>
+                <Trans i18nKey={x.planteId ? 'calendar.plantTask' : 'calendar.task'} components={{ strong: <strong/> }}
+                  values={{ task: VERBES[x.type], plant: nomPlante.get(x.planteId), bed: nomPlanche.get(x.plancheId), period: periode(x, annee) }} />
               </li>
             ))}
           </ul>
         )}
-      {taches.some(t => t.type === 'compost') && (
+      {taches.some(x => x.type === 'compost') && (
         <p className="muted small">
-          Compost : environ {COMPOST.epaisseurCm} cm en surface en fin d&apos;hiver (repère britannique,{' '}
-          {sourceDe(COMPOST.source).court}).
+          {t('calendar.compost', { depth: COMPOST.epaisseurCm, source: sourceDe(COMPOST.source).court })}
         </p>
       )}
-      <p className="muted small">Notez-le dans le journal de la planche : la tâche disparaît.</p>
+      <p className="muted small">{t('calendar.taskHint')}</p>
     </section>
   )
 }
 
 export default function CalendrierPage({ onSaisirGel }) {
+  const { t } = useTranslation()
   const donnees = useLiveQuery(async () => ({
     cultures: await db.cultures.toArray(),
     plantes: await db.plantes.toArray(),
@@ -193,7 +197,7 @@ export default function CalendrierPage({ onSaisirGel }) {
   const [plancheId, setPlancheId] = useState('')
   const [planteId, setPlanteId] = useState('')
 
-  if (!donnees) return <p className="muted">Chargement…</p>
+  if (!donnees) return <p className="muted">{t('common.loading')}</p>
   const { cultures, plantes, planches, gel } = donnees
   const plante = new Map(plantes.map(p => [p.id, p]))
   const planche = new Map(planches.map(p => [p.id, p]))
@@ -206,51 +210,50 @@ export default function CalendrierPage({ onSaisirGel }) {
     .filter(c => !planteId || c.planteId === Number(planteId))
     .map(c => ({
       cle: c.id, culture: c, plante: plante.get(c.planteId),
-      titre: `${plante.get(c.planteId).nom} — ${planche.get(c.plancheId)?.nom || 'Planche'}`,
+      titre: `${plante.get(c.planteId).nom} — ${planche.get(c.plancheId)?.nom || t('plan.bed')}`,
     }))
-    .sort((a, b) => a.titre.localeCompare(b.titre, 'fr'))
+    .sort((a, b) => compareText(a.titre, b.titre))
   // Plante choisie mais cultivée nulle part : on montre quand même ses repères
   const choisie = plante.get(Number(planteId))
   if (!lignes.length && choisie && !plancheId) {
-    lignes.push({ cle: 'reperes', plante: choisie, titre: `${choisie.nom} — repères du catalogue` })
+    lignes.push({ cle: 'reperes', plante: choisie, titre: t('calendar.catalogueRow', { plant: choisie.nom }) })
   }
 
   return (
     <div className="page-calendrier">
-      <h2>Calendrier</h2>
+      <h2>{t('calendar.title')}</h2>
       <RappelGel onSaisir={onSaisirGel} />
       <AFaire donnees={donnees} />
       {dateGelRetenue(gel) && (
         <>
           <div className="filtres-calendrier">
-            <label>Saison
+            <label>{t('calendar.season')}
               <select value={annee} onChange={e => setAnnee(Number(e.target.value))}>
                 {annees.map(a => <option key={a} value={a}>{a}</option>)}
               </select>
             </label>
-            <label>Planche
+            <label>{t('calendar.bed')}
               <select value={plancheId} onChange={e => setPlancheId(e.target.value)}>
-                <option value="">Toutes les planches</option>
-                {planches.map(p => <option key={p.id} value={p.id}>{p.nom || 'Planche'}</option>)}
+                <option value="">{t('calendar.allBeds')}</option>
+                {planches.map(p => <option key={p.id} value={p.id}>{p.nom || t('plan.bed')}</option>)}
               </select>
             </label>
-            <label>Plante
+            <label>{t('calendar.plant')}
               <select value={planteId} onChange={e => setPlanteId(e.target.value)}>
-                <option value="">Toutes les plantes</option>
-                {plantes.filter(p => !p.retiree).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+                <option value="">{t('calendar.allPlants')}</option>
+                {plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
                   .map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
               </select>
             </label>
           </div>
           <p className="muted small">
-            Repères indicatifs : ajustez-les à ce que vous observez chez vous. Les traits verticaux
-            marquent vos dates de gel.
+            {t('calendar.hint')}
           </p>
           {lignes.length === 0 && (
-            <p className="panel-empty">Aucune culture pour ce choix. Ajoutez des cultures dans l&apos;onglet « cultures » d&apos;une planche.</p>
+            <p className="panel-empty">{t('calendar.empty')}</p>
           )}
           {lignes.length > 0 && (
-            <div className="mois" aria-hidden="true">{MOIS_COURTS.map(m => <span key={m}>{m}</span>)}</div>
+            <div className="mois" aria-hidden="true">{moisCourts().map(m => <span key={m}>{m}</span>)}</div>
           )}
           {lignes.map(({ cle, ...l }) => <Ligne key={`${cle}-${annee}`} {...l} gel={gel} annee={annee} />)}
         </>

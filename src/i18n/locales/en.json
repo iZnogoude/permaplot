@@ -513,7 +513,47 @@
       "solanacees": "potato family",
       "racines": "root crops",
       "hors-rotation": "outside the rotation"
-    }
+    },
+    "title": "Rotation plan",
+    "planGroups": {
+      "pommes-de-terre": "Potatoes and tomatoes",
+      "legumineuses-alliacees-racines": "Legumes, onion family and roots",
+      "choux": "Brassicas",
+      "legumineuses": "Legumes",
+      "alliacees-racines": "Onion family and roots"
+    },
+    "intro": "Place a group on each bed for year 1: each bed then moves on one group a year, in the order {{order}}, then starts again. Plants outside the rotation (squash family, salad leaves, sweetcorn, peppers, aubergines, perennials) can go anywhere.",
+    "confirmCycle": "Changing the cycle clears the groups you placed and the green manures you chose. Continue?",
+    "firstYear": "Year 1 of the plan",
+    "cycle": "Cycle",
+    "years": "{{years}} years",
+    "alertCycle": "The rotation warning on beds uses a {{years}}-year cycle (Administration › Terrain).",
+    "gaps": "Differences from what is grown",
+    "gapsHint": "Based on the crops and journal of each bed, from year 1 to {{year}}. Plants outside the rotation do not count.",
+    "notStarted": "The plan starts in {{year}}: nothing to compare yet.",
+    "noGaps": "No differences: what is recorded follows the plan.",
+    "planned": "<strong>{{bed}}, {{year}}</strong>: planned \"{{group}}\"",
+    "offPlan": "grown outside the plan: {{plants}}",
+    "noGroup": "no known rotation group, not compared: {{plants}}",
+    "gap": "difference",
+    "coverCrops": "Between crops (green manures)",
+    "placeGroup": "Place a group on a bed to see what can grow between its crops.",
+    "between": "Between {{year}} ({{before}}) and {{nextYear}} ({{after}})",
+    "noGreenManure": "No green manure",
+    "sameFamily": "{{name}} is in the same family as the group before or after: avoid it.",
+    "excluded": "Left out, same family as \"{{group}}\": {{names}}.",
+    "greenManures": "Green manures, with sources",
+    "greenManuresHint": "French dates from the SNHF when it gives them, otherwise those of the RHS (British timing, to be shifted for your climate). In the sources read, only brassicas and legumes have a rotation rule.",
+    "greenManure": "Green manure",
+    "family": "Family",
+    "sowing": "Sowing",
+    "winter": "Winter and duration",
+    "notes": "Good to know",
+    "noBeds": "No beds. Draw some on the plan.",
+    "bed": "Bed",
+    "unnamedBed": "bed",
+    "groupOf": "Group for {{bed}} in {{year}}",
+    "notInPlan": "Not in the plan"
   },
   "evidence": {
     "prouve": {
@@ -580,5 +620,122 @@
     "zone": "zone {{number}}",
     "noAdvice": "The test gives no particular advice for beds.",
     "preferRaisedBed": "The soil test points to a raised bed rather than: {{type}}."
+  },
+  "garden": {
+    "title": "In the garden",
+    "noBeds": "No beds yet: add one on the plan, then come back to record what you do.",
+    "removedBed": "removed bed",
+    "bed": "Bed",
+    "recorded": "Recorded: {{title}} in {{bed}}.",
+    "latest": "Latest entries",
+    "empty": "Nothing recorded yet."
+  },
+  "harvests": {
+    "title": "Harvests",
+    "empty": "No harvests recorded. Record them in the \"journal\" tab of a bed.",
+    "season": "{{year}} season",
+    "crop": "Crop",
+    "total": "Total harvested",
+    "count": "Harvests recorded"
+  },
+  "frost": {
+    "risks": {
+      "mediane": "a later frost 1 year in 2",
+      "quintile": "a later frost 1 year in 5"
+    },
+    "notSet": "not set",
+    "reminder": "Your last frost date: {{date}} ({{risk}}).",
+    "missing": "Last frost date not set: sowing dates cannot be calculated.",
+    "enter": "Enter my frost date",
+    "firstOfMonth": "1 {{month}}"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "stages": {
+      "semisAbri": "Sowing under cover",
+      "semis": "Direct sowing",
+      "repiquage": "Planting out",
+      "plantation": "Planting",
+      "recolte": "Harvest"
+    },
+    "modes": {
+      "repiquage": "Plant out",
+      "semis": "Sow direct",
+      "plantation": "Plant"
+    },
+    "tasks": {
+      "semisAbri": "Sow under cover",
+      "semis": "Sow direct",
+      "repiquage": "Plant out",
+      "plantation": "Plant",
+      "recolte": "Harvest",
+      "compost": "Add compost"
+    },
+    "from": "from {{start}}",
+    "on": "on {{start}}",
+    "range": "from {{start}} to {{end}}",
+    "stage": "{{stage}}: {{period}}",
+    "enteredDate": "(date you entered)",
+    "shifted": "(shifted by {{days}} days)",
+    "method": "How to start the crop",
+    "shift": "Shift: {{stage}} (days)",
+    "shiftHint": "Positive: later; negative: earlier. Dates entered on the bed are changed on the bed.",
+    "saveShifts": "Save shifts",
+    "reset": "Back to calculated dates",
+    "sources": "Sources for the timings: {{names}}",
+    "adjust": "Adjust dates",
+    "adjustNamed": "Adjust dates for {{title}}",
+    "todo": "To do",
+    "over": "Over the",
+    "weeks": "next {{weeks}} weeks",
+    "nothingToDo": "Nothing to do in this period, going by your crops and your journal.",
+    "task": "<strong>{{task}}</strong> — {{bed}}, {{period}}",
+    "plantTask": "<strong>{{task}}</strong>: {{plant}} — {{bed}}, {{period}}",
+    "compost": "Compost: about {{depth}} cm on the surface at the end of winter (British timing, {{source}}).",
+    "taskHint": "Record it in the bed journal and the task disappears.",
+    "catalogueRow": "{{plant}} — catalogue timings",
+    "season": "Season",
+    "bed": "Bed",
+    "allBeds": "All beds",
+    "plant": "Plant",
+    "allPlants": "All plants",
+    "hint": "These timings are a guide: adjust them to what you see in your own garden. The vertical lines mark your frost dates.",
+    "empty": "No crops match this choice. Add crops in the \"crops\" tab of a bed.",
+    "missing": {
+      "catalogue": "The catalogue has no sowing or planting dates.",
+      "soilTemperature": "Start the crop when the soil reaches {{temperature}} °C: enter the date yourself, it cannot be calculated from the frost date.",
+      "soilThawed": "Start the crop as soon as the soil has thawed: enter the date yourself, it cannot be calculated from the frost date.",
+      "harvestTime": "Time to harvest not set.",
+      "harvestStart": "Harvest cannot be calculated: the source counts it from a step that has no date."
+    }
+  },
+  "seeds": {
+    "title": "Seed inventory",
+    "form": "Add seeds",
+    "units": {
+      "graines": "seeds",
+      "g": "g",
+      "sachets": "packet(s)"
+    },
+    "plant": "Plant",
+    "choose": "— Choose",
+    "variety": "Variety",
+    "origin": "Origin",
+    "originExample": "bought, swapped, saved…",
+    "seedYear": "Seed year",
+    "year": "Year",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "add": "Add",
+    "empty": "No seeds recorded.",
+    "storage": "Storage life",
+    "lifeUnknown": "storage life not known",
+    "yearUnknown": "year not set",
+    "life_one": "about {{count}} year",
+    "life_other": "about {{count}} years",
+    "lastYear": "Last year of storage life ({{life}}).",
+    "tooOld": "Too old: they keep for {{life}}, and these seeds are {{age}} years old.",
+    "removeNamed": "Remove {{name}}",
+    "note": "Storage life: {{source}} (advice from a reference organisation), for thoroughly dry seeds kept cold in an airtight container. Stored any other way, they do not last as long."
   }
 }

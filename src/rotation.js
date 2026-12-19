@@ -2,6 +2,7 @@
 // retour trop tôt, selon les groupes et les cycles de 3 ou 4 ans de la RHS
 // (source `rhs-rotation`). Les plantes que la RHS place hors rotation ne comptent pas.
 import { db, getSetting, setSetting } from './db/database.js'
+import i18n from './i18n'
 
 export const CYCLES = [3, 4]
 export const lireCycle = async () => (await getSetting('cycleRotation')) ?? CYCLES[0]
@@ -64,17 +65,18 @@ export function alerteRotation({ plancheId, planteId, saison, cycle, plantes, cu
 // l'ordre ci-dessous, puis recommence. `groupes` : valeurs de `groupeRotation` des plantes
 // que le groupe du plan accueille. Le groupe « pommes de terre » de la RHS est la famille
 // de la pomme de terre (pomme de terre, tomate).
+const groupe = (cle, ...groupes) => ({ cle, groupes, get nom() { return i18n.t(`rotation.planGroups.${cle}`) } })
 const PLANS = {
   3: [
-    { cle: 'pommes-de-terre', nom: 'Pommes de terre et tomates', groupes: ['solanacees'] },
-    { cle: 'legumineuses-alliacees-racines', nom: 'Légumineuses, alliacées et racines', groupes: ['legumineuses', 'alliacees', 'racines'] },
-    { cle: 'choux', nom: 'Choux', groupes: ['choux'] },
+    groupe('pommes-de-terre', 'solanacees'),
+    groupe('legumineuses-alliacees-racines', 'legumineuses', 'alliacees', 'racines'),
+    groupe('choux', 'choux'),
   ],
   4: [
-    { cle: 'legumineuses', nom: 'Légumineuses', groupes: ['legumineuses'] },
-    { cle: 'choux', nom: 'Choux', groupes: ['choux'] },
-    { cle: 'pommes-de-terre', nom: 'Pommes de terre et tomates', groupes: ['solanacees'] },
-    { cle: 'alliacees-racines', nom: 'Alliacées et racines', groupes: ['alliacees', 'racines'] },
+    groupe('legumineuses', 'legumineuses'),
+    groupe('choux', 'choux'),
+    groupe('pommes-de-terre', 'solanacees'),
+    groupe('alliacees-racines', 'alliacees', 'racines'),
   ],
 }
 
