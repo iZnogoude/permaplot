@@ -16,8 +16,8 @@ questions dans les issues sont les bienvenues.
 Prérequis : Node.js 22 (22.12 ou plus récent), Git.
 
 ```bash
-git clone https://github.com/iZnogoude/potager-manager.git
-cd potager-manager
+git clone https://github.com/iZnogoude/permaplot.git
+cd permaplot
 npm ci
 npm run dev
 ```

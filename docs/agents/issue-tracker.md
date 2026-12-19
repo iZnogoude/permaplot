@@ -1,6 +1,6 @@
 # Gestionnaire de tickets : GitHub
 
-Les tickets de ce dépôt vivent dans les GitHub Issues de `iZnogoude/potager-manager`.
+Les tickets de ce dépôt vivent dans les GitHub Issues de `iZnogoude/permaplot`.
 Toutes les opérations passent par la CLI `gh`. Les exigences, elles, ont pour
 référence le cahier des charges `docs/cdc.md` (voir plus bas).
 

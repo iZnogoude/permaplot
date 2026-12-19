@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Puis ouvrir l'adresse affichée (par défaut `http://localhost:5173/potager-manager/`).
+Puis ouvrir l'adresse affichée (par défaut `http://localhost:5173/permaplot/`).
 
 Construire la version de production : `npm run build` (résultat dans `dist/`).
 
