@@ -440,7 +440,8 @@
       "speciesExample": "Pommier, Chêne…",
       "height": "Hauteur estimée (cm)",
       "crown": "Rayon couronne (m)",
-      "noSheet": "Aucune fiche pour cette essence. Les fiches couvrent les fruitiers, petits fruits et aromatiques vivaces (page Fruitiers et vivaces)."
+      "noSheet": "Aucune fiche pour cette essence. Les fiches couvrent les fruitiers, petits fruits et aromatiques vivaces (page Fruitiers et vivaces).",
+      "sheet": "Fiche : {{name}}"
     },
     "coop": {
       "title": "Poulailler",
@@ -1660,6 +1661,42 @@
     "noThreat": "Aucune fiche ne cite cette plante. Cela ne veut pas dire qu’elle ne risque rien.",
     "wide": "S’attaquent à beaucoup de cultures",
     "plantHelpers": "Auxiliaires qui l’aident"
+  },
+  "fruits": {
+    "title": "Fruitiers et vivaces",
+    "intro": "Taille, espacement et récolte des arbres fruitiers, petits fruits et aromatiques vivaces. Chaque valeur porte son niveau de preuve et renvoie à la page lue. Les sources sont britanniques ou belges : dans le sud de la France, les récoltes viennent plus tôt.",
+    "groups": {
+      "arbre": "Arbres fruitiers",
+      "petit-fruit": "Petits fruits",
+      "aromatique": "Aromatiques et légumes vivaces"
+    },
+    "sections": {
+      "espacement": "Espacement",
+      "taille": "Taille",
+      "recolte": "Récolte",
+      "aSavoir": "À savoir"
+    },
+    "yourTrees": "Vos arbres du plan",
+    "noSpecies": "Arbre sans essence",
+    "treeSheet": "{{tree}} : fiche {{sheet}} ci-dessous",
+    "treeNoSheet": "{{tree}} : aucune fiche",
+    "divergent": "Avis divergent",
+    "missing": "Non renseigné dans les sources lues.",
+    "gaps": "Lacunes",
+    "rootstock": {
+      "title": "Espacement selon le porte-greffe",
+      "caption": "Porte-greffes de {{name}}",
+      "name": "Porte-greffe",
+      "vigour": "Vigueur",
+      "height": "Hauteur adulte",
+      "betweenTrees": "Entre arbres",
+      "betweenRows": "Entre rangs",
+      "firstFruit": "Premiers fruits",
+      "hint": "Le porte-greffe, indiqué par le pépiniériste, fixe la taille adulte de l’arbre."
+    },
+    "range": "{{min}}-{{max}} {{unit}}",
+    "moreThan": "plus de {{min}} {{unit}}",
+    "years": "ans"
   },
   "admin": {
     "tabs": {

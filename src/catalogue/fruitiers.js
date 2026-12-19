@@ -11,13 +11,13 @@
 // montre toutes les plages.
 import FRUITIERS from '../data/fruitiers.json'
 import SOURCES from '../data/sources.json'
+import i18n from '../i18n/index.js'
+import { formatNumber } from '../i18n/format.js'
+import { labels } from '../i18n/labels.js'
+import { FRUIT_HOMONYMS, fruitWords } from '../i18n/sheets/index.js'
 
-export const GROUPES = {
-  arbre: 'Arbres fruitiers',
-  'petit-fruit': 'Petits fruits',
-  aromatique: 'Aromatiques et légumes vivaces',
-}
-export const RUBRIQUES = { espacement: 'Espacement', taille: 'Taille', recolte: 'Récolte', aSavoir: 'À savoir' }
+export const GROUPES = labels('fruits.groups', ['arbre', 'petit-fruit', 'aromatique'])
+export const RUBRIQUES = labels('fruits.sections', ['espacement', 'taille', 'recolte', 'aSavoir'])
 const OBLIGATOIRES = ['espacement', 'taille', 'recolte']
 
 // Sources faites de plusieurs pages : la fiche donne la page lue (`pages[id]`).
@@ -88,7 +88,8 @@ const singulier = mot => mot.replace(/[sx]$/, '')
 /**
  * Fiche d'un arbre du plan d'après son essence, ou null. L'essence doit commencer par l'un
  * des mots de la fiche, mot entier (« Pommier Reine des reinettes », « pommiers ») ; un
- * homonyme qui en diffère (« Laurier rose » pour le laurier-sauce) n'est pas relié.
+ * homonyme qui en diffère (« Laurier rose » pour le laurier-sauce) n'est pas relié. Les mots
+ * de toutes les langues comptent, quelle que soit celle de l'interface.
  */
 export function ficheDeLEssence(essence, fiches = fruitiersLivres().fiches) {
   const mots = normaliser(essence).split(' ').filter(Boolean)
@@ -96,8 +97,9 @@ export function ficheDeLEssence(essence, fiches = fruitiersLivres().fiches) {
   // Le mot le plus long gagne : « groseillier à maquereau » avant « groseillier ».
   let meilleure = null
   let longueur = 0
-  for (const f of fiches) {
-    for (const m of f.mots) {
+  const candidats = [...fiches.map(f => [f, fruitWords(f)]), [null, FRUIT_HOMONYMS]]
+  for (const [f, liste] of candidats) {
+    for (const m of liste) {
       const cible = normaliser(m).split(' ')
       if (cible.length > longueur && cible.length <= mots.length && cible.every((c, i) => mots[i] === c || (i === 0 && singulier(mots[0]) === c))) {
         meilleure = f
@@ -117,7 +119,7 @@ export function urlValeur(fiche, valeur) {
 
 /** « 2,4-3 m » ou « 3 m ». */
 export function formaterPlage(p, unite = 'm') {
-  const n = x => x.toLocaleString('fr-FR')
-  if (p.max === null) return `plus de ${n(p.min)} ${unite}`
-  return p.min === p.max ? `${n(p.min)} ${unite}` : `${n(p.min)}-${n(p.max)} ${unite}`
+  const [min, max] = [formatNumber(p.min), p.max === null ? null : formatNumber(p.max)]
+  if (max === null) return i18n.t('fruits.moreThan', { min, unit: unite })
+  return min === max ? `${min} ${unite}` : i18n.t('fruits.range', { min, max, unit: unite })
 }

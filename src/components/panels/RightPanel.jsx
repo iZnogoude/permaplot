@@ -17,6 +17,7 @@ import { nomSecteur, decrireSecteur } from '../../zones'
 import { TYPES_PLANCHE } from '../../planches'
 import { fruitiersLivres, ficheDeLEssence } from '../../catalogue/fruitiers'
 import FicheFruitier from '../fruitiers/FicheFruitier'
+import { fruitSheet } from '../../i18n/sheets'
 import { formatNumber } from '../../i18n/format'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
@@ -282,7 +283,7 @@ function ArbreEditor({ obj, onSave, onDelete }) {
           <input value={essence} onChange={e => setEssence(e.target.value)} placeholder={t('panel.tree.speciesExample')} list="essences-fichees"/>
         </label>
         <datalist id="essences-fichees">
-          {fruitiersLivres().fiches.map(f => <option key={f.cle} value={f.nom} />)}
+          {fruitiersLivres().fiches.map(f => <option key={f.cle} value={fruitSheet(f).nom} />)}
         </datalist>
         <label>{t('panel.tree.height')}<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
         <label>{t('panel.tree.crown')}<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
@@ -303,8 +304,8 @@ function FicheDeLArbre({ essence }) {
   if (!fiche) {
     return <p className="small muted fiche-arbre">{t('panel.tree.noSheet')}</p>
   }
-  // Fiche encore en français
-  return <div className="fiche-arbre" lang="fr"><FicheFruitier key={fiche.cle} fiche={fiche} titre={`Fiche : ${fiche.nom}`} /></div>
+  const sheet = fruitSheet(fiche)
+  return <div className="fiche-arbre"><FicheFruitier key={sheet.cle} fiche={sheet} titre={t('panel.tree.sheet', { name: sheet.nom })} /></div>
 }
 
 // ─── Éditeur Poulailler ──────────────────────────────────────────────────────

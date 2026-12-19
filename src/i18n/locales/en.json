@@ -440,7 +440,8 @@
       "speciesExample": "Apple, Oak…",
       "height": "Estimated height (cm)",
       "crown": "Crown radius (m)",
-      "noSheet": "No sheet for this species. Sheets cover fruit trees, soft fruit and perennial herbs (Fruit trees and perennials page). They are still in French: use the French name, such as Pommier for an apple tree."
+      "noSheet": "No sheet for this species. Sheets cover fruit trees, soft fruit and perennial herbs (Fruit trees and perennials page).",
+      "sheet": "Sheet: {{name}}"
     },
     "coop": {
       "title": "Chicken coop",
@@ -1660,6 +1661,42 @@
     "noThreat": "No sheet mentions this plant. That does not mean that nothing can harm it.",
     "wide": "Attack many crops",
     "plantHelpers": "Beneficial animals that help it"
+  },
+  "fruits": {
+    "title": "Fruit trees and perennials",
+    "intro": "Pruning, spacing and harvest of fruit trees, soft fruit and perennial herbs. Each value shows its level of evidence and links to the page consulted. The sources are British or Belgian: in the south of France, harvests come earlier.",
+    "groups": {
+      "arbre": "Fruit trees",
+      "petit-fruit": "Soft fruit",
+      "aromatique": "Perennial herbs and vegetables"
+    },
+    "sections": {
+      "espacement": "Spacing",
+      "taille": "Pruning",
+      "recolte": "Harvest",
+      "aSavoir": "Good to know"
+    },
+    "yourTrees": "The trees on your plan",
+    "noSpecies": "Tree with no species",
+    "treeSheet": "{{tree}}: see the {{sheet}} sheet below",
+    "treeNoSheet": "{{tree}}: no sheet",
+    "divergent": "Differing opinion",
+    "missing": "Not provided in the sources read.",
+    "gaps": "Gaps",
+    "rootstock": {
+      "title": "Spacing by rootstock",
+      "caption": "Rootstocks for {{name}}",
+      "name": "Rootstock",
+      "vigour": "Vigour",
+      "height": "Mature height",
+      "betweenTrees": "Between trees",
+      "betweenRows": "Between rows",
+      "firstFruit": "First fruit",
+      "hint": "The rootstock, given by the nursery, sets the mature size of the tree."
+    },
+    "range": "{{min}} to {{max}} {{unit}}",
+    "moreThan": "more than {{min}} {{unit}}",
+    "years": "years"
   },
   "admin": {
     "tabs": {

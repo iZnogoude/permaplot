@@ -117,7 +117,7 @@ describe('screens in English', () => {
     await ok(container)
   })
 
-  it('toolbar: names, menus and new objects; untranslated screens stay marked as French', async () => {
+  it('toolbar: names, menus and new objects', async () => {
     await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0 })
     await setSetting('wizardDone', true)
     await changeLanguage('en')
@@ -132,8 +132,8 @@ describe('screens in English', () => {
     expect(screen.getByRole('button', { name: 'Shadows' })).toBeTruthy()
     await ok(container)
     await u.click(screen.getByRole('button', { name: 'Fruit trees and perennials' }))
-    const heading = await screen.findByRole('heading', { name: 'Fruitiers et vivaces' })
-    expect(heading.closest('[lang]').lang).toBe('fr')
+    const heading = await screen.findByRole('heading', { name: 'Fruit trees and perennials' })
+    expect(heading.closest('[lang="fr"]')).toBeNull()
   })
 })
 
