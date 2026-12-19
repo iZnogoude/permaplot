@@ -14,6 +14,7 @@ format and database version.
 
 ## 0.10 — Multilingual app
 
+- **0.10.13** (2026-12-19): Fix: the starting chicken breeds could be added twice on the first start — [PR 99](https://github.com/iZnogoude/permaplot/pull/99), [issue 48](https://github.com/iZnogoude/permaplot/issues/48)
 - **0.10.12** (2026-12-19): Version numbers, this changelog, and the right version on the About page — [PR 98](https://github.com/iZnogoude/permaplot/pull/98)
 - **0.10.11** (2026-12-19): The app opens in the browser's language — [PR 97](https://github.com/iZnogoude/permaplot/pull/97)
 - **0.10.10** (2026-12-19): Green manures, sources and chicken breeds in English — [PR 96](https://github.com/iZnogoude/permaplot/pull/96)
