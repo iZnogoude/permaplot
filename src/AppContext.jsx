@@ -5,6 +5,7 @@ import { synchroniserAssociations } from './catalogue/associations'
 import { synchroniserRavageurs } from './catalogue/ravageurs'
 import { completerNiveaux, positionnerNiveaux } from './plan/vue'
 import { protectStorage, protectStorageAtStart } from './storage'
+import { startAutoBackup } from './autoBackup'
 
 const AppContext = createContext(null)
 
@@ -47,6 +48,7 @@ export function AppProvider({ children }) {
       await synchroniserCatalogue(db)
       await synchroniserAssociations(db)
       await synchroniserRavageurs(db)
+      startAutoBackup() // not awaited: the app must not wait for a slow disk
       const done = await getSetting('wizardDone')
       setWizardDone(!!done)
       if (done) {

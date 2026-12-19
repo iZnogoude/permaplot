@@ -2058,5 +2058,23 @@
   "map": {
     "label": "Carte OpenStreetMap du terrain : cliquer pour placer le terrain",
     "caption": "Trait rouge : direction du haut du plan. <site>{{name}}</site>, données sous licence <licence>{{licence}}</licence>."
+  },
+  "autoBackup": {
+    "title": "Sauvegarde automatique",
+    "intro": "Permaplot écrit une sauvegarde par jour dans le dossier de votre choix et la met à jour après chaque changement. Les fichiers des jours précédents ne sont jamais supprimés. Pour en récupérer un, utilisez « Importer ».",
+    "cloud": "Si ce dossier est synchronisé avec Drive, Nextcloud ou Dropbox, la sauvegarde part aussi dans votre cloud. Elle n'est pas chiffrée, et contient la position du terrain si vous l'avez saisie.",
+    "unsupported": "Ce navigateur ne permet pas à l'application d'écrire dans un dossier. Chrome et Edge le permettent sur ordinateur.",
+    "choose": "Choisir un dossier…",
+    "change": "Changer de dossier…",
+    "chooseAgain": "Choisir à nouveau un dossier…",
+    "resume": "Reprendre la sauvegarde",
+    "stop": "Arrêter",
+    "later": "Masquer pour l'instant",
+    "active": "Active dans le dossier « {{folder}} ».",
+    "savedAt": "Dernière sauvegarde : {{date}}.",
+    "paused": "Sauvegarde automatique en pause : le navigateur redemande l'accès au dossier « {{folder}} ».",
+    "missing": "Sauvegarde automatique arrêtée : le dossier « {{folder}} » est introuvable.",
+    "error": "La sauvegarde automatique dans « {{folder}} » a échoué : {{reason}}",
+    "failure": "Action impossible : {{reason}}"
   }
 }

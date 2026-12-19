@@ -38,7 +38,8 @@ watering from rainwater tanks.
   the tanks will last.
 - **Climate and weather** (optional, needs a network connection): frost dates from past
   weather, forecasts, heat and drought advice.
-- **Backup**: export and import all your data as a JSON file.
+- **Backup**: export and import all your data as a JSON file, or let the app write a backup a
+  day to a folder of your computer, which your own cloud can synchronise (Chrome, Edge).
 
 | Calendar, from your last frost date | Watering, with the pressure for each bed |
 |---|---|

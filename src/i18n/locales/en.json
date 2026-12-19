@@ -2058,5 +2058,23 @@
   "map": {
     "label": "OpenStreetMap map of the plot: click to place the plot",
     "caption": "Red line: direction of the top of the plan. <site>{{name}}</site>, data licensed under <licence>{{licence}}</licence>."
+  },
+  "autoBackup": {
+    "title": "Automatic backup",
+    "intro": "Permaplot writes one backup a day to the folder you choose, and updates it after each change. Files from previous days are never deleted. To restore one, use \"Import\".",
+    "cloud": "If this folder is synchronised with Drive, Nextcloud or Dropbox, the backup also goes to your cloud. It is not encrypted, and contains the location of the plot if you entered it.",
+    "unsupported": "This browser does not let the app write to a folder. Chrome and Edge do on a computer.",
+    "choose": "Choose a folder…",
+    "change": "Change folder…",
+    "chooseAgain": "Choose a folder again…",
+    "resume": "Resume backup",
+    "stop": "Stop",
+    "later": "Hide for now",
+    "active": "Active in the folder \"{{folder}}\".",
+    "savedAt": "Last backup: {{date}}.",
+    "paused": "Automatic backup is paused: the browser needs your permission again for the folder \"{{folder}}\".",
+    "missing": "Automatic backup has stopped: the folder \"{{folder}}\" cannot be found.",
+    "error": "The automatic backup to \"{{folder}}\" failed: {{reason}}",
+    "failure": "Could not do this: {{reason}}"
   }
 }

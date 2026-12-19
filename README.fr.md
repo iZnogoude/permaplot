@@ -40,7 +40,9 @@ des cuves d'eau de pluie.
   autonomie des cuves.
 - **Climat et météo** (facultatif, réseau requis) : dates de gelée tirées de l'historique,
   prévisions, conseils chaleur et sécheresse.
-- **Sauvegarde** : export et import de toutes vos données dans un fichier JSON.
+- **Sauvegarde** : export et import de toutes vos données dans un fichier JSON, ou une
+  sauvegarde par jour écrite par l'application dans un dossier de votre ordinateur, que votre
+  cloud peut synchroniser (Chrome, Edge).
 
 | Calendrier, depuis votre dernière gelée | Arrosage, avec la pression par planche |
 |---|---|
