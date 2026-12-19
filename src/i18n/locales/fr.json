@@ -1630,6 +1630,37 @@
       "Seuil de canicule de votre département (Météo-France) : viendra avec la météo à venir."
     ]
   },
+  "pests": {
+    "title": "Ravageurs et auxiliaires",
+    "intro": "Reconnaître ce qui attaque vos plantes et protéger sans pesticide. Chaque méthode porte son niveau de preuve ; chaque fiche renvoie à la page qui la fonde. Liste non exhaustive.",
+    "forPlant": "Pour la plante",
+    "all": "Toutes les fiches",
+    "groups": {
+      "ravageur": "Ravageurs",
+      "maladie": "Maladies",
+      "auxiliaire": "Auxiliaires"
+    },
+    "categories": {
+      "ravageur": "Ravageur",
+      "maladie": "Maladie",
+      "auxiliaire": "Auxiliaire"
+    },
+    "against": "contre : {{names}}",
+    "affected": "Plantes touchées : {{names}}",
+    "fights": "Combat : {{names}}",
+    "recognise": "Reconnaître",
+    "favoured": "Ce qui le favorise : {{text}}",
+    "welcome": "L’accueillir",
+    "protect": "Protéger sans pesticide",
+    "helpers": "Auxiliaires : {{names}}",
+    "source": "Source : {{name}} ({{level}}) —",
+    "original": "fiche d’origine",
+    "originalOf": "pour {{name}} (s’ouvre dans un nouvel onglet)",
+    "threats": "Ce qui peut l’attaquer",
+    "noThreat": "Aucune fiche ne cite cette plante. Cela ne veut pas dire qu’elle ne risque rien.",
+    "wide": "S’attaquent à beaucoup de cultures",
+    "plantHelpers": "Auxiliaires qui l’aident"
+  },
   "admin": {
     "tabs": {
       "terrain": "Terrain",

@@ -4,9 +4,10 @@ import i18n from '../index.js'
 import PLANTS from '../../data/plantes.json'
 import plantsEn from './plants.en.json'
 import companionsEn from './companions.en.json'
+import pestsEn from './pests.en.json'
 
 const PLANT_NAMES = new Map(PLANTS.plantes.map(p => [p.cle, p.nom]))
-const SHEETS = { en: { ...plantsEn, companions: companionsEn } }
+const SHEETS = { en: { ...plantsEn, companions: companionsEn, pests: pestsEn } }
 const sheets = () => SHEETS[i18n.language]
 
 const FRENCH_FAMILIES = new Map(Object.values(SHEETS).flatMap(({ families }) =>
@@ -29,3 +30,9 @@ export const plantNote = (plant, field) =>
 
 /** Text of a companion planting entry: affirmation, constat, mythe or note. */
 export const companionText = (entry, field) => sheets()?.companions[entry.cle]?.[field] ?? entry[field]
+
+/** Pest, disease or beneficial animal sheet, with its texts in the current language. */
+export function pestSheet(sheet) {
+  const { methodes = [], ...texts } = sheets()?.pests[sheet.cle] ?? {}
+  return { ...sheet, ...texts, methodes: sheet.methodes.map((m, i) => ({ ...m, texte: methodes[i] ?? m.texte })) }
+}

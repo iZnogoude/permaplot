@@ -19,8 +19,8 @@ watering from rainwater tanks.
 - **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
 > **The interface is being translated into English.** It opens in French: choose *English
-> (beta)* in the language menu. All the screens are done except the pest and fruit tree pages. The
-> pest, fruit tree and green manure sheets are still in French.
+> (beta)* in the language menu. All the screens are done except the fruit tree page. The
+> fruit tree and green manure sheets are still in French.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
 > browser's data erases it. Export a backup regularly (*Administration › Backup*).

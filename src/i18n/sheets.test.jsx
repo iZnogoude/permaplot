@@ -4,14 +4,16 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import PLANTS from '../data/plantes.json'
 import COMPANIONS from '../data/associations.json'
+import PESTS from '../data/ravageurs.json'
 import { db, setSetting } from '../db/database'
 import { doublures } from '../a11y/axe'
 import { formulation } from '../catalogue/associations'
 import { changeLanguage, DEFAULT_LANGUAGE } from './index'
 import plantsEn from './sheets/plants.en.json'
 import companionsEn from './sheets/companions.en.json'
+import pestsEn from './sheets/pests.en.json'
 import { plantName, familyName, storedFamily } from './sheets'
-import { openPage } from './frenchLeft'
+import { frenchLeft, openPage } from './frenchLeft'
 
 doublures()
 beforeEach(() => changeLanguage('en'))
@@ -43,6 +45,40 @@ describe('English sheets', () => {
       const { affirmation, mythe = '' } = companionsEn[a.cle]
       for (const x of [mythe, a.niveau === 'tradition' ? affirmation : '']) expect(x, a.cle).not.toMatch(/^(French|Brussels|Swiss)/)
     }
+  })
+})
+
+describe('pests, diseases and beneficial animals', () => {
+  it('every sheet has the same texts as in French, with the same figures', () => {
+    expect(Object.keys(pestsEn)).toEqual(PESTS.fiches.map(f => f.cle))
+    for (const f of PESTS.fiches) {
+      const french = { ...f, methodes: f.methodes.map(m => m.texte) }
+      const fields = ['nom', 'hotes', 'mange', 'reconnaitre', 'favorise', 'methodes', 'sansMethode', 'remarque'].filter(k => french[k]?.length)
+      expect(Object.keys(pestsEn[f.cle]), f.cle).toEqual(fields)
+      for (const k of fields) {
+        const [there, here] = [french[k], pestsEn[f.cle][k]].map(x => [x].flat().map(numbers))
+        expect(here, `${f.cle} ${k}`).toEqual(there)
+      }
+    }
+  })
+
+  it('page: every sheet, then those of one plant', async () => {
+    for (const t of db.tables) await t.clear()
+    await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0 })
+    await setSetting('wizardDone', true)
+    const { u, body, check } = await openPage('Pests and beneficial animals')
+    await screen.findByText('Tomato blight')
+    expect(body.querySelectorAll('.fiche-sante')).toHaveLength(PESTS.fiches.length)
+    expect(await frenchLeft(body)).toEqual([])
+    expect(screen.getByText(/copper wire/).closest('li').textContent).toMatch(/^Myth/)
+    expect(screen.getByText(/horsetail decoction, which/i).closest('li').textContent).toMatch(/^Tradition/)
+    await u.selectOptions(screen.getByLabelText('For the plant'), 'Melon')
+    await screen.findByRole('heading', { name: 'What may attack it' })
+    expect(screen.getByText('Hoverflies')).toBeTruthy()
+    expect(screen.queryByText('Carrot fly')).toBeNull()
+    await check()
+    await u.selectOptions(screen.getByLabelText('For the plant'), 'Borage')
+    await screen.findByText(/^No sheet mentions this plant/)
   })
 })
 
