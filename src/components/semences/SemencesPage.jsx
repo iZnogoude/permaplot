@@ -6,6 +6,7 @@ import { db } from '../../db/database'
 import { UNITES_SEMENCE, SOURCE_CONSERVATION, dureeConservation, etatSemence, lireSemence, texteDuree } from '../../semences'
 import { sourceDe } from '../../catalogue/catalogue'
 import { compareText, formatNumber } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Grainothèque : stock de semences et péremption (CDC F2.7, #35) ──────────
 
@@ -22,7 +23,7 @@ export default function SemencesPage() {
 
   if (!donnees) return <p className="muted">{t('common.loading')}</p>
   const parId = new Map(donnees.plantes.map(p => [p.id, p]))
-  const nom = id => parId.get(id)?.nom ?? t('crops.deletedPlant')
+  const nom = id => plantName(parId.get(id) ?? { nom: t('crops.deletedPlant') })
   const champ = cle => ({ value: saisie[cle], onChange: e => setSaisie(s => ({ ...s, [cle]: e.target.value })) })
 
   async function ajouter(e) {
@@ -36,7 +37,7 @@ export default function SemencesPage() {
 
   const lots = [...donnees.semences].sort((a, b) =>
     compareText(nom(a.planteId), nom(b.planteId)) || (a.annee ?? 0) - (b.annee ?? 0))
-  const choix = donnees.plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
+  const choix = donnees.plantes.filter(p => !p.retiree).sort((a, b) => compareText(plantName(a), plantName(b)))
   const source = sourceDe(SOURCE_CONSERVATION)
 
   return (
@@ -47,7 +48,7 @@ export default function SemencesPage() {
         <label>{t('seeds.plant')}
           <select {...champ('planteId')}>
             <option value="">{t('seeds.choose')}</option>
-            {choix.map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
+            {choix.map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)}
           </select>
         </label>
         <label>{t('seeds.variety')}<input {...champ('variete')} /></label>

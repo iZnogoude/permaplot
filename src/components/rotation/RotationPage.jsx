@@ -8,6 +8,7 @@ import {
 import { ENGRAIS_VERTS, REGLES_ENGRAIS_VERTS, engraisVert, formaterSemis } from '../../catalogue/engraisVerts'
 import { sourceDe, niveauDe } from '../../catalogue/catalogue'
 import { compareText } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Plan de rotation pluriannuel et intercultures (CDC F1.6, #17) ───────────
 
@@ -179,7 +180,7 @@ export default function RotationPage() {
     ...l, ecarts: ecartsPlan({ plan: l.plan, plantes, cultures, journal, jusqua: maintenant }),
   }))
   const nomPlanche = id => planches.find(p => p.id === id)?.nom ?? t('rotation.unnamedBed')
-  const nomPlante = id => plantes.find(p => p.id === id)?.nom ?? t('crops.deletedPlant')
+  const nomPlante = id => plantName(plantes.find(p => p.id === id) ?? { nom: t('crops.deletedPlant') })
   const annees = Array.from({ length: cycle }, (_, i) => anneeDebut + i)
   const rhs = 'rhs-rotation'
 

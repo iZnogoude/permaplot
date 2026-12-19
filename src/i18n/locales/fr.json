@@ -517,8 +517,8 @@
     "none": "Aucune association pour cette plante.",
     "with": "avec",
     "deletedPlant": "plante supprimée",
-    "finding": "Ce que montre la source : <text>{{text}}</text>",
-    "myth": "Mythe : <text>{{text}}</text>",
+    "finding": "Ce que montre la source : {{text}}",
+    "myth": "Mythe : {{text}}",
     "relations": {
       "favorable": "Favorable",
       "defavorable": "Défavorable",
@@ -527,7 +527,10 @@
     "count_one": "{{count}} association",
     "count_other": "{{count}} associations",
     "countFor_one": "{{count}} association pour {{plant}}",
-    "countFor_other": "{{count}} associations pour {{plant}}"
+    "countFor_other": "{{count}} associations pour {{plant}}",
+    "unsourced": "Non sourcé : {{text}}",
+    "noExplanation": "association sans explication.",
+    "tradition": "Selon la tradition (non démontré) : {{text}}"
   },
   "rotation": {
     "tooSoon": "<strong>Retour trop tôt</strong> : {{what}} déjà sur cette planche en {{year}} ({{plants}}).",

@@ -19,8 +19,8 @@ watering from rainwater tanks.
 - **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
 > **The interface is being translated into English.** It opens in French: choose *English
-> (beta)* in the language menu. All the screens are done except the pest and fruit tree pages. Plant
-> names and the content of the reference sheets are still in French.
+> (beta)* in the language menu. All the screens are done except the pest and fruit tree pages. The
+> pest, fruit tree and green manure sheets are still in French.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
 > browser's data erases it. Export a backup regularly (*Administration › Backup*).
@@ -45,7 +45,7 @@ watering from rainwater tanks.
 |---|---|
 | ![Calendar with the sowing, planting and harvest periods of each crop](docs/screenshots/en/calendar.png) | ![Watering screen: tanks, connected beds and available pressure](docs/screenshots/en/watering.png) |
 
-*Example garden. The parts still in French are being translated.*
+*Example garden.*
 
 Some online features only cover **France**: Météo-France station records, projections of
 very hot days, and water restrictions. Network features are optional and off by default;

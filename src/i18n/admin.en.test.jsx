@@ -65,7 +65,7 @@ describe('administration in English', () => {
 describe('plants in English', () => {
   it('sheet, correction and removal', async () => {
     const { u, body, check } = await openTab('Plants')
-    await u.click(await screen.findByRole('button', { name: 'Open the sheet for Tomate' }))
+    await u.click(await screen.findByRole('button', { name: 'Open the sheet for Tomato' }))
     const row = name => screen.getByRole('row', { name }).textContent
     expect(row(/Sowing or planting outdoors/)).toMatch(/Plant out 1 to 2 weeks after the last frost/)
     expect(row(/Frost-tender/)).toMatch(/yes, frost-tender/)
@@ -91,7 +91,7 @@ describe('plants in English', () => {
 
   it('other sheets: direct sowing, missing values, soil temperature', async () => {
     const { u, check } = await openTab('Plants')
-    for (const name of ['Carotte', 'Basilic', 'Pois', 'Haricot vert', 'Fraisier']) {
+    for (const name of ['Carrot', 'Basil', 'Pea', 'French bean (green bean)', 'Strawberry']) {
       await u.click(await screen.findByRole('button', { name: `Open the sheet for ${name}` }))
       await screen.findByRole('heading', { name, level: 3 })
       await check()

@@ -28,8 +28,8 @@ const sourceNames = SOURCES.sources.flatMap(s => [s.court, s.titre, s.auteur, s.
 // Accents or common French words in what is read or announced, outside lang="fr"
 const FRENCH = /[àâçéèêëîïôûùœ«»]|\b(le|la|les|un|une|des|du|de|et|est|dans|avec|planche|cuve|niveau|arbre|poules?|semis|aucune?|année|plante|récolte|jours|semaines?)\b/i
 export async function frenchLeft(panel) {
-  // Names of catalogue plants and chicken breeds are data: still in French
-  const names = [...(await db.plantes.toArray()).filter(p => p.cle), ...await db.races.toArray()]
+  // Names of chicken breeds are data: still in French
+  const names = (await db.races.toArray())
     .map(x => x.nom).concat(sourceNames).sort((a, b) => b.length - a.length)
   const withoutNames = text => names.reduce((rest, name) => rest.replaceAll(name, ''), text)
   const copy = panel.cloneNode(true)

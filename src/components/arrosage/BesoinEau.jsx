@@ -10,6 +10,7 @@ import { sourceDe, niveauDe } from '../../catalogue/catalogue'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
 import { derniereAnalyse, eauProposee } from '../../climat'
 import { formatNumber, formatRange, monthName } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 const decimales = maximumFractionDigits => ({ maximumFractionDigits })
 const MOIS = Array.from({ length: 12 }, (_, i) => i + 1)
@@ -126,7 +127,7 @@ export default function BesoinEau() {
                     <td>{planche.nom}</td>
                     <td>
                       {siennes.map(c => {
-                        const nom = plantes.find(p => p.id === c.planteId)?.nom ?? t('common.removedPlant')
+                        const nom = plantName(plantes.find(p => p.id === c.planteId) ?? { nom: t('common.removedPlant') })
                         const detail = besoin.details.find(d => d.culture.id === c.id)
                         const manque = besoin.manques.find(m => m.culture.id === c.id)
                         return (

@@ -4,6 +4,7 @@ import { db } from '../../db/database'
 import { THEMES_CHALEUR, CONSEILS_CHALEUR, lacunesChaleur, toleranceDe } from '../../chaleur'
 import { sourceDe, NIVEAUX } from '../../catalogue/catalogue'
 import { compareText, formatTyped } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Chaleur et sécheresse : conseils sourcés et tolérance par plante (F1.13, #25) ───
 
@@ -50,7 +51,7 @@ function Tolerance({ donnees }) {
 export default function ChaleurPage() {
   const { t } = useTranslation()
   const plantes = useLiveQuery(() => db.plantes.toArray(), [], [])
-  const visibles = plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
+  const visibles = plantes.filter(p => !p.retiree).sort((a, b) => compareText(plantName(a), plantName(b)))
   return (
     <div className="calendrier-page page-chaleur">
       <h2>{t('heat.title')}</h2>
@@ -76,7 +77,7 @@ export default function ChaleurPage() {
               <tbody>
                 {visibles.map(p => (
                   <tr key={p.id}>
-                    <th scope="row">{p.nom}</th>
+                    <th scope="row">{plantName(p)}</th>
                     <Tolerance donnees={p.cle && p.origine !== 'jardinier' ? toleranceDe(p.cle) : null} />
                   </tr>
                 ))}

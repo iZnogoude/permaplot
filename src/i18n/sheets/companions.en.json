@@ -1,0 +1,330 @@
+{
+  "oeillet-nematodes": {
+    "affirmation": "Grown for a season before the crop, French marigolds reduce root-knot nematodes (Meloidogyne) and lesion nematodes (Pratylenchus).",
+    "constat": "Review of 125 publications: effect proven when grown beforehand, notably before strawberries and potatoes. Planted between vegetables, the effect varies. No established effect on other nematodes; simply leaving the ground fallow sometimes works just as well.",
+    "mythe": "The French marigold protects against all nematodes, or repels every pest."
+  },
+  "trefle-mouche-chou": {
+    "affirmation": "Surrounding cabbages with clover reduces egg-laying by cabbage root fly.",
+    "constat": "36% of eggs laid on bare soil compared with 7% in clover. The effect is visual: green cardboard decoys work too. Clover competes with the cabbages: the effect on the harvest is not established.",
+    "mythe": "Clover protects cabbages by masking their scent."
+  },
+  "bleuet-choux": {
+    "affirmation": "Cornflowers sown among cabbages encourage a parasitoid wasp of the cabbage moth."
+  },
+  "persil-choux": {
+    "affirmation": "Parsley grown among cabbages reduces aphids.",
+    "constat": "Mixed effect: fewer aphids, but also fewer parasitoids emerging."
+  },
+  "basilic-tomate": {
+    "affirmation": "Basil and tomatoes protect each other.",
+    "constat": "Shown in trials: basil, like mint, attracts predators (the bug Nesidiocoris tenuis). Protection of tomatoes in the garden has not been proven."
+  },
+  "oeillet-aleurode-tomate": {
+    "affirmation": "French marigolds protect tomatoes from whitefly in a greenhouse.",
+    "constat": "Proven in a greenhouse, through the limonene given off by French marigolds. Not proven outdoors."
+  },
+  "capucine-choux": {
+    "affirmation": "Nasturtiums protect cabbages by drawing their caterpillars away.",
+    "constat": "Trap crops often divert pests in small trials, but few reduce damage on a large scale."
+  },
+  "trois-soeurs-support": {
+    "affirmation": "Three Sisters: maize acts as a stake for climbing beans.",
+    "constat": "Documented Native American system (maize, beans, squash). No controlled yield trial in a home vegetable garden in the sources read.",
+    "note": "The French bean in the catalogue is a dwarf type: you need a climbing variety for maize to support it."
+  },
+  "trois-soeurs-couvre-sol": {
+    "affirmation": "Three Sisters: squash covers the ground beneath the maize and beans.",
+    "constat": "Documented Native American system (maize, beans, squash). No controlled yield trial in a home vegetable garden in the sources read."
+  },
+  "vdl-pieride": {
+    "affirmation": "Sage, rosemary, tomatoes and celery repel cabbage white butterflies."
+  },
+  "vdl-mouches-oignon-carotte": {
+    "affirmation": "Onions repel carrot fly, and carrots repel onion fly.",
+    "note": "Against carrot fly, insect-proof mesh is the recommended protection."
+  },
+  "vdl-sauge-carotte": {
+    "affirmation": "Sage repels carrot fly."
+  },
+  "fredon-oignon-carotte": {
+    "affirmation": "Onions are said to repel carrot fly (the leaflet says \"it would seem\")."
+  },
+  "fredon-carotte-poireau": {
+    "affirmation": "Carrots and leeks work together against carrot fly and leek moth."
+  },
+  "fredon-fabacees-liliacees": {
+    "affirmation": "Legumes (beans, peas) and the onion family (onions, leeks) \"do not get on well\"."
+  },
+  "franck-haricots-petits-pois": {
+    "affirmation": "Beans and peas are bad neighbours."
+  },
+  "franck-haricots-fraises": {
+    "affirmation": "Beans and strawberries are good neighbours."
+  },
+  "franck-haricots-concombres": {
+    "affirmation": "Beans and cucumbers are good neighbours."
+  },
+  "franck-haricots-pommes-de-terre": {
+    "affirmation": "Beans and potatoes are good neighbours."
+  },
+  "franck-haricots-choux": {
+    "affirmation": "Beans and cabbages are good neighbours."
+  },
+  "franck-haricots-chou-rave": {
+    "affirmation": "Beans and kohlrabi are good neighbours."
+  },
+  "franck-haricots-salade-verte": {
+    "affirmation": "Beans and lettuce are good neighbours."
+  },
+  "franck-haricots-poireau": {
+    "affirmation": "Beans and leeks are bad neighbours."
+  },
+  "franck-haricots-radis": {
+    "affirmation": "Beans and radishes are good neighbours."
+  },
+  "franck-haricots-betterave-rouge": {
+    "affirmation": "Beans and beetroot are good neighbours."
+  },
+  "franck-haricots-celeri": {
+    "affirmation": "Beans and celery are good neighbours."
+  },
+  "franck-haricots-tomates": {
+    "affirmation": "Beans and tomatoes are good neighbours."
+  },
+  "franck-haricots-oignons": {
+    "affirmation": "Beans and onions are bad neighbours."
+  },
+  "franck-petits-pois-concombres": {
+    "affirmation": "Peas and cucumbers are good neighbours."
+  },
+  "franck-petits-pois-pommes-de-terre": {
+    "affirmation": "Peas and potatoes are bad neighbours."
+  },
+  "franck-petits-pois-choux": {
+    "affirmation": "Peas and cabbages are good neighbours."
+  },
+  "franck-petits-pois-chou-rave": {
+    "affirmation": "Peas and kohlrabi are good neighbours."
+  },
+  "franck-petits-pois-salade-verte": {
+    "affirmation": "Peas and lettuce are good neighbours."
+  },
+  "franck-petits-pois-poireau": {
+    "affirmation": "Peas and leeks are bad neighbours."
+  },
+  "franck-petits-pois-carottes": {
+    "affirmation": "Peas and carrots are good neighbours."
+  },
+  "franck-petits-pois-radis": {
+    "affirmation": "Peas and radishes are good neighbours."
+  },
+  "franck-petits-pois-tomates": {
+    "affirmation": "Peas and tomatoes are bad neighbours."
+  },
+  "franck-petits-pois-courgettes": {
+    "affirmation": "Peas and courgettes are good neighbours."
+  },
+  "franck-petits-pois-oignons": {
+    "affirmation": "Peas and onions are bad neighbours."
+  },
+  "franck-fraises-choux": {
+    "affirmation": "Strawberries and cabbages are bad neighbours."
+  },
+  "franck-fraises-salade-verte": {
+    "affirmation": "Strawberries and lettuce are good neighbours."
+  },
+  "franck-fraises-poireau": {
+    "affirmation": "Strawberries and leeks are good neighbours."
+  },
+  "franck-fraises-radis": {
+    "affirmation": "Strawberries and radishes are good neighbours."
+  },
+  "franck-fraises-epinard": {
+    "affirmation": "Strawberries and spinach are good neighbours."
+  },
+  "franck-fraises-oignons": {
+    "affirmation": "Strawberries and onions are good neighbours."
+  },
+  "franck-concombres-pommes-de-terre": {
+    "affirmation": "Cucumbers and potatoes are bad neighbours."
+  },
+  "franck-concombres-choux": {
+    "affirmation": "Cucumbers and cabbages are good neighbours."
+  },
+  "franck-concombres-chou-rave": {
+    "affirmation": "Cucumbers and kohlrabi are good neighbours."
+  },
+  "franck-concombres-salade-verte": {
+    "affirmation": "Cucumbers and lettuce are good neighbours."
+  },
+  "franck-concombres-poireau": {
+    "affirmation": "Cucumbers and leeks are good neighbours."
+  },
+  "franck-concombres-radis": {
+    "affirmation": "Cucumbers and radishes are bad neighbours."
+  },
+  "franck-concombres-betterave-rouge": {
+    "affirmation": "Cucumbers and beetroot are good neighbours."
+  },
+  "franck-concombres-celeri": {
+    "affirmation": "Cucumbers and celery are good neighbours."
+  },
+  "franck-concombres-tomates": {
+    "affirmation": "Cucumbers and tomatoes are bad neighbours."
+  },
+  "franck-concombres-oignons": {
+    "affirmation": "Cucumbers and onions are good neighbours."
+  },
+  "franck-capucines-pommes-de-terre": {
+    "affirmation": "Nasturtiums and potatoes are good neighbours."
+  },
+  "franck-capucines-radis": {
+    "affirmation": "Nasturtiums and radishes are good neighbours."
+  },
+  "franck-capucines-tomates": {
+    "affirmation": "Nasturtiums and tomatoes are good neighbours."
+  },
+  "franck-capucines-courgettes": {
+    "affirmation": "Nasturtiums and courgettes are good neighbours."
+  },
+  "franck-pommes-de-terre-chou-rave": {
+    "affirmation": "Potatoes and kohlrabi are good neighbours."
+  },
+  "franck-pommes-de-terre-betterave-rouge": {
+    "affirmation": "Potatoes and beetroot are bad neighbours."
+  },
+  "franck-pommes-de-terre-celeri": {
+    "affirmation": "Potatoes and celery are bad neighbours."
+  },
+  "franck-pommes-de-terre-epinard": {
+    "affirmation": "Potatoes and spinach are good neighbours."
+  },
+  "franck-pommes-de-terre-tomates": {
+    "affirmation": "Potatoes and tomatoes are bad neighbours."
+  },
+  "franck-choux-salade-verte": {
+    "affirmation": "Cabbages and lettuce are good neighbours."
+  },
+  "franck-choux-poireau": {
+    "affirmation": "Cabbages and leeks are bad neighbours."
+  },
+  "franck-choux-radis": {
+    "affirmation": "Cabbages and radishes are good neighbours."
+  },
+  "franck-choux-betterave-rouge": {
+    "affirmation": "Cabbages and beetroot are good neighbours."
+  },
+  "franck-choux-celeri": {
+    "affirmation": "Cabbages and celery are good neighbours."
+  },
+  "franck-choux-epinard": {
+    "affirmation": "Cabbages and spinach are good neighbours."
+  },
+  "franck-choux-tomates": {
+    "affirmation": "Cabbages and tomatoes are good neighbours."
+  },
+  "franck-choux-oignons": {
+    "affirmation": "Cabbages and onions are bad neighbours."
+  },
+  "franck-chou-rave-salade-verte": {
+    "affirmation": "Kohlrabi and lettuce are good neighbours."
+  },
+  "franck-chou-rave-poireau": {
+    "affirmation": "Kohlrabi and leeks are bad neighbours."
+  },
+  "franck-chou-rave-radis": {
+    "affirmation": "Kohlrabi and radishes are good neighbours."
+  },
+  "franck-chou-rave-betterave-rouge": {
+    "affirmation": "Kohlrabi and beetroot are good neighbours."
+  },
+  "franck-chou-rave-celeri": {
+    "affirmation": "Kohlrabi and celery are good neighbours."
+  },
+  "franck-chou-rave-epinard": {
+    "affirmation": "Kohlrabi and spinach are good neighbours."
+  },
+  "franck-chou-rave-tomates": {
+    "affirmation": "Kohlrabi and tomatoes are good neighbours."
+  },
+  "franck-chou-rave-oignons": {
+    "affirmation": "Kohlrabi and onions are good neighbours."
+  },
+  "franck-salade-verte-poireau": {
+    "affirmation": "Lettuce and leeks are bad neighbours."
+  },
+  "franck-salade-verte-carottes": {
+    "affirmation": "Lettuce and carrots are good neighbours."
+  },
+  "franck-salade-verte-radis": {
+    "affirmation": "Lettuce and radishes are good neighbours."
+  },
+  "franck-salade-verte-betterave-rouge": {
+    "affirmation": "Lettuce and beetroot are good neighbours."
+  },
+  "franck-salade-verte-celeri": {
+    "affirmation": "Lettuce and celery are bad neighbours."
+  },
+  "franck-salade-verte-tomates": {
+    "affirmation": "Lettuce and tomatoes are good neighbours."
+  },
+  "franck-salade-verte-oignons": {
+    "affirmation": "Lettuce and onions are good neighbours."
+  },
+  "franck-poireau-carottes": {
+    "affirmation": "Leeks and carrots are good neighbours."
+  },
+  "franck-poireau-betterave-rouge": {
+    "affirmation": "Leeks and beetroot are bad neighbours."
+  },
+  "franck-poireau-celeri": {
+    "affirmation": "Leeks and celery are good neighbours."
+  },
+  "franck-poireau-tomates": {
+    "affirmation": "Leeks and tomatoes are good neighbours."
+  },
+  "franck-poireau-oignons": {
+    "affirmation": "Leeks and onions are good neighbours."
+  },
+  "franck-carottes-radis": {
+    "affirmation": "Carrots and radishes are good neighbours."
+  },
+  "franck-carottes-tomates": {
+    "affirmation": "Carrots and tomatoes are good neighbours."
+  },
+  "franck-carottes-oignons": {
+    "affirmation": "Carrots and onions are good neighbours."
+  },
+  "franck-radis-epinard": {
+    "affirmation": "Radishes and spinach are good neighbours."
+  },
+  "franck-radis-tomates": {
+    "affirmation": "Radishes and tomatoes are good neighbours."
+  },
+  "franck-radis-oignons": {
+    "affirmation": "Radishes and onions are bad neighbours."
+  },
+  "franck-betterave-rouge-tomates": {
+    "affirmation": "Beetroot and tomatoes are good neighbours."
+  },
+  "franck-betterave-rouge-oignons": {
+    "affirmation": "Beetroot and onions are good neighbours."
+  },
+  "franck-celeri-tomates": {
+    "affirmation": "Celery and tomatoes are good neighbours."
+  },
+  "franck-epinard-tomates": {
+    "affirmation": "Spinach and tomatoes are good neighbours."
+  },
+  "franck-tomates-courgettes": {
+    "affirmation": "Tomatoes and courgettes are good neighbours.",
+    "note": "Shown in only one direction of the table (tomato row); the courgette row leaves the box empty."
+  },
+  "franck-tomates-oignons": {
+    "affirmation": "Tomatoes and onions are good neighbours."
+  },
+  "franck-courgettes-oignons": {
+    "affirmation": "Courgettes and onions are good neighbours."
+  }
+}

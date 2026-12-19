@@ -10,6 +10,7 @@ import {
   alertesMeteo, SEUILS, HOTE, JOURS, ATTRIBUTION,
 } from '../../meteo'
 import { formatDateTime, formatTyped } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 import Credit from '../Credit'
 
 // ─── Météo à venir : alertes de gel, de chaleur et de fortes pluies (F2.3, #30) ───
@@ -21,16 +22,16 @@ const aujourdhui = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n =
 /** Plantes cultivées cette saison dont le seuil de chaleur sourcé est atteint. */
 function PlantesTouchees({ tmaxC, saison }) {
   const { t } = useTranslation()
-  const noms = useLiveQuery(async () => {
+  const cultivees = useLiveQuery(async () => {
     const ids = new Set((await db.cultures.toArray()).filter(c => c.saison === saison).map(c => c.planteId))
     const plantes = (await db.plantes.toArray()).filter(p => ids.has(p.id) && p.cle && p.origine !== 'jardinier')
-    return Object.fromEntries(plantes.map(p => [p.cle, p.nom]))
+    return Object.fromEntries(plantes.map(p => [p.cle, p]))
   }, [saison], {})
-  const touchees = conseilsChaleur({ tmaxC, plantes: Object.keys(noms) }).plantes.filter(p => p.depasse)
+  const touchees = conseilsChaleur({ tmaxC, plantes: Object.keys(cultivees) }).plantes.filter(p => p.depasse)
   if (!touchees.length) return null
   return (
     <ul className="small">
-      {touchees.map(p => <li key={p.cle}>{t('weather.threshold', { plant: noms[p.cle], temperature: nombre(p.seuilC) })}</li>)}
+      {touchees.map(p => <li key={p.cle}>{t('weather.threshold', { plant: plantName(cultivees[p.cle]), temperature: nombre(p.seuilC) })}</li>)}
     </ul>
   )
 }

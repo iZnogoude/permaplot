@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Plus, ArrowLeft, Pencil, RotateCcw, Trash2, Undo2, X } from 'lucide-react'
 import { db } from '../../db/database'
 import {
-  CHAMPS_SOURCES, SOURCE_JARDINIER, corrigerPlante, retablirPlante, sourceDe, niveauDe, NIVEAU_NON_SOURCE, NIVEAUX,
+  CHAMPS_SOURCES, corrigerPlante, retablirPlante, sourceDe, niveauDe, NIVEAU_NON_SOURCE, NIVEAUX,
 } from '../../catalogue/catalogue'
 import {
   plage, miseEnPlace, germination, kc, recolte, valeurSimple,
@@ -12,6 +12,7 @@ import {
 } from '../../catalogue/format'
 import i18n from '../../i18n'
 import { compareText, formatTyped } from '../../i18n/format'
+import { familyName, plantName, plantNote, storedFamily } from '../../i18n/sheets'
 import { BORNES, lireNombre } from '../../saisie'
 import RappelGel from '../gel/RappelGel'
 import SantePlante from '../sante/FichesSante'
@@ -23,7 +24,7 @@ const t = (cle, valeurs) => i18n.t(cle, valeurs)
 // Champs d'une fiche (libellés : `plants.fields` des locales) et leur mise en forme
 const LIGNES = [
   ['nomScientifique', v => <em>{v.valeur}</em>],
-  ['famille', v => (v.source === SOURCE_JARDINIER ? v.valeur : <span lang="fr">{v.valeur}</span>)],
+  ['famille', v => familyName(v.valeur)],
   ['groupeRotation', v => valeurSimple('groupeRotation', v.valeur)],
   ['frileuse', v => valeurSimple('frileuse', v.valeur)],
   ['rusticite', v => valeurSimple('rusticite', v.valeur)],
@@ -38,8 +39,8 @@ const LIGNES = [
 ]
 
 const CHAMPS_CONNUS = new Set(['id', 'cle', 'nom', 'origine', 'modifie', 'retiree', 'notes', ...CHAMPS_SOURCES])
-const parNom = (a, b) => compareText(a.nom, b.nom)
-const famille = p => (typeof p.famille === 'object' ? p.famille?.valeur : p.famille) || '—'
+const parNom = (a, b) => compareText(plantName(a), plantName(b))
+const famille = p => familyName((typeof p.famille === 'object' ? p.famille?.valeur : p.famille) || '—')
 const frileuse = p => (typeof p.frileuse === 'object' && p.frileuse ? valeurSimple('frileuse', p.frileuse.valeur) : '—')
 function origine(p) {
   const origin = t(p.origine !== 'catalogue' ? 'plants.origin.yours' : p.modifie ? 'plants.origin.corrected' : 'plants.origin.catalogue')
@@ -67,7 +68,7 @@ function LigneFiche({ plante, champ, rendu }) {
     source = t('plants.oldData')
     niveau = NIVEAU_NON_SOURCE
   } else {
-    valeur = <>{rendu(v)}{v.note && <span className="muted small"> — <span lang="fr">{v.note}</span></span>}</>
+    valeur = <>{rendu(v)}{v.note && <span className="muted small"> — {plantNote(plante, champ)}</span>}</>
     const s = sourceDe(v.source)
     source = s ? <span title={s.auteur ? `${s.titre} — ${s.auteur}` : s.titre}>{s.court ?? s.titre}</span> : v.source
     niveau = niveauDe(v.source)
@@ -116,7 +117,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
         <button className="btn-ghost" onClick={onRetour}><ArrowLeft size={14} aria-hidden="true"/> {t('plants.backToList')}</button>
       </div>
       <div className="admin-section-header">
-        <h3 className="fiche-titre">{plante.nom}</h3>
+        <h3 className="fiche-titre">{plantName(plante)}</h3>
         <span className="info-badge">{origine(plante)}</span>
       </div>
       <RappelGel onSaisir={onSaisirGel} />
@@ -186,10 +187,10 @@ function etatInitial(p) {
   const g = objet(p.germination), sa = objet(p.semisAbri), e = objet(p.espacementCm), pr = objet(p.profondeurCm)
   const l = objet(p.leveeJours), r = objet(p.recolteJours), k = objet(p.kc)
   return {
-    nom: p.nom ?? '',
+    nom: p.nom ? plantName(p) : '',
     notes: p.notes ?? '',
     nomScientifique: { valeur: objet(p.nomScientifique)?.valeur ?? '' },
-    famille: { valeur: objet(p.famille)?.valeur ?? (typeof p.famille === 'string' ? p.famille : '') },
+    famille: { valeur: familyName(objet(p.famille)?.valeur ?? (typeof p.famille === 'string' ? p.famille : '')) },
     groupeRotation: { valeur: objet(p.groupeRotation)?.valeur ?? '' },
     frileuse: { valeur: objet(p.frileuse) ? (p.frileuse.valeur ? 'oui' : 'non') : '' },
     rusticite: { valeur: objet(p.rusticite)?.valeur ?? '' },
@@ -226,7 +227,7 @@ function intervalle({ min, max }, borne, cleLibelle) {
 /** Valeur (sans source) d'un groupe de champs, ou null s'il est vide. */
 const LECTEURS = {
   nomScientifique: e => (vide(e.valeur) ? null : { valeur: e.valeur.trim() }),
-  famille: e => (vide(e.valeur) ? null : { valeur: e.valeur.trim() }),
+  famille: e => (vide(e.valeur) ? null : { valeur: storedFamily(e.valeur) }),
   groupeRotation: e => (e.valeur ? { valeur: e.valeur } : null),
   frileuse: e => (e.valeur ? { valeur: e.valeur === 'oui' } : null),
   rusticite: e => (e.valeur ? { valeur: e.valeur } : null),
@@ -324,7 +325,7 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
 
   return (
     <form className="admin-tab-content" onSubmit={enregistrer} noValidate>
-      <h3>{plante ? t('plants.form.editTitle', { name: plante.nom }) : t('plants.form.newTitle')}</h3>
+      <h3>{plante ? t('plants.form.editTitle', { name: plantName(plante) }) : t('plants.form.newTitle')}</h3>
       {plante?.origine === 'catalogue' && (
         <p className="muted small">
           {t('plants.form.hint')}
@@ -452,7 +453,7 @@ export default function TabPlantes({ onSaisirGel }) {
   const filtre = recherche.trim().toLocaleLowerCase()
   const visibles = plantes
     .filter(p => retirees || !p.retiree)
-    .filter(p => !filtre || p.nom.toLocaleLowerCase().includes(filtre))
+    .filter(p => !filtre || [plantName(p), p.nom].some(n => n.toLocaleLowerCase().includes(filtre)))
     .sort(parNom)
 
   return (
@@ -479,9 +480,9 @@ export default function TabPlantes({ onSaisirGel }) {
           {visibles.map(p => (
             <tr key={p.id}>
               <td>
-                <button className="btn-lien" onClick={() => setVue({ type: 'fiche', id: p.id })} aria-label={t('plants.open', { name: p.nom })}>{p.nom}</button>
+                <button className="btn-lien" onClick={() => setVue({ type: 'fiche', id: p.id })} aria-label={t('plants.open', { name: plantName(p) })}>{plantName(p)}</button>
               </td>
-              <td lang={p.cle ? 'fr' : undefined}>{famille(p)}</td>
+              <td>{famille(p)}</td>
               <td>{frileuse(p)}</td>
               <td className="muted">{origine(p)}</td>
             </tr>

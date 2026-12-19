@@ -54,7 +54,7 @@ describe('climate, weather and heat in English', () => {
     await u.click(screen.getByRole('checkbox', { name: /Allow a connection/ }))
     await u.click(screen.getByRole('button', { name: 'Run the analysis' }))
     await within(body).findByRole('table', { name: /Frost dates/ })
-    await within(body).findByRole('rowheader', { name: 'Poivron' })
+    await within(body).findByRole('rowheader', { name: 'Sweet pepper' })
     await within(body).findByRole('button', { name: 'Use these dates' })
     for (const text of [
       'still frost after 17 April', '30 of 30', '224 days without frost', '−22.8', '+51.6',
@@ -92,7 +92,7 @@ describe('climate, weather and heat in English', () => {
     vi.stubGlobal('fetch', async () => Response.json({ daily: { time: [day], temperature_2m_min: [-1.5], temperature_2m_max: [34], precipitation_sum: [25] } }))
     const { u, body, check } = await openPage('Weather forecast')
     await u.click(await within(body).findByRole('checkbox', { name: 'Allow the online forecast and alerts' }))
-    await within(body).findByText('Tomate: threshold of 30 °C reached')
+    await within(body).findByText('Tomato: threshold of 30 °C reached')
     expect(body.textContent).toMatch(/Frost: \d+ \w+, -1\.5 °C/)
     expect(body.textContent).toMatch(/Heavy rain: \d+ \w+, 25 mm/)
     expect(body.textContent).toContain('maximum temperature of 32 °C or more')
@@ -103,7 +103,7 @@ describe('climate, weather and heat in English', () => {
 
   it('heat and drought', async () => {
     const { body, check } = await openPage('Heat and drought')
-    await within(body).findByRole('rowheader', { name: 'Tomate' })
+    await within(body).findByRole('rowheader', { name: 'Tomato' })
     for (const text of ['Water early in the morning', 'Study read through its abstract', 'Threshold: 30 °C', 'fruit set drops', 'Gap: no sourced data.', 'British and American']) {
       expect(body.textContent).toContain(text)
     }

@@ -5,10 +5,11 @@ import { Trash2, Plus } from 'lucide-react'
 import { db } from '../../db/database'
 import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree } from '../../journal'
 import { formatDay as date, compareText } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Onglet Journal d'une planche : saisie rapide (CDC F1.10, #14) ───────────
 
-const parNom = (a, b) => compareText(a.nom, b.nom)
+const parNom = (a, b) => compareText(plantName(a), plantName(b))
 
 export default function JournalPlanche({ planche }) {
   const { t } = useTranslation()
@@ -24,9 +25,9 @@ export default function JournalPlanche({ planche }) {
 
   if (!donnees) return <p className="editor-hint">{t('common.loading')}</p>
   const { entrees, cultures, plantes } = donnees
-  const nomPlante = id => plantes.find(p => p.id === id)?.nom ?? ''
+  const nomPlante = id => plantName(plantes.find(p => p.id === id) ?? { nom: '' })
   const cultivees = new Set(cultures.map(c => c.planteId))
-  const options = liste => liste.sort(parNom).map(p => <option key={p.id} value={p.id}>{p.nom}</option>)
+  const options = liste => liste.sort(parNom).map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)
   const ici = plantes.filter(p => cultivees.has(p.id))
   const autres = plantes.filter(p => !cultivees.has(p.id) && !p.retiree)
   const triees = [...entrees].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)

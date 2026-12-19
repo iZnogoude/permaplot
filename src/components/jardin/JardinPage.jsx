@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react'
 import { db, getSetting, setSetting } from '../../db/database'
 import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree } from '../../journal'
 import { compareText, formatDay } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Au jardin : saisie rapide au journal, pensée pour le téléphone (CDC F2.4, #34) ───
 // Même règles de saisie que l'onglet « journal » d'une planche (lireEntree), sans passer par
@@ -31,7 +32,7 @@ export default function JardinPage() {
 
   if (!donnees) return <p className="muted">{t('common.loading')}</p>
   const { planches, plantes, cultures, entrees } = donnees
-  const nomPlante = id => plantes.find(p => p.id === id)?.nom ?? ''
+  const nomPlante = id => plantName(plantes.find(p => p.id === id) ?? { nom: '' })
   const nomPlanche = id => planches.find(p => p.id === id)?.nom ?? t('garden.removedBed')
 
   if (planches.length === 0) {
@@ -46,7 +47,8 @@ export default function JardinPage() {
   const trier = [...planches].sort(parNom)
   const plancheId = [choix, donnees.derniere].find(id => planches.some(p => p.id === id)) ?? trier[0].id
   const cultivees = new Set(cultures.filter(c => c.plancheId === plancheId).map(c => c.planteId))
-  const options = liste => [...liste].sort(parNom).map(p => <option key={p.id} value={p.id}>{p.nom}</option>)
+  const options = liste => [...liste].sort((a, b) => compareText(plantName(a), plantName(b)))
+    .map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)
   const ici = plantes.filter(p => cultivees.has(p.id))
   const autres = plantes.filter(p => !cultivees.has(p.id) && !p.retiree)
   const recentes = [...entrees].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, DERNIERES)

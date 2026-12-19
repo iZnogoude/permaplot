@@ -12,6 +12,7 @@ import Projections from './Projections'
 import { db } from '../../db/database'
 import { formaterJourMois, lireGelEnregistre, enregistrerGel, dateGelRetenue, RISQUES } from '../../gel'
 import { compareText, formatLongDate, formatNumber, formatTyped, monthName } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 import Credit from '../Credit'
 
 // ─── Climat du terrain : gelées d'après 30 ans d'historique (F2.5) ────────────
@@ -228,7 +229,7 @@ function Sol({ analyse }) {
               const opt = p.germination.plageOptimale?.min
               return (
                 <tr key={p.id}>
-                  <th scope="row">{p.nom}</th>
+                  <th scope="row">{plantName(p)}</th>
                   <td>{atteint(p.germination.min)}</td>
                   <td>{typeof opt === 'number' ? atteint(opt) : t('frost.notSet')}</td>
                 </tr>

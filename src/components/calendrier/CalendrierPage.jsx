@@ -10,6 +10,7 @@ import { BORNES, lireNombre } from '../../saisie'
 import RappelGel from '../gel/RappelGel'
 import i18n from '../../i18n'
 import { compareText, formatDate } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 import { labels } from '../../i18n/labels'
 
 // ─── Calendrier cultural : vue annuelle semis / plantation / récolte (CDC F1.3, #13) ───
@@ -151,7 +152,7 @@ function AFaire({ donnees }) {
   const jour = aujourdhui()
   const annee = Number(jour.slice(0, 4))
   const taches = tachesAVenir({ ...donnees, jour, semaines })
-  const nomPlante = new Map(donnees.plantes.map(p => [p.id, p.nom]))
+  const nomPlante = new Map(donnees.plantes.map(p => [p.id, plantName(p)]))
   const nomPlanche = new Map(donnees.planches.map(p => [p.id, p.nom || t('plan.bed')]))
 
   return (
@@ -210,13 +211,13 @@ export default function CalendrierPage({ onSaisirGel }) {
     .filter(c => !planteId || c.planteId === Number(planteId))
     .map(c => ({
       cle: c.id, culture: c, plante: plante.get(c.planteId),
-      titre: `${plante.get(c.planteId).nom} — ${planche.get(c.plancheId)?.nom || t('plan.bed')}`,
+      titre: `${plantName(plante.get(c.planteId))} — ${planche.get(c.plancheId)?.nom || t('plan.bed')}`,
     }))
     .sort((a, b) => compareText(a.titre, b.titre))
   // Plante choisie mais cultivée nulle part : on montre quand même ses repères
   const choisie = plante.get(Number(planteId))
   if (!lignes.length && choisie && !plancheId) {
-    lignes.push({ cle: 'reperes', plante: choisie, titre: t('calendar.catalogueRow', { plant: choisie.nom }) })
+    lignes.push({ cle: 'reperes', plante: choisie, titre: t('calendar.catalogueRow', { plant: plantName(choisie) }) })
   }
 
   return (
@@ -241,8 +242,8 @@ export default function CalendrierPage({ onSaisirGel }) {
             <label>{t('calendar.plant')}
               <select value={planteId} onChange={e => setPlanteId(e.target.value)}>
                 <option value="">{t('calendar.allPlants')}</option>
-                {plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
-                  .map(p => <option key={p.id} value={p.id}>{p.nom}</option>)}
+                {plantes.filter(p => !p.retiree).sort((a, b) => compareText(plantName(a), plantName(b)))
+                  .map(p => <option key={p.id} value={p.id}>{plantName(p)}</option>)}
               </select>
             </label>
           </div>

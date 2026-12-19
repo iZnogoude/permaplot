@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
 import { UNITES, bilanRecoltes } from '../../journal'
 import { compareText, formatList, formatTyped } from '../../i18n/format'
+import { plantName } from '../../i18n/sheets'
 
 // ─── Bilan des récoltes par culture et par saison (CDC F1.10, #14) ───────────
 
@@ -17,7 +18,7 @@ export default function RecoltesPage() {
   }), [])
 
   if (!donnees) return <p className="muted">{t('common.loading')}</p>
-  const nom = id => donnees.plantes.find(p => p.id === id)?.nom ?? t('crops.deletedPlant')
+  const nom = id => plantName(donnees.plantes.find(p => p.id === id) ?? { nom: t('crops.deletedPlant') })
   const bilan = bilanRecoltes(donnees.journal)
 
   return (
