@@ -49,7 +49,7 @@ function validerTolerance(t, ids, niveaux) {
 /** Lit le jeu livré : { conseils, tolerance acceptés, refuses: [{ cle, raisons }] }. */
 export function chargerChaleur(donnees = DONNEES, sources = SOURCES) {
   const ids = new Set(sources.sources.map(s => s.id))
-  const niveaux = new Set(Object.keys(sources.niveaux))
+  const niveaux = new Set(sources.niveaux)
   const conseils = []
   const tolerance = []
   const refuses = []

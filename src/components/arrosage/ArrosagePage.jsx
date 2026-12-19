@@ -5,6 +5,7 @@ import { calculerPressionPlanche, controlerMateriel, decrirePression, BAR_PAR_ME
 import { TYPES_MATERIEL, typeMateriel, formaterPlage } from '../../catalogue/materiel'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
 import SOURCES from '../../data/sources.json'
+import { NIVEAUX } from '../../catalogue/catalogue'
 import BesoinEau from './BesoinEau'
 import RestrictionsEau from './RestrictionsEau'
 import { Droplets, Plus, Zap, AlertTriangle, Check, Trash2, Save } from 'lucide-react'
@@ -18,7 +19,7 @@ function Reperes({ type }) {
     <div className="materiel-reperes">
       {type.plages.map(p => {
         const source = sourceDe(p.source)
-        const niveau = SOURCES.niveaux[source.niveau]
+        const niveau = NIVEAUX[source.niveau]
         return (
           <p key={p.modele}>
             {p.modele} : <strong>{formaterPlage(p)}</strong> (annoncé : {p.annonce}){' '}

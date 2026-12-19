@@ -58,7 +58,10 @@ app so that it works offline.
 - **In a component**: `const { t } = useTranslation()`, then `t('wizard.plot.title')`. Add
   the key to **every** language file. Never build a sentence by joining pieces: use
   placeholders (`{{name}}`) and plural forms (`_one`, `_other`).
-- **Numbers and dates**: use `formatNumber` and `formatDate` from `src/i18n/format.js`.
+- **Numbers, dates and sorting**: use `formatNumber`, `formatDay` (a stored `YYYY-MM-DD`
+  day) and `compareText` from `src/i18n/format.js`.
+- **Fixed lists** (evidence levels, journal actions…): use `labels` from
+  `src/i18n/labels.js`, so that the text follows the language.
 - **New language**: copy `en.json`, translate the values (not the keys or the `{{…}}`
   placeholders), then add the language to `LANGUAGES` and `resources` in
   `src/i18n/index.js`. Please only suggest a language you can proofread.

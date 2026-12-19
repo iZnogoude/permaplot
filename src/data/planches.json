@@ -8,9 +8,9 @@
     "largeurMaxCm": 150,
     "sousLeBordCm": 5,
     "parts": [
-      { "libelle": "matière organique", "parts": 3 },
-      { "libelle": "sable de rivière lavé", "parts": 2 },
-      { "libelle": "terre végétale", "parts": 7 }
+      { "cle": "matiere-organique", "parts": 3 },
+      { "cle": "sable", "parts": 2 },
+      { "cle": "terre", "parts": 7 }
     ]
   }
 }

@@ -5,7 +5,17 @@
   "common": {
     "back": "Retour",
     "next": "Suivant",
-    "notProvided": "Non renseigné"
+    "notProvided": "Non renseigné",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "loading": "Chargement…",
+    "name": "Nom",
+    "zone": "Zone {{number}}",
+    "source": "Source : {{name}}",
+    "sources": "Sources : {{names}}.",
+    "separator": " ; "
   },
   "input": {
     "number": "{{label}} : saisir un nombre entre {{min}} et {{max}}{{unit}}.",
@@ -210,5 +220,365 @@
     "recentre": "Recentrer sur le terrain",
     "recentreShortcut": "Recentrer sur le terrain (Ctrl+0)",
     "zoomLevel": "Niveau de zoom"
+  },
+  "plan": {
+    "plot": "Terrain",
+    "bed": "Planche",
+    "tree": "Arbre",
+    "tank": "IBC",
+    "zoom": "Zoom",
+    "shadows": {
+      "title": "Ombres portées",
+      "date": "Date",
+      "time": "Heure",
+      "now": "Maintenant",
+      "noPosition": "Renseignez la position du terrain (Administration › Terrain) pour calculer les ombres.",
+      "night": "Soleil couché à cette heure : pas d’ombre.",
+      "sun": "Soleil à {{height}}° au-dessus de l’horizon, {{direction}} (azimut {{azimuth}}°).",
+      "note": "Terrain supposé plat, feuillage identique en toute saison, heure de cet appareil. Position du soleil : équations de la NOAA."
+    }
+  },
+  "zones": {
+    "0": {
+      "frequency": "permanente",
+      "examples": "la maison"
+    },
+    "1": {
+      "frequency": "quotidienne",
+      "examples": "salades, aromatiques, semis"
+    },
+    "2": {
+      "frequency": "tous les quelques jours",
+      "examples": "planches principales, poulailler"
+    },
+    "3": {
+      "frequency": "hebdomadaire ou moins",
+      "examples": "verger, grandes cultures"
+    },
+    "4": {
+      "frequency": "saisonnière",
+      "examples": "bois, prairie gérée"
+    },
+    "5": {
+      "frequency": "jamais",
+      "examples": "zone sauvage, refuge"
+    },
+    "description": "Zone {{number}} — visite {{frequency}} ({{examples}})",
+    "label": "Zone (fréquence de visite)",
+    "none": "— Non attribuée"
+  },
+  "sectors": {
+    "types": {
+      "vent": "Vent dominant",
+      "soleil": "Course du soleil",
+      "ruissellement": "Ruissellement",
+      "gel": "Creux de gel"
+    },
+    "unknown": "Secteur",
+    "radius": "Rayon {{radius}} m",
+    "sun": "Se lève {{rise}}, se couche {{set}}",
+    "sunMissing": "Lever et coucher à préciser",
+    "directionMissing": "Direction à préciser",
+    "wind": "Vient {{from}}",
+    "runoff": "S’écoule {{to}}",
+    "windFrom": "Le vent vient de",
+    "waterTo": "L’eau s’écoule vers",
+    "sunrise": "Lever du soleil",
+    "sunset": "Coucher du soleil",
+    "hint": "{{description}}. Notez ce que vous observez sur place ; faites-le glisser sur le plan.",
+    "notSet": "— À préciser",
+    "frostRadius": "Rayon du creux (m)",
+    "size": "Taille sur le plan (m)"
+  },
+  "directions": {
+    "n": {
+      "name": "Nord",
+      "from": "du nord",
+      "to": "vers le nord",
+      "in": "au nord"
+    },
+    "ne": {
+      "name": "Nord-est",
+      "from": "du nord-est",
+      "to": "vers le nord-est",
+      "in": "au nord-est"
+    },
+    "e": {
+      "name": "Est",
+      "from": "de l’est",
+      "to": "vers l’est",
+      "in": "à l’est"
+    },
+    "se": {
+      "name": "Sud-est",
+      "from": "du sud-est",
+      "to": "vers le sud-est",
+      "in": "au sud-est"
+    },
+    "s": {
+      "name": "Sud",
+      "from": "du sud",
+      "to": "vers le sud",
+      "in": "au sud"
+    },
+    "sw": {
+      "name": "Sud-ouest",
+      "from": "du sud-ouest",
+      "to": "vers le sud-ouest",
+      "in": "au sud-ouest"
+    },
+    "w": {
+      "name": "Ouest",
+      "from": "de l’ouest",
+      "to": "vers l’ouest",
+      "in": "à l’ouest"
+    },
+    "nw": {
+      "name": "Nord-ouest",
+      "from": "du nord-ouest",
+      "to": "vers le nord-ouest",
+      "in": "au nord-ouest"
+    }
+  },
+  "beds": {
+    "types": {
+      "pleine-terre": "Pleine terre sans travail du sol",
+      "bac": "Bac surélevé",
+      "lasagne": "Lasagne",
+      "butte": "Butte"
+    },
+    "tradition": "{{name}} (tradition)",
+    "tips": {
+      "pleine-terre": "Carton puis compost posés sur le sol, sans le retourner ; ensuite un apport de compost chaque fin d'hiver.",
+      "bac": "Remplir à {{gap}} cm du bord et laisser tasser quelques semaines. Un bac sèche plus vite : arroser plus souvent.",
+      "lasagne": "Méthode de tradition, non démontrée. Faute de source lue pour ses épaisseurs, aucune quantité de construction n'est calculée.",
+      "butte": "Méthode de tradition, non démontrée : aucune étude publiée. La butte s'affaisse en se décomposant. Aucune quantité de construction n'est calculée."
+    },
+    "compostFirstYear": "Compost la première année ({{min}} à {{max}} cm)",
+    "compostYearly": "Compost les années suivantes (environ {{depth}} cm)",
+    "fillingMix": "Mélange de remplissage ({{depth}} cm de haut)",
+    "mulch": "Paillis organique ({{min}} à {{max}} cm)",
+    "mix": {
+      "matiere-organique": "matière organique",
+      "sable": "sable de rivière lavé",
+      "terre": "terre végétale"
+    },
+    "tooWide": "Planche large de {{width}} m : au-delà d'environ {{max}} m, difficile d'atteindre le milieu sans marcher dessus (RHS).",
+    "paths": "Largeur d'environ {{width}} m pour ne jamais marcher dessus, allées d'environ {{path}} cm.",
+    "depthMissing": "Renseigner la profondeur du bac pour calculer le mélange.",
+    "quantities": "Quantités à prévoir",
+    "quantity": "{{label}} : <strong>{{volume}}</strong>",
+    "litres": "{{litres}} L",
+    "litresRange": "{{min}} à {{max}} L",
+    "mixPart": "{{litres}} L de {{name}}"
+  },
+  "pressure": {
+    "tankLevelMissing": "Niveau de la cuve non renseigné",
+    "bedLevelMissing": "Niveau de la planche non renseigné",
+    "empty": "cuve presque vide : {{bar}} bar",
+    "full": "cuve pleine : {{bar}} bar",
+    "fullUnknown": "cuve pleine : hauteur de la cuve non renseignée",
+    "noFlow": "planche plus haute que la cuve : pas d'écoulement par gravité"
+  },
+  "panel": {
+    "delete": "Supprimer cet objet",
+    "level": "Niveau",
+    "noLevel": "— Non assigné",
+    "toFillIn": "à renseigner",
+    "bed": {
+      "tabs": {
+        "dimensions": "dimensions",
+        "cultures": "cultures",
+        "journal": "journal",
+        "irrigation": "irrigation"
+      },
+      "type": "Type de planche",
+      "typeNone": "— Non précisé",
+      "width": "Largeur (cm)",
+      "length": "Longueur (cm)",
+      "widthName": "Largeur de la planche",
+      "lengthName": "Longueur de la planche",
+      "depth": "Profondeur du bac (cm)",
+      "water": "Connexion eau",
+      "connections": {
+        "cuve": "Raccordée à une cuve",
+        "connecte": "Connecté réseau",
+        "autonome": "Autonome (pluie/manuel)",
+        "partiel": "Connexion partielle",
+        "nonconn": "Non connecté"
+      },
+      "tanks": "Cuves qui arrosent cette planche",
+      "noTanks": "Aucune cuve."
+    },
+    "levelEditor": {
+      "widthName": "Largeur du niveau",
+      "heightName": "Hauteur du niveau",
+      "altitude": "Altitude (cm)",
+      "width": "Largeur canvas (cm)",
+      "height": "Hauteur canvas (cm)"
+    },
+    "tank": {
+      "defaultName": "Cuve",
+      "capacity": "Capacité (L)",
+      "standHeight": "Hauteur support (cm)",
+      "height": "Hauteur de la cuve (cm)",
+      "noLevel": "Niveau non assigné",
+      "bottom": "Fond de la cuve : {{altitude}} cm d'altitude",
+      "pressureHint": "La pression se calcule par planche raccordée (onglet irrigation de la planche)."
+    },
+    "tree": {
+      "species": "Essence",
+      "speciesExample": "Pommier, Chêne…",
+      "height": "Hauteur estimée (cm)",
+      "crown": "Rayon couronne (m)",
+      "noSheet": "Aucune fiche pour cette essence. Les fiches couvrent les fruitiers, petits fruits et aromatiques vivaces (page Fruitiers et vivaces)."
+    },
+    "coop": {
+      "title": "Poulailler",
+      "capacity": "Capacité max (poules)",
+      "indoorArea": "Surface intérieure (m²)",
+      "runArea": "Surface parcours (m²)",
+      "eggs": "Ponte estimée : ~{{eggs}} œufs/jour",
+      "hens_one": "{{count}} poule",
+      "hens_other": "{{count}} poules"
+    },
+    "sections": {
+      "north": "ORIENTATION NORD",
+      "water": "GESTION DE L'EAU",
+      "beds": "PLANCHES",
+      "sectors": "SECTEURS",
+      "surroundings": "ENVIRONNEMENT"
+    },
+    "northAngle": "Angle du Nord en degrés",
+    "totalStorage": "Stockage total",
+    "noBeds": "Aucune planche",
+    "noSectors": "Aucun secteur. Ajoutez vent, soleil, eau ou gel avec le bouton +.",
+    "levels": "Niveaux",
+    "trees": "Arbres",
+    "tanks": "Cuves IBC",
+    "nothing": "Aucun élément"
+  },
+  "crops": {
+    "sownOn": "semis le {{date}}",
+    "plantedOn": "plantation le {{date}}",
+    "plants_one": "{{count}} plant",
+    "plants_other": "{{count}} plants",
+    "deletedPlant": "plante supprimée",
+    "none": "Aucune culture dans cette planche.",
+    "editNamed": "Modifier la culture {{name}}",
+    "removeNamed": "Retirer la culture {{name}}",
+    "edit": "Modifier la culture",
+    "new": "Nouvelle culture",
+    "plant": "Plante",
+    "choose": "Choisir…",
+    "season": "Saison (année)",
+    "sowingDate": "Date de semis",
+    "plantingDate": "Date de plantation",
+    "quantity": "Quantité (plants)",
+    "area": "Surface (m²)",
+    "save": "Enregistrer la culture",
+    "add": "Ajouter la culture",
+    "neighbours": "Planches voisines : bords à {{distance}} cm au plus (réglable dans Administration, Terrain).",
+    "plantMissing": "Plante : choisir une plante.",
+    "datesOrder": "La date de plantation ne peut pas précéder la date de semis.",
+    "history": "Historique de la planche",
+    "historyLine": "<strong>{{season}}</strong> : {{families}}",
+    "unknownFamily": "famille non renseignée"
+  },
+  "associations": {
+    "bad": "Mauvaise association avec {{plant}}",
+    "neighbourBed": "(planche voisine « {{bed}} »)",
+    "sameBed": "(dans cette planche)",
+    "mechanism": "Mécanisme : {{mechanism}}",
+    "mechanismUnknown": "non précisé par la source",
+    "mechanisms": {
+      "piege": "plante piège",
+      "auxiliaires": "attraction d'auxiliaires",
+      "couvre-sol": "couvre-sol",
+      "support": "support (tuteur)",
+      "azote": "fixation d'azote",
+      "allelopathie": "allélopathie",
+      "odeur": "odeur",
+      "nematodes": "action sur les nématodes du sol"
+    }
+  },
+  "rotation": {
+    "tooSoon": "<strong>Retour trop tôt</strong> : {{what}} déjà sur cette planche en {{year}} ({{plants}}).",
+    "group": "Le groupe {{group}}",
+    "wait": "Avec un cycle de {{cycle}} ans, attendre {{year}}.",
+    "groups": {
+      "choux": "choux (Brassicacées)",
+      "legumineuses": "légumineuses",
+      "alliacees": "alliacées",
+      "solanacees": "solanacées",
+      "racines": "racines",
+      "hors-rotation": "hors rotation"
+    }
+  },
+  "evidence": {
+    "prouve": {
+      "label": "Prouvé",
+      "meaning": "Études contrôlées ou revue scientifique."
+    },
+    "reconnu": {
+      "label": "Reconnu",
+      "meaning": "Recommandation d'un organisme de référence (RHS, FAO, SNHF, extension universitaire)."
+    },
+    "tradition": {
+      "label": "Tradition",
+      "meaning": "Savoir de jardinier répandu, sans étude qui le confirme."
+    },
+    "mythe": {
+      "label": "Mythe",
+      "meaning": "Contredit par les études ou les organismes de référence."
+    },
+    "fabricant": {
+      "label": "Fabricant",
+      "meaning": "Chiffre annoncé par le fabricant pour son propre modèle, sans vérification indépendante."
+    },
+    "non-source": {
+      "label": "Non sourcé",
+      "meaning": "Valeur saisie dans l'application, sans source vérifiée."
+    }
+  },
+  "journal": {
+    "types": {
+      "semis": "Semé",
+      "plantation": "Planté",
+      "recolte": "Récolté",
+      "arrosage": "Arrosé",
+      "paillage": "Paillé",
+      "compost": "Composté",
+      "traitement": "Traité",
+      "observation": "Observation"
+    },
+    "units": {
+      "kg": "kg",
+      "piece": "pièce(s)"
+    },
+    "actionMissing": "Action : choisir une action.",
+    "dateMissing": "Date : saisir la date.",
+    "dateFuture": "Date : le journal note ce qui est fait, pas une date à venir.",
+    "noteMissing": "Note : écrire l'observation.",
+    "action": "Action",
+    "date": "Date",
+    "plant": "Plante",
+    "noPlant": "Aucune",
+    "grownHere": "Cultivées ici",
+    "otherPlants": "Autres plantes",
+    "quantity": "Quantité récoltée",
+    "unit": "Unité",
+    "note": "Note",
+    "add": "Noter",
+    "empty": "Rien de noté sur cette planche.",
+    "removeNamed": "Retirer l'entrée {{title}} du {{date}}"
+  },
+  "soil": {
+    "none": "Aucun diagnostic du sol pour cette zone : la page « Diagnostic du sol » guide les tests (texture, pH, drainage).",
+    "title": "Sol (diagnostic du {{date}}, {{where}})",
+    "wholePlot": "terrain entier",
+    "zone": "zone {{number}}",
+    "noAdvice": "Le diagnostic ne donne aucun conseil particulier pour les planches.",
+    "preferRaisedBed": "Le diagnostic du sol conseille plutôt un bac surélevé que : {{type}}."
   }
 }

@@ -5,7 +5,17 @@
   "common": {
     "back": "Back",
     "next": "Next",
-    "notProvided": "Not provided"
+    "notProvided": "Not provided",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "remove": "Remove",
+    "loading": "Loading…",
+    "name": "Name",
+    "zone": "Zone {{number}}",
+    "source": "Source: {{name}}",
+    "sources": "Sources: {{names}}.",
+    "separator": "; "
   },
   "input": {
     "number": "{{label}}: enter a number between {{min}} and {{max}}{{unit}}.",
@@ -210,5 +220,365 @@
     "recentre": "Centre on the plot",
     "recentreShortcut": "Centre on the plot (Ctrl+0)",
     "zoomLevel": "Zoom level"
+  },
+  "plan": {
+    "plot": "Plot",
+    "bed": "Bed",
+    "tree": "Tree",
+    "tank": "IBC",
+    "zoom": "Zoom",
+    "shadows": {
+      "title": "Shadows",
+      "date": "Date",
+      "time": "Time",
+      "now": "Now",
+      "noPosition": "Enter the plot location (Administration › Terrain) to calculate shadows.",
+      "night": "The sun is down at this time: no shadows.",
+      "sun": "Sun {{height}}° above the horizon, {{direction}} (azimuth {{azimuth}}°).",
+      "note": "Assumes flat ground and the same foliage all year; time of this device. Sun position: NOAA equations."
+    }
+  },
+  "zones": {
+    "0": {
+      "frequency": "all the time",
+      "examples": "the house"
+    },
+    "1": {
+      "frequency": "daily",
+      "examples": "salad leaves, herbs, seedlings"
+    },
+    "2": {
+      "frequency": "every few days",
+      "examples": "main beds, chicken coop"
+    },
+    "3": {
+      "frequency": "weekly or less",
+      "examples": "orchard, field crops"
+    },
+    "4": {
+      "frequency": "seasonally",
+      "examples": "woodland, managed meadow"
+    },
+    "5": {
+      "frequency": "never",
+      "examples": "wild area, wildlife refuge"
+    },
+    "description": "Zone {{number}} — visited {{frequency}} ({{examples}})",
+    "label": "Zone (how often you visit)",
+    "none": "— Not set"
+  },
+  "sectors": {
+    "types": {
+      "vent": "Prevailing wind",
+      "soleil": "Sun path",
+      "ruissellement": "Water run-off",
+      "gel": "Frost pocket"
+    },
+    "unknown": "Sector",
+    "radius": "Radius {{radius}} m",
+    "sun": "Rises {{rise}}, sets {{set}}",
+    "sunMissing": "Sunrise and sunset to be set",
+    "directionMissing": "Direction to be set",
+    "wind": "Comes {{from}}",
+    "runoff": "Flows {{to}}",
+    "windFrom": "Wind comes from",
+    "waterTo": "Water flows towards",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "hint": "{{description}}. Record what you see on site; drag it to move it on the plan.",
+    "notSet": "— Not set",
+    "frostRadius": "Pocket radius (m)",
+    "size": "Size on the plan (m)"
+  },
+  "directions": {
+    "n": {
+      "name": "North",
+      "from": "from the north",
+      "to": "towards the north",
+      "in": "in the north"
+    },
+    "ne": {
+      "name": "North-east",
+      "from": "from the north-east",
+      "to": "towards the north-east",
+      "in": "in the north-east"
+    },
+    "e": {
+      "name": "East",
+      "from": "from the east",
+      "to": "towards the east",
+      "in": "in the east"
+    },
+    "se": {
+      "name": "South-east",
+      "from": "from the south-east",
+      "to": "towards the south-east",
+      "in": "in the south-east"
+    },
+    "s": {
+      "name": "South",
+      "from": "from the south",
+      "to": "towards the south",
+      "in": "in the south"
+    },
+    "sw": {
+      "name": "South-west",
+      "from": "from the south-west",
+      "to": "towards the south-west",
+      "in": "in the south-west"
+    },
+    "w": {
+      "name": "West",
+      "from": "from the west",
+      "to": "towards the west",
+      "in": "in the west"
+    },
+    "nw": {
+      "name": "North-west",
+      "from": "from the north-west",
+      "to": "towards the north-west",
+      "in": "in the north-west"
+    }
+  },
+  "beds": {
+    "types": {
+      "pleine-terre": "No-dig bed in the ground",
+      "bac": "Raised bed",
+      "lasagne": "Lasagne bed",
+      "butte": "Hügelkultur mound"
+    },
+    "tradition": "{{name}} (tradition)",
+    "tips": {
+      "pleine-terre": "Cardboard, then compost, laid on the soil without digging; after that, add compost at the end of each winter.",
+      "bac": "Fill to {{gap}} cm below the rim and let it settle for a few weeks. A raised bed dries out faster: water more often.",
+      "lasagne": "Traditional method, not proven. With no source read for its layer thicknesses, no building quantities are calculated.",
+      "butte": "Traditional method, not proven: no published study. The mound sinks as it rots down. No building quantities are calculated."
+    },
+    "compostFirstYear": "Compost in the first year ({{min}} to {{max}} cm)",
+    "compostYearly": "Compost in later years (about {{depth}} cm)",
+    "fillingMix": "Filling mix ({{depth}} cm deep)",
+    "mulch": "Organic mulch ({{min}} to {{max}} cm)",
+    "mix": {
+      "matiere-organique": "organic matter",
+      "sable": "washed river sand",
+      "terre": "topsoil"
+    },
+    "tooWide": "This bed is {{width}} m wide: beyond about {{max}} m, it is hard to reach the middle without stepping on it (RHS).",
+    "paths": "About {{width}} m wide so you never have to step on it, with paths of about {{path}} cm.",
+    "depthMissing": "Enter the raised bed depth to calculate the mix.",
+    "quantities": "Quantities needed",
+    "quantity": "{{label}}: <strong>{{volume}}</strong>",
+    "litres": "{{litres}} L",
+    "litresRange": "{{min}} to {{max}} L",
+    "mixPart": "{{litres}} L of {{name}}"
+  },
+  "pressure": {
+    "tankLevelMissing": "Tank level not set",
+    "bedLevelMissing": "Bed level not set",
+    "empty": "tank almost empty: {{bar}} bar",
+    "full": "tank full: {{bar}} bar",
+    "fullUnknown": "tank full: tank height not set",
+    "noFlow": "bed higher than the tank: no gravity flow"
+  },
+  "panel": {
+    "delete": "Delete this object",
+    "level": "Level",
+    "noLevel": "— Not assigned",
+    "toFillIn": "to be entered",
+    "bed": {
+      "tabs": {
+        "dimensions": "size",
+        "cultures": "crops",
+        "journal": "journal",
+        "irrigation": "watering"
+      },
+      "type": "Bed type",
+      "typeNone": "— Not specified",
+      "width": "Width (cm)",
+      "length": "Length (cm)",
+      "widthName": "Bed width",
+      "lengthName": "Bed length",
+      "depth": "Raised bed depth (cm)",
+      "water": "Water supply",
+      "connections": {
+        "cuve": "Connected to a tank",
+        "connecte": "Connected to the mains",
+        "autonome": "Self-sufficient (rain/by hand)",
+        "partiel": "Partly connected",
+        "nonconn": "Not connected"
+      },
+      "tanks": "Tanks that water this bed",
+      "noTanks": "No tanks."
+    },
+    "levelEditor": {
+      "widthName": "Level width",
+      "heightName": "Level height",
+      "altitude": "Altitude (cm)",
+      "width": "Width on the plan (cm)",
+      "height": "Height on the plan (cm)"
+    },
+    "tank": {
+      "defaultName": "Tank",
+      "capacity": "Capacity (L)",
+      "standHeight": "Stand height (cm)",
+      "height": "Tank height (cm)",
+      "noLevel": "No level assigned",
+      "bottom": "Bottom of the tank: altitude {{altitude}} cm",
+      "pressureHint": "Pressure is calculated for each connected bed (in the bed's watering tab)."
+    },
+    "tree": {
+      "species": "Species",
+      "speciesExample": "Apple, Oak…",
+      "height": "Estimated height (cm)",
+      "crown": "Crown radius (m)",
+      "noSheet": "No sheet for this species. Sheets cover fruit trees, soft fruit and perennial herbs (Fruit trees and perennials page). They are still in French: use the French name, such as Pommier for an apple tree."
+    },
+    "coop": {
+      "title": "Chicken coop",
+      "capacity": "Maximum capacity (hens)",
+      "indoorArea": "Indoor area (m²)",
+      "runArea": "Run area (m²)",
+      "eggs": "Estimated laying: ~{{eggs}} eggs/day",
+      "hens_one": "{{count}} hen",
+      "hens_other": "{{count}} hens"
+    },
+    "sections": {
+      "north": "NORTH DIRECTION",
+      "water": "WATER",
+      "beds": "BEDS",
+      "sectors": "SECTORS",
+      "surroundings": "SURROUNDINGS"
+    },
+    "northAngle": "North angle in degrees",
+    "totalStorage": "Total storage",
+    "noBeds": "No beds",
+    "noSectors": "No sectors. Add wind, sun, water or frost with the + button.",
+    "levels": "Levels",
+    "trees": "Trees",
+    "tanks": "IBC tanks",
+    "nothing": "Nothing here yet"
+  },
+  "crops": {
+    "sownOn": "sown on {{date}}",
+    "plantedOn": "planted on {{date}}",
+    "plants_one": "{{count}} plant",
+    "plants_other": "{{count}} plants",
+    "deletedPlant": "deleted plant",
+    "none": "No crops in this bed.",
+    "editNamed": "Edit crop {{name}}",
+    "removeNamed": "Remove crop {{name}}",
+    "edit": "Edit crop",
+    "new": "New crop",
+    "plant": "Plant",
+    "choose": "Choose…",
+    "season": "Season (year)",
+    "sowingDate": "Sowing date",
+    "plantingDate": "Planting date",
+    "quantity": "Quantity (plants)",
+    "area": "Area (m²)",
+    "save": "Save crop",
+    "add": "Add crop",
+    "neighbours": "Neighbouring beds: edges no more than {{distance}} cm apart (can be changed in Administration, Terrain).",
+    "plantMissing": "Plant: choose a plant.",
+    "datesOrder": "The planting date cannot be before the sowing date.",
+    "history": "Bed history",
+    "historyLine": "<strong>{{season}}</strong>: {{families}}",
+    "unknownFamily": "family not set"
+  },
+  "associations": {
+    "bad": "Bad companion: {{plant}}",
+    "neighbourBed": "(neighbouring bed \"{{bed}}\")",
+    "sameBed": "(in this bed)",
+    "mechanism": "Mechanism: {{mechanism}}",
+    "mechanismUnknown": "not given by the source",
+    "mechanisms": {
+      "piege": "trap crop",
+      "auxiliaires": "attracts beneficial insects",
+      "couvre-sol": "ground cover",
+      "support": "support (living stake)",
+      "azote": "nitrogen fixation",
+      "allelopathie": "allelopathy",
+      "odeur": "scent",
+      "nematodes": "effect on soil nematodes"
+    }
+  },
+  "rotation": {
+    "tooSoon": "<strong>Back too soon</strong>: {{what}} already in this bed in {{year}} ({{plants}}).",
+    "group": "Group: {{group}},",
+    "wait": "With a {{cycle}}-year cycle, wait until {{year}}.",
+    "groups": {
+      "choux": "brassicas (Brassicaceae)",
+      "legumineuses": "legumes",
+      "alliacees": "onion family",
+      "solanacees": "potato family",
+      "racines": "root crops",
+      "hors-rotation": "outside the rotation"
+    }
+  },
+  "evidence": {
+    "prouve": {
+      "label": "Proven",
+      "meaning": "Controlled studies or a scientific review."
+    },
+    "reconnu": {
+      "label": "Recognised",
+      "meaning": "Advice from a reference organisation (RHS, FAO, SNHF, university extension)."
+    },
+    "tradition": {
+      "label": "Tradition",
+      "meaning": "Common gardening lore, with no study to confirm it."
+    },
+    "mythe": {
+      "label": "Myth",
+      "meaning": "Contradicted by studies or reference organisations."
+    },
+    "fabricant": {
+      "label": "Manufacturer",
+      "meaning": "Figure given by the manufacturer for its own model, not independently checked."
+    },
+    "non-source": {
+      "label": "No source",
+      "meaning": "Value entered in the app, with no checked source."
+    }
+  },
+  "journal": {
+    "types": {
+      "semis": "Sown",
+      "plantation": "Planted",
+      "recolte": "Harvested",
+      "arrosage": "Watered",
+      "paillage": "Mulched",
+      "compost": "Composted",
+      "traitement": "Treated",
+      "observation": "Observation"
+    },
+    "units": {
+      "kg": "kg",
+      "piece": "item(s)"
+    },
+    "actionMissing": "Action: choose an action.",
+    "dateMissing": "Date: enter the date.",
+    "dateFuture": "Date: the journal records what has been done, not a future date.",
+    "noteMissing": "Note: write down what you observed.",
+    "action": "Action",
+    "date": "Date",
+    "plant": "Plant",
+    "noPlant": "None",
+    "grownHere": "Grown here",
+    "otherPlants": "Other plants",
+    "quantity": "Quantity harvested",
+    "unit": "Unit",
+    "note": "Note",
+    "add": "Record",
+    "empty": "Nothing recorded for this bed.",
+    "removeNamed": "Remove entry {{title}} of {{date}}"
+  },
+  "soil": {
+    "none": "No soil test for this zone: the \"Soil test\" page guides you through them (texture, pH, drainage).",
+    "title": "Soil (tested on {{date}}, {{where}})",
+    "wholePlot": "whole plot",
+    "zone": "zone {{number}}",
+    "noAdvice": "The test gives no particular advice for beds.",
+    "preferRaisedBed": "The soil test points to a raised bed rather than: {{type}}."
   }
 }

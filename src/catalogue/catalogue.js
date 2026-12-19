@@ -12,6 +12,7 @@
 // une fiche retirée (`retiree: true`) reste en base et n'est pas remise.
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
+import i18n from '../i18n'
 
 /** Champs d'une fiche qui portent une valeur sourcée. */
 export const CHAMPS_SOURCES = [
@@ -27,10 +28,15 @@ const SOURCE_JARDINIER_FICHE = {
   titre: 'Votre saisie',
   niveau: 'non-source',
 }
-export const NIVEAU_NON_SOURCE = { libelle: 'Non sourcé', sens: 'Valeur saisie dans l\'application, sans source vérifiée.' }
+// Niveaux de preuve : libellé et sens dans la langue de l'interface (`evidence` des locales)
+const niveau = cle => ({
+  get libelle() { return i18n.t(`evidence.${cle}.label`) },
+  get sens() { return i18n.t(`evidence.${cle}.meaning`) },
+})
+export const NIVEAU_NON_SOURCE = niveau('non-source')
 
 export const SOURCES_PAR_ID = new Map(SOURCES.sources.map(s => [s.id, s]))
-export const NIVEAUX = SOURCES.niveaux
+export const NIVEAUX = Object.fromEntries(SOURCES.niveaux.map(cle => [cle, niveau(cle)]))
 
 /** Fiche de la source d'une valeur (ou celle de « votre saisie »). */
 export function sourceDe(id) {

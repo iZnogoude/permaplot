@@ -1,6 +1,7 @@
 // Journal d'une planche et bilan des récoltes (CDC F1.10, #14).
 import { describe, it, expect } from 'vitest'
 import { lireEntree, bilanRecoltes } from './journal.js'
+import { formatDay } from './i18n/format'
 
 const saisie = plus => ({ type: 'recolte', date: '2027-07-14', planteId: '3', quantite: '1,5', unite: 'kg', note: '', ...plus })
 const lire = plus => lireEntree(saisie(plus), '2027-07-20')
@@ -65,10 +66,10 @@ describe('bilan des récoltes', () => {
 describe('titre d\'une entrée et date lisible', () => {
   const nom = id => ({ 1: 'Tomate' }[id] ?? '')
   it('assemble action, plante et quantité', async () => {
-    const { titreEntree, dateFr } = await import('./journal.js')
+    const { titreEntree } = await import('./journal.js')
     expect(titreEntree({ type: 'recolte', planteId: 1, quantite: 2.5, unite: 'kg' }, nom)).toBe('Récolté · Tomate · 2,5 kg')
     expect(titreEntree({ type: 'arrosage', planteId: null, quantite: null, unite: null }, nom)).toBe('Arrosé')
     expect(titreEntree({ type: 'recolte', planteId: 1, quantite: 3, unite: 'piece' }, nom)).toBe('Récolté · Tomate · 3 pièce(s)')
-    expect(dateFr('2026-07-09')).toBe('09/07/2026')
+    expect(formatDay('2026-07-09')).toBe('09/07/2026')
   })
 })

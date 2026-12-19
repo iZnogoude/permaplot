@@ -13,18 +13,11 @@ import ASSOCIATIONS from '../data/associations.json'
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
 import { planchesVoisines } from '../cultures.js'
+import { labels } from '../i18n/labels.js'
 
 /** Mécanismes du CDC (F1.4), plus l'action sur les nématodes du sol. */
-export const MECANISMES = {
-  piege: 'plante piège',
-  auxiliaires: 'attraction d\'auxiliaires',
-  'couvre-sol': 'couvre-sol',
-  support: 'support (tuteur)',
-  azote: 'fixation d\'azote',
-  allelopathie: 'allélopathie',
-  odeur: 'odeur',
-  nematodes: 'action sur les nématodes du sol',
-}
+export const MECANISMES = labels('associations.mechanisms',
+  ['piege', 'auxiliaires', 'couvre-sol', 'support', 'azote', 'allelopathie', 'odeur', 'nematodes'])
 
 export const RELATIONS = {
   favorable: 'Favorable',
@@ -32,7 +25,6 @@ export const RELATIONS = {
   'culture-prealable': 'Culture préalable',
 }
 
-const NIVEAUX = SOURCES.niveaux
 const ORDRE_NIVEAUX = ['prouve', 'reconnu', 'tradition', 'mythe']
 
 const groupeValide = g => Array.isArray(g) && g.length > 0
@@ -47,7 +39,7 @@ export function validerAssociation(a, idsSources, clesPlantes) {
   }
   if (!RELATIONS[a?.relation]) raisons.push(`relation inconnue « ${a?.relation} »`)
   if (a?.mecanisme !== undefined && !MECANISMES[a.mecanisme]) raisons.push(`mécanisme inconnu « ${a.mecanisme} »`)
-  if (!NIVEAUX[a?.niveau]) raisons.push(`niveau de preuve inconnu « ${a?.niveau} »`)
+  if (!SOURCES.niveaux.includes(a?.niveau)) raisons.push(`niveau de preuve inconnu « ${a?.niveau} »`)
   if (typeof a?.affirmation !== 'string' || !a.affirmation.trim()) raisons.push('affirmation manquante')
   if (!a?.source) raisons.push('source manquante')
   else if (!idsSources.has(a.source)) raisons.push(`source inconnue « ${a.source} »`)

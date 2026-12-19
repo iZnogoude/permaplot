@@ -1,4 +1,5 @@
 import { useRef, useEffect, useCallback, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
 import { cadrerTerrain, centreDeLaVue, ECHELLE_MIN, ECHELLE_MAX } from '../../plan/vue'
@@ -6,6 +7,7 @@ import { RAYON_DEFAUT_M } from '../../zones'
 import { dessinerSecteurs } from './dessinSecteurs'
 import { ombresPortees } from '../../ombres'
 import ReglageOmbres from './ReglageOmbres'
+import i18n from '../../i18n'
 
 // ─── Couleurs ─────────────────────────────────────────────────────────────────
 const C = {
@@ -31,6 +33,7 @@ function avecDeplacement(donnees, deplacement) {
 }
 
 export default function GardenCanvas() {
+  const { t } = useTranslation() // `t` change avec la langue : le plan est alors redessiné
   const canvasRef    = useRef(null)
   const containerRef = useRef(null)
 
@@ -144,7 +147,7 @@ export default function GardenCanvas() {
     ctx.setLineDash([])
     ctx.fillStyle = '#8fba6a'
     ctx.font = `${12 / scale}px Inter, sans-serif`
-    ctx.fillText(`${terrain?.nom || 'Terrain'} — ${terrain?.longueur || '?'}×${terrain?.largeur || '?'}m`,
+    ctx.fillText(`${terrain?.nom || i18n.t('plan.plot')} — ${terrain?.longueur || '?'}×${terrain?.largeur || '?'}m`,
       4 / scale, -4 / scale)
 
     // ── Niveaux ───────────────────────────────────────────────────────────────
@@ -179,7 +182,7 @@ export default function GardenCanvas() {
         ctx.strokeRect(p.x, cy, pw, ph)
         ctx.fillStyle = C.planche.text
         ctx.font = `${10 / scale}px Inter`
-        ctx.fillText((p.nom || 'Planche') + suffixeZone(p), p.x + 4 / scale, cy + 14 / scale)
+        ctx.fillText((p.nom || i18n.t('plan.bed')) + suffixeZone(p), p.x + 4 / scale, cy + 14 / scale)
         // Badge connexion
         const br = 5 / scale
         ctx.fillStyle = BADGE[p.connexion] || BADGE.nonconn
@@ -223,7 +226,7 @@ export default function GardenCanvas() {
         ctx.fillStyle = C.arbre.text
         ctx.font = `${10/scale}px Inter`
         ctx.textAlign = 'center'
-        ctx.fillText((a.essence || 'Arbre') + suffixeZone(a), a.x, cy - r - 6/scale)
+        ctx.fillText((a.essence || i18n.t('plan.tree')) + suffixeZone(a), a.x, cy - r - 6/scale)
         ctx.textAlign = 'left'
       })
     }
@@ -247,7 +250,7 @@ export default function GardenCanvas() {
         ctx.font = `${16/scale}px sans-serif`
         ctx.fillText('💧', c.x + cw/2, cy + ch/2 + 5/scale)
         ctx.font = `${9/scale}px Inter`
-        ctx.fillText((c.nom || 'IBC') + suffixeZone(c), c.x + cw/2, cy + ch - 6/scale)
+        ctx.fillText((c.nom || i18n.t('plan.tank')) + suffixeZone(c), c.x + cw/2, cy + ch - 6/scale)
         ctx.textAlign = 'left'
       })
     }
@@ -403,7 +406,7 @@ export default function GardenCanvas() {
 
   // Redraw quand les données changent
   useEffect(() => { cadrerSiBesoin(); draw() }, [
-    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible, momentOmbres
+    draw, cadrerSiBesoin, terrain, niveaux, planches, arbres, cuves, poulailler, secteurs, selectedObj, filterVisible, momentOmbres, t
   ])
 
   // ─── Hit test (coordonnées terrain, Y vers le haut) ───────────────────────────
@@ -599,7 +602,7 @@ export default function GardenCanvas() {
       {filterVisible?.ombres && <ReglageOmbres />}
       <div className="canvas-statusbar">
         X: {status.x} cm &nbsp;|&nbsp; Y: {status.y} cm
-        &nbsp;|&nbsp; Zoom: {transform ? Math.round(transform.scale * 100) : ''}%
+        &nbsp;|&nbsp; {t('plan.zoom')}: {transform ? Math.round(transform.scale * 100) : ''}%
       </div>
     </div>
   )

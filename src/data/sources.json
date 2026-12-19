@@ -1,27 +1,6 @@
 {
   "licenceDonnees": null,
-  "niveaux": {
-    "prouve": {
-      "libelle": "Prouvé",
-      "sens": "Études contrôlées ou revue scientifique."
-    },
-    "reconnu": {
-      "libelle": "Reconnu",
-      "sens": "Recommandation d'un organisme de référence (RHS, FAO, SNHF, extension universitaire)."
-    },
-    "tradition": {
-      "libelle": "Tradition",
-      "sens": "Savoir de jardinier répandu, sans étude qui le confirme."
-    },
-    "mythe": {
-      "libelle": "Mythe",
-      "sens": "Contredit par les études ou les organismes de référence."
-    },
-    "fabricant": {
-      "libelle": "Fabricant",
-      "sens": "Chiffre annoncé par le fabricant pour son propre modèle, sans vérification indépendante."
-    }
-  },
+  "niveaux": ["prouve", "reconnu", "tradition", "mythe", "fabricant"],
   "sources": [
     {
       "id": "csu-semences",
