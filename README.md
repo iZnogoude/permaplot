@@ -40,6 +40,7 @@ watering from rainwater tanks.
   weather, forecasts, heat and drought advice.
 - **Backup**: export and import all your data as a JSON file, or let the app write a backup a
   day to a folder of your computer, which your own cloud can synchronise (Chrome, Edge).
+  Otherwise, a reminder after 7 days.
 
 | Calendar, from your last frost date | Watering, with the pressure for each bed |
 |---|---|

@@ -2023,7 +2023,8 @@
       "unprotected": "Non protégé : si l'appareil manque de place, le navigateur peut effacer votre potager.",
       "refused": "Le navigateur n'a pas accepté pour l'instant. Installer l'application ou l'ajouter aux favoris peut l'y aider. En attendant, téléchargez des sauvegardes régulièrement.",
       "ask": "Demander la protection"
-    }
+    },
+    "lastDownload": "Dernière sauvegarde téléchargée depuis ce navigateur : {{date}}."
   },
   "about": {
     "title": "À propos",
@@ -2076,5 +2077,12 @@
     "missing": "Sauvegarde automatique arrêtée : le dossier « {{folder}} » est introuvable.",
     "error": "La sauvegarde automatique dans « {{folder}} » a échoué : {{reason}}",
     "failure": "Action impossible : {{reason}}"
+  },
+  "backupReminder": {
+    "title": "Rappel de sauvegarde",
+    "last_one": "Votre potager a changé, et votre dernière sauvegarde date d'il y a {{count}} jour.",
+    "last_other": "Votre potager a changé, et votre dernière sauvegarde date d'il y a {{count}} jours.",
+    "never": "Vous n'avez pas encore téléchargé de sauvegarde de votre potager depuis ce navigateur.",
+    "later": "Me le rappeler demain"
   }
 }

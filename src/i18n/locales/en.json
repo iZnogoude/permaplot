@@ -2023,7 +2023,8 @@
       "unprotected": "Not protected: if the device runs out of space, the browser may erase your garden.",
       "refused": "The browser did not accept for now. Installing the app or bookmarking it may help. In the meantime, download backups regularly.",
       "ask": "Ask for protection"
-    }
+    },
+    "lastDownload": "Last backup downloaded from this browser: {{date}}."
   },
   "about": {
     "title": "About",
@@ -2076,5 +2077,12 @@
     "missing": "Automatic backup has stopped: the folder \"{{folder}}\" cannot be found.",
     "error": "The automatic backup to \"{{folder}}\" failed: {{reason}}",
     "failure": "Could not do this: {{reason}}"
+  },
+  "backupReminder": {
+    "title": "Backup reminder",
+    "last_one": "Your garden has changed, and your last backup was {{count}} day ago.",
+    "last_other": "Your garden has changed, and your last backup was {{count}} days ago.",
+    "never": "You have not downloaded a backup of your garden from this browser yet.",
+    "later": "Remind me tomorrow"
   }
 }

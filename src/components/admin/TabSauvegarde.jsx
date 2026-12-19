@@ -1,27 +1,14 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Download, Upload, AlertTriangle } from 'lucide-react'
 import {
-  exporterDonnees, importerDonnees, lireFichierSauvegarde, validerSauvegarde,
-  nomFichierSauvegarde, resumeSauvegarde, ErreurSauvegarde,
+  importerDonnees, lireFichierSauvegarde, validerSauvegarde,
+  resumeSauvegarde, ErreurSauvegarde,
 } from '../../db/sauvegarde'
+import { downloadBackup, lastDownload, onBackupReminder } from '../../backupReminder'
 import { formatDateTime } from '../../i18n/format'
 import AutoBackup from './AutoBackup'
 import StorageProtection from './StorageProtection'
-
-/** Propose au navigateur de télécharger toutes les données dans un fichier JSON. */
-async function telechargerSauvegarde() {
-  const fichier = await exporterDonnees()
-  const blob = new Blob([JSON.stringify(fichier, null, 2)], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nomFichierSauvegarde()
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  URL.revokeObjectURL(url)
-}
 
 const total = compte => Object.values(compte).reduce((s, n) => s + n, 0)
 
@@ -29,6 +16,7 @@ const total = compte => Object.values(compte).reduce((s, n) => s + n, 0)
 export default function TabSauvegarde({ onImport }) {
   const { t } = useTranslation()
   const inputRef = useRef(null)
+  const downloadedAt = useSyncExternalStore(onBackupReminder, lastDownload)
   const [fichier, setFichier] = useState(null) // { nomFichier, contenu }
   const [mode, setMode] = useState('fusionner')
   const [confirmer, setConfirmer] = useState(false)
@@ -39,7 +27,7 @@ export default function TabSauvegarde({ onImport }) {
   async function exporter() {
     setErreur('')
     try {
-      await telechargerSauvegarde()
+      await downloadBackup()
     } catch (e) {
       setErreur(t('backup.errors.export', { reason: e.message }))
     }
@@ -94,6 +82,7 @@ export default function TabSauvegarde({ onImport }) {
           <Download size={14}/> {t('backup.download')}
         </button>
       </div>
+      {downloadedAt && <p className="muted small">{t('backup.lastDownload', { date: formatDateTime(new Date(downloadedAt)) })}</p>}
 
       <h4>{t('backup.import')}</h4>
       <div className="admin-actions">
