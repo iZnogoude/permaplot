@@ -4,10 +4,11 @@
 // ('AAAA-MM-JJ' ou null), quantite (plants) et surfaceM2 (ou null) }.
 import { db, getSetting, setSetting } from './db/database.js'
 import { BORNES, lireChamps } from './saisie.js'
+import i18n from './i18n'
 
 /** Contrôle la saisie d'une culture (champs texte du formulaire). */
 export function lireCulture(saisie) {
-  if (!saisie.planteId) return { ok: false, message: 'Plante : choisir une plante.' }
+  if (!saisie.planteId) return { ok: false, message: i18n.t('crops.plantMissing') }
   const r = lireChamps({
     saison: { texte: saisie.saison, borne: BORNES.saison, entier: true },
     quantite: { texte: saisie.quantite, borne: BORNES.quantitePlants, optionnel: true, entier: true },
@@ -17,7 +18,7 @@ export function lireCulture(saisie) {
   const dateSemis = saisie.dateSemis || null
   const datePlantation = saisie.datePlantation || null
   if (dateSemis && datePlantation && datePlantation < dateSemis) {
-    return { ok: false, message: 'La date de plantation ne peut pas précéder la date de semis.' }
+    return { ok: false, message: i18n.t('crops.datesOrder') }
   }
   const { saison, quantite, surfaceM2 } = r.valeurs
   return { ok: true, valeur: { planteId: Number(saisie.planteId), saison, dateSemis, datePlantation, quantite, surfaceM2 } }

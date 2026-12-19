@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import SOURCES from '../../data/sources.json'
 import RESEAU from '../../data/destinations-reseau.json'
-import { catalogue } from '../../catalogue/catalogue'
+import { catalogue, NIVEAUX } from '../../catalogue/catalogue'
 
 // ─── Sources et crédits, partie de l'écran « À propos » (CDC §5 ; #9, #39) ─────
 // Les liens s'ouvrent seulement au clic, dans un nouvel onglet, sans transmettre la page
@@ -20,7 +20,7 @@ export default function TabSources() {
 
       <h4>Niveaux de preuve</h4>
       <dl className="niveaux-preuve">
-        {Object.entries(SOURCES.niveaux).map(([id, n]) => (
+        {Object.entries(NIVEAUX).map(([id, n]) => (
           <div key={id}>
             <dt><span className={`niveau-badge niveau-${id}`}>{n.libelle}</span></dt>
             <dd className="small">{n.sens}</dd>
@@ -35,7 +35,7 @@ export default function TabSources() {
             <h5>{s.titre}</h5>
             <p className="small">
               {s.auteur}{s.annee ? `, ${s.annee}` : ''}.{' '}
-              <span className={`niveau-badge niveau-${s.niveau}`}>{SOURCES.niveaux[s.niveau].libelle}</span>
+              <span className={`niveau-badge niveau-${s.niveau}`}>{NIVEAUX[s.niveau].libelle}</span>
             </p>
             <p className="small muted">Utilisée pour : {s.utiliseePour}</p>
             <p className="small muted">Droits : {s.droits}</p>

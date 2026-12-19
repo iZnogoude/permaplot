@@ -8,6 +8,8 @@
 // Toutes les altitudes sont en cm. Une donnée absente donne `null`, jamais une valeur
 // supposée.
 
+import i18n from './i18n'
+
 export const BAR_PAR_METRE = 0.0981
 
 function altitudeNiveau(id, niveaux) {
@@ -59,14 +61,13 @@ function resultatVide(statut) {
 
 /** Texte lisible pour un résultat de `calculerPressionPlanche`. */
 export function decrirePression(r) {
-  if (r.statut === 'niveau-cuve-inconnu') return 'Niveau de la cuve non renseigné'
-  if (r.statut === 'niveau-planche-inconnu') return 'Niveau de la planche non renseigné'
-  const f = (b) => `${b.toFixed(3)} bar`
-  const vide = `cuve presque vide : ${f(r.videBar)}`
+  if (r.statut === 'niveau-cuve-inconnu') return i18n.t('pressure.tankLevelMissing')
+  if (r.statut === 'niveau-planche-inconnu') return i18n.t('pressure.bedLevelMissing')
+  const vide = i18n.t('pressure.empty', { bar: r.videBar.toFixed(3) })
   const pleine = r.pleineBar === null
-    ? 'cuve pleine : hauteur de la cuve non renseignée'
-    : `cuve pleine : ${f(r.pleineBar)}`
-  const note = r.ecoulementPossible ? '' : ' — planche plus haute que la cuve : pas d\'écoulement par gravité'
+    ? i18n.t('pressure.fullUnknown')
+    : i18n.t('pressure.full', { bar: r.pleineBar.toFixed(3) })
+  const note = r.ecoulementPossible ? '' : ` — ${i18n.t('pressure.noFlow')}`
   return `${vide} · ${pleine}${note}`
 }
 

@@ -34,7 +34,7 @@ describe('catalogue livré (src/data/plantes.json)', () => {
 
   it('cite uniquement des sources décrites dans sources.json, chacune avec un niveau de preuve connu', () => {
     for (const s of SOURCES.sources) {
-      expect(SOURCES.niveaux[s.niveau], s.id).toBeDefined()
+      expect(SOURCES.niveaux, s.id).toContain(s.niveau)
       expect(s.titre && s.court && s.auteur && s.url && s.consulteLe, s.id).toBeTruthy()
     }
     for (const p of PLANTES.plantes) {

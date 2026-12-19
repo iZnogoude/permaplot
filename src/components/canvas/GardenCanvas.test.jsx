@@ -7,16 +7,18 @@ import { useState, useCallback, useRef, useEffect } from 'react'
 import GardenCanvas from './GardenCanvas'
 import { db } from '../../db/database'
 import { doublures } from '../../a11y/axe'
+import { changeLanguage } from '../../i18n'
 
 doublures()
 
 let selection
 let vue
+let textes = [] // textes écrits sur le plan
 let dessins = [] // abscisse de la planche à chaque fois qu'elle est dessinée
 window.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, {
   get: (_, nom) => (nom === 'fillRect'
     ? (x, y, w, h) => { if (w === 120 && h === 300) dessins.push(x) }
-    : () => ({ width: 0 })),
+    : nom === 'fillText' ? texte => textes.push(texte) : () => ({ width: 0 })),
   set: () => true,
 })
 
@@ -136,5 +138,19 @@ describe('déplacement sur le plan', () => {
     await attendre()
     expect(dessins.at(-1)).toBe(posee)
     expect((await db.planches.get(1)).x).toBe(posee)
+  })
+})
+
+describe('langue du plan', () => {
+  it('redessine les noms par défaut quand la langue change', async () => {
+    await db.planches.update(1, { nom: '' })
+    const c = plan()
+    await glisser(c) // recharge les planches : la planche n'a plus de nom
+    expect(textes).toContain('Planche')
+    textes = []
+    await act(() => changeLanguage('en'))
+    expect(textes).toContain('Bed')
+    expect(textes).not.toContain('Planche')
+    await act(() => changeLanguage('fr'))
   })
 })

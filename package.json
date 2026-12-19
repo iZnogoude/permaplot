@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --max-warnings 22",
+    "lint": "eslint . --max-warnings 19",
     "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs",
     "verifier:licences": "node scripts/licences.mjs",
     "screenshots": "node scripts/screenshots.mjs"

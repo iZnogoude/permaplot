@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useApp } from '../../AppContext'
 import { db } from '../../db/database'
 import { definirCuvesDePlanche, supprimerConnexionsDe } from '../../db/connexions'
@@ -16,10 +17,14 @@ import { nomSecteur, decrireSecteur } from '../../zones'
 import { TYPES_PLANCHE } from '../../planches'
 import { fruitiersLivres, ficheDeLEssence } from '../../catalogue/fruitiers'
 import FicheFruitier from '../fruitiers/FicheFruitier'
+import { formatNumber } from '../../i18n/format'
 import {
   ChevronDown, ChevronRight, Compass, Droplets, LayoutGrid,
-  Trees, Layers, Bird, Waves, Trash2, Save, Plus, Wind
+  Trees, Layers, Bird, Waves, Trash2, Save, Wind
 } from 'lucide-react'
+
+// État du raccordement d'une planche, avec la pastille de couleur du plan
+const CONNEXIONS = [['cuve', '💧'], ['connecte', '🔵'], ['autonome', '🟢'], ['partiel', '🟡'], ['nonconn', '🔴']]
 
 // ─── Section escamotable ─────────────────────────────────────────────────────
 function Section({ title, icon: Icon, children, defaultOpen = true }) {
@@ -38,6 +43,7 @@ function Section({ title, icon: Icon, children, defaultOpen = true }) {
 
 // ─── Éditeur Planche ─────────────────────────────────────────────────────────
 function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDelete }) {
+  const { t } = useTranslation()
   const [nom, setNom]       = useState(obj.nom || '')
   const [niv, setNiv]       = useState(obj.niveauId || '')
   const [cuveIds, setCuveIds] = useState(
@@ -54,8 +60,8 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
 
   async function save() {
     const r = lireChamps({
-      largeurCm: { texte: larg, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Largeur de la planche' } },
-      longueurCm: { texte: long, borne: { ...BORNES.dimensionPlancheCm, libelle: 'Longueur de la planche' } },
+      largeurCm: { texte: larg, borne: { ...BORNES.dimensionPlancheCm, libelle: t('panel.bed.widthName') } },
+      longueurCm: { texte: long, borne: { ...BORNES.dimensionPlancheCm, libelle: t('panel.bed.lengthName') } },
       // La profondeur n'est demandée que pour un bac ; sinon la valeur enregistrée reste
       ...(type === 'bac' && { profondeurCm: { texte: prof, borne: BORNES.profondeurBacCm, optionnel: true } }),
     })
@@ -78,30 +84,32 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
     <div className="obj-editor">
       <div className="obj-editor-header">
         <LayoutGrid size={14}/>
-        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
+        <input className="obj-name-input" aria-label={t('common.name')} value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label={t('panel.delete')} title={t('panel.delete')}><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-tabs">
-        {['dimensions', 'cultures', 'journal', 'irrigation'].map(t => (
-          <button key={t} className={`editor-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
-            {t}
+        {['dimensions', 'cultures', 'journal', 'irrigation'].map(cle => (
+          <button key={cle} className={`editor-tab ${tab === cle ? 'active' : ''}`} onClick={() => setTab(cle)}>
+            {t(`panel.bed.tabs.${cle}`)}
           </button>
         ))}
       </div>
       {tab === 'dimensions' && (
         <div className="editor-fields">
-          <label>Type de planche
+          <label>{t('panel.bed.type')}
             <select value={type} onChange={e => setType(e.target.value)}>
-              <option value="">— Non précisé</option>
-              {TYPES_PLANCHE.map(t => <option key={t.cle} value={t.cle}>{t.libelle}{t.niveau === 'tradition' ? ' (tradition)' : ''}</option>)}
+              <option value="">{t('panel.bed.typeNone')}</option>
+              {TYPES_PLANCHE.map(({ cle, libelle, niveau }) => (
+                <option key={cle} value={cle}>{niveau === 'tradition' ? t('beds.tradition', { name: libelle }) : libelle}</option>
+              ))}
             </select>
           </label>
-          <label>Largeur (cm)<input type="number" value={larg} onChange={e => setLarg(e.target.value)}/></label>
-          <label>Longueur (cm)<input type="number" value={long} onChange={e => setLong(e.target.value)}/></label>
-          {type === 'bac' && <label>Profondeur du bac (cm)<input type="number" value={prof} placeholder="à renseigner" onChange={e => setProf(e.target.value)}/></label>}
-          <label>Niveau
+          <label>{t('panel.bed.width')}<input type="number" value={larg} onChange={e => setLarg(e.target.value)}/></label>
+          <label>{t('panel.bed.length')}<input type="number" value={long} onChange={e => setLong(e.target.value)}/></label>
+          {type === 'bac' && <label>{t('panel.bed.depth')}<input type="number" value={prof} placeholder={t('panel.toFillIn')} onChange={e => setProf(e.target.value)}/></label>}
+          <label>{t('panel.level')}
             <select value={niv} onChange={e => setNiv(e.target.value)}>
-              <option value="">— Non assigné</option>
+              <option value="">{t('panel.noLevel')}</option>
               {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
             </select>
           </label>
@@ -114,18 +122,14 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
       {tab === 'journal' && <JournalPlanche planche={obj} />}
       {tab === 'irrigation' && (
         <div className="editor-fields">
-          <label>Connexion eau
+          <label>{t('panel.bed.water')}
             <select value={conn} onChange={e => setConn(e.target.value)}>
-              <option value="cuve">💧 Raccordée à une cuve</option>
-              <option value="connecte">🔵 Connecté réseau</option>
-              <option value="autonome">🟢 Autonome (pluie/manuel)</option>
-              <option value="partiel">🟡 Connexion partielle</option>
-              <option value="nonconn">🔴 Non connecté</option>
+              {CONNEXIONS.map(([cle, pastille]) => <option key={cle} value={cle}>{`${pastille} ${t(`panel.bed.connections.${cle}`)}`}</option>)}
             </select>
           </label>
           <div className="editor-raccord">
-            <span className="editor-sublabel">Cuves qui arrosent cette planche</span>
-            {cuves.length === 0 && <p className="editor-hint">Aucune cuve.</p>}
+            <span className="editor-sublabel">{t('panel.bed.tanks')}</span>
+            {cuves.length === 0 && <p className="editor-hint">{t('panel.bed.noTanks')}</p>}
             {cuves.map(c => {
               const coche = cuveIds.includes(c.id)
               const r = calculerPressionPlanche({ cuve: c, planche: { ...obj, niveauId: niv ? parseInt(niv) : null }, niveaux })
@@ -134,7 +138,7 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
                   <label className="raccord-check">
                     <input type="checkbox" checked={coche}
                       onChange={e => setCuveIds(prev => e.target.checked ? [...prev, c.id] : prev.filter(id => id !== c.id))} />
-                    {c.nom || 'Cuve'}
+                    {c.nom || t('panel.tank.defaultName')}
                   </label>
                   {coche && <small className="raccord-pression">{decrirePression(r)}</small>}
                 </div>
@@ -145,13 +149,14 @@ function PlancheEditor({ obj, planches, niveaux, cuves, connexions, onSave, onDe
       )}
       {erreur && <p className="field-error">{erreur}</p>}
       {/* Cultures et journal s'enregistrent ligne à ligne, avec leur propre bouton */}
-      {tab !== 'cultures' && tab !== 'journal' && <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>}
+      {tab !== 'cultures' && tab !== 'journal' && <button className="btn-primary small" onClick={save}><Save size={13}/> {t('common.save')}</button>}
     </div>
   )
 }
 
 // ─── Éditeur Niveau ──────────────────────────────────────────────────────────
 function NiveauEditor({ obj, onSave, onDelete }) {
+  const { t } = useTranslation()
   const [nom, setNom] = useState(obj.nom || '')
   const [alt, setAlt] = useState(obj.altitudeCm || 0)
   const [w, setW]     = useState(obj.w || 500)
@@ -162,8 +167,8 @@ function NiveauEditor({ obj, onSave, onDelete }) {
   async function save() {
     const r = lireChamps({
       altitudeCm: { texte: alt, borne: BORNES.altitudeNiveauCm },
-      w: { texte: w, borne: { ...BORNES.dimensionNiveauCm, libelle: 'Largeur du niveau' } },
-      h: { texte: h, borne: { ...BORNES.dimensionNiveauCm, libelle: 'Hauteur du niveau' } },
+      w: { texte: w, borne: { ...BORNES.dimensionNiveauCm, libelle: t('panel.levelEditor.widthName') } },
+      h: { texte: h, borne: { ...BORNES.dimensionNiveauCm, libelle: t('panel.levelEditor.heightName') } },
     })
     if (!r.ok) { setErreur(r.message); return }
     setErreur('')
@@ -175,23 +180,24 @@ function NiveauEditor({ obj, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Layers size={14}/>
-        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
+        <input className="obj-name-input" aria-label={t('common.name')} value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label={t('panel.delete')} title={t('panel.delete')}><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
-        <label>Altitude (cm)<input type="number" value={alt} onChange={e => setAlt(e.target.value)}/></label>
-        <label>Largeur canvas (cm)<input type="number" value={w} onChange={e => setW(e.target.value)}/></label>
-        <label>Hauteur canvas (cm)<input type="number" value={h} onChange={e => setH(e.target.value)}/></label>
+        <label>{t('panel.levelEditor.altitude')}<input type="number" value={alt} onChange={e => setAlt(e.target.value)}/></label>
+        <label>{t('panel.levelEditor.width')}<input type="number" value={w} onChange={e => setW(e.target.value)}/></label>
+        <label>{t('panel.levelEditor.height')}<input type="number" value={h} onChange={e => setH(e.target.value)}/></label>
         <ChoixZone valeur={zone} onChange={setZone} />
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      <button className="btn-primary small" onClick={save}><Save size={13}/> {t('common.save')}</button>
     </div>
   )
 }
 
 // ─── Éditeur Cuve ────────────────────────────────────────────────────────────
 function CuveEditor({ obj, niveaux, onSave, onDelete }) {
+  const { t } = useTranslation()
   const [nom, setNom]     = useState(obj.nom || '')
   const [cap, setCap]     = useState(obj.capaciteL || 1000)
   const [supp, setSupp]   = useState(obj.hauteurSupportCm || 0)
@@ -219,33 +225,34 @@ function CuveEditor({ obj, niveaux, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Waves size={14}/>
-        <input className="obj-name-input" aria-label="Nom" value={nom} onChange={e => setNom(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
+        <input className="obj-name-input" aria-label={t('common.name')} value={nom} onChange={e => setNom(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label={t('panel.delete')} title={t('panel.delete')}><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
-        <label>Capacité (L)<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
-        <label>Niveau
+        <label>{t('panel.tank.capacity')}<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
+        <label>{t('panel.level')}
           <select value={niv} onChange={e => setNiv(e.target.value)}>
-            <option value="">— Non assigné</option>
+            <option value="">{t('panel.noLevel')}</option>
             {niveaux.map(n => <option key={n.id} value={n.id}>{n.nom}</option>)}
           </select>
         </label>
-        <label>Hauteur support (cm)<input type="number" value={supp} onChange={e => setSupp(e.target.value)}/></label>
-        <label>Hauteur de la cuve (cm)<input type="number" min="0" value={haut} placeholder="à renseigner" onChange={e => setHaut(e.target.value)}/></label>
+        <label>{t('panel.tank.standHeight')}<input type="number" value={supp} onChange={e => setSupp(e.target.value)}/></label>
+        <label>{t('panel.tank.height')}<input type="number" min="0" value={haut} placeholder={t('panel.toFillIn')} onChange={e => setHaut(e.target.value)}/></label>
         <ChoixZone valeur={zone} onChange={setZone} />
         <div className="pression-display">
-          {fondCm === null ? 'Niveau non assigné' : `Fond de la cuve : ${fondCm} cm d'altitude`}
-          <br/><small>La pression se calcule par planche raccordée (onglet irrigation de la planche).</small>
+          {fondCm === null ? t('panel.tank.noLevel') : t('panel.tank.bottom', { altitude: fondCm })}
+          <br/><small>{t('panel.tank.pressureHint')}</small>
         </div>
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      <button className="btn-primary small" onClick={save}><Save size={13}/> {t('common.save')}</button>
     </div>
   )
 }
 
 // ─── Éditeur Arbre ───────────────────────────────────────────────────────────
 function ArbreEditor({ obj, onSave, onDelete }) {
+  const { t } = useTranslation()
   const [essence, setEssence] = useState(obj.essence || '')
   const [haut, setHaut]       = useState(obj.hauteurCm || 500)
   const [rayon, setRayon]     = useState(obj.rayonCouronneM || 2)
@@ -267,22 +274,22 @@ function ArbreEditor({ obj, onSave, onDelete }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Trees size={14}/>
-        <input className="obj-name-input" aria-label="Essence" value={essence} onChange={e => setEssence(e.target.value)} />
-        <button className="btn-icon danger" onClick={onDelete} aria-label="Supprimer cet objet" title="Supprimer cet objet"><Trash2 size={13} aria-hidden="true"/></button>
+        <input className="obj-name-input" aria-label={t('panel.tree.species')} value={essence} onChange={e => setEssence(e.target.value)} />
+        <button className="btn-icon danger" onClick={onDelete} aria-label={t('panel.delete')} title={t('panel.delete')}><Trash2 size={13} aria-hidden="true"/></button>
       </div>
       <div className="editor-fields">
-        <label>Essence
-          <input value={essence} onChange={e => setEssence(e.target.value)} placeholder="Pommier, Chêne…" list="essences-fichees"/>
+        <label>{t('panel.tree.species')}
+          <input value={essence} onChange={e => setEssence(e.target.value)} placeholder={t('panel.tree.speciesExample')} list="essences-fichees"/>
         </label>
         <datalist id="essences-fichees">
           {fruitiersLivres().fiches.map(f => <option key={f.cle} value={f.nom} />)}
         </datalist>
-        <label>Hauteur estimée (cm)<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
-        <label>Rayon couronne (m)<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
+        <label>{t('panel.tree.height')}<input type="number" value={haut} onChange={e => setHaut(e.target.value)}/></label>
+        <label>{t('panel.tree.crown')}<input type="number" step="0.5" value={rayon} onChange={e => setRayon(e.target.value)}/></label>
         <ChoixZone valeur={zone} onChange={setZone} />
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      <button className="btn-primary small" onClick={save}><Save size={13}/> {t('common.save')}</button>
       <FicheDeLArbre essence={essence} />
     </div>
   )
@@ -290,16 +297,19 @@ function ArbreEditor({ obj, onSave, onDelete }) {
 
 /** Fiche fruitier reliée à l'essence saisie (CDC F2.9, #36). */
 function FicheDeLArbre({ essence }) {
+  const { t } = useTranslation()
   const fiche = ficheDeLEssence(essence)
   if (!essence.trim()) return null
   if (!fiche) {
-    return <p className="small muted fiche-arbre">Aucune fiche pour cette essence. Les fiches couvrent les fruitiers, petits fruits et aromatiques vivaces (page Fruitiers et vivaces).</p>
+    return <p className="small muted fiche-arbre">{t('panel.tree.noSheet')}</p>
   }
-  return <div className="fiche-arbre"><FicheFruitier key={fiche.cle} fiche={fiche} titre={`Fiche : ${fiche.nom}`} /></div>
+  // Fiche encore en français
+  return <div className="fiche-arbre" lang="fr"><FicheFruitier key={fiche.cle} fiche={fiche} titre={`Fiche : ${fiche.nom}`} /></div>
 }
 
 // ─── Éditeur Poulailler ──────────────────────────────────────────────────────
 function PoulaillerEditor({ obj, onSave }) {
+  const { t } = useTranslation()
   const [cap, setCap]    = useState(obj.capaciteMax || 6)
   const [surf, setSurf]  = useState(obj.surfaceInterieurM2 || 4)
   const [parc, setParc]  = useState(obj.surfaceParcours || 20)
@@ -324,25 +334,26 @@ function PoulaillerEditor({ obj, onSave }) {
     <div className="obj-editor">
       <div className="obj-editor-header">
         <Bird size={14}/>
-        <span className="obj-name-input-static">Poulailler</span>
+        <span className="obj-name-input-static">{t('panel.coop.title')}</span>
       </div>
       <div className="editor-fields">
-        <label>Capacité max (poules)<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
-        <label>Surface intérieure (m²)<input type="number" step="0.5" value={surf} onChange={e => setSurf(e.target.value)}/></label>
-        <label>Surface parcours (m²)<input type="number" value={parc} onChange={e => setParc(e.target.value)}/></label>
+        <label>{t('panel.coop.capacity')}<input type="number" value={cap} onChange={e => setCap(e.target.value)}/></label>
+        <label>{t('panel.coop.indoorArea')}<input type="number" step="0.5" value={surf} onChange={e => setSurf(e.target.value)}/></label>
+        <label>{t('panel.coop.runArea')}<input type="number" value={parc} onChange={e => setParc(e.target.value)}/></label>
         <ChoixZone valeur={zone} onChange={setZone} />
         {ponteEstimee > 0 && (
-          <div className="info-badge">🥚 Ponte estimée : ~{ponteEstimee.toFixed(1)} œufs/jour</div>
+          <div className="info-badge">🥚 {t('panel.coop.eggs', { eggs: formatNumber(ponteEstimee, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}</div>
         )}
       </div>
       {erreur && <p className="field-error">{erreur}</p>}
-      <button className="btn-primary small" onClick={save}><Save size={13}/> Enregistrer</button>
+      <button className="btn-primary small" onClick={save}><Save size={13}/> {t('common.save')}</button>
     </div>
   )
 }
 
 // ─── Section Orientation Nord ────────────────────────────────────────────────
 function NordSection({ terrain, onUpdate }) {
+  const { t } = useTranslation()
   const [nord, setNord] = useState(terrain?.nord ?? 0)
   // Le panneau s'affiche avant le chargement du terrain au démarrage : l'angle suit le terrain
   // enregistré quand celui-ci change (ajustement pendant le rendu, sans effet)
@@ -368,7 +379,7 @@ function NordSection({ terrain, onUpdate }) {
         type="range" min="0" max="359"
         value={nord}
         onChange={e => { setNord(e.target.value); save(e.target.value) }}
-        className="nord-slider" aria-label="Angle du Nord en degrés"
+        className="nord-slider" aria-label={t('panel.northAngle')}
       />
       <span className="nord-val">{nord}°</span>
     </div>
@@ -377,16 +388,17 @@ function NordSection({ terrain, onUpdate }) {
 
 // ─── Section Eau ─────────────────────────────────────────────────────────────
 function EauSection({ cuves }) {
+  const { t } = useTranslation()
   const totalL = cuves.reduce((s, c) => s + (c.capaciteL || 0), 0)
   return (
     <div className="eau-widget">
       <div className="eau-stat">
-        <span>Stockage total</span>
-        <strong>{totalL.toLocaleString()} L</strong>
+        <span>{t('panel.totalStorage')}</span>
+        <strong>{formatNumber(totalL)} L</strong>
       </div>
       {cuves.map(c => (
         <div key={c.id} className="cuve-mini ok">
-          <span>{c.nom || 'IBC'}</span>
+          <span>{c.nom || t('plan.tank')}</span>
           <span>{c.capaciteL} L</span>
         </div>
       ))}
@@ -396,6 +408,7 @@ function EauSection({ cuves }) {
 
 // ─── Panneau principal ───────────────────────────────────────────────────────
 export default function RightPanel() {
+  const { t } = useTranslation()
   const {
     terrain, niveaux, planches, arbres, cuves, poulailler, connexions, secteurs,
     selectedObj, selectObject, reloadTerrain
@@ -436,17 +449,17 @@ export default function RightPanel() {
         </div>
       )}
 
-      <Section title="ORIENTATION NORD" icon={Compass}>
+      <Section title={t('panel.sections.north')} icon={Compass}>
         <NordSection terrain={terrain} onUpdate={reloadTerrain} />
       </Section>
 
-      <Section title="GESTION DE L'EAU" icon={Droplets}>
+      <Section title={t('panel.sections.water')} icon={Droplets}>
         <EauSection cuves={cuves} />
       </Section>
 
-      <Section title="PLANCHES" icon={LayoutGrid}>
+      <Section title={t('panel.sections.beds')} icon={LayoutGrid}>
         {planches.length === 0
-          ? <p className="panel-empty">Aucune planche</p>
+          ? <p className="panel-empty">{t('panel.noBeds')}</p>
           : planches.map(p => (
             <button
               key={p.id}
@@ -461,9 +474,9 @@ export default function RightPanel() {
         }
       </Section>
 
-      <Section title="SECTEURS" icon={Wind}>
+      <Section title={t('panel.sections.sectors')} icon={Wind}>
         {secteurs.length === 0
-          ? <p className="panel-empty">Aucun secteur. Ajoutez vent, soleil, eau ou gel avec le bouton +.</p>
+          ? <p className="panel-empty">{t('panel.noSectors')}</p>
           : secteurs.map(s => (
             <button
               key={s.id}
@@ -478,11 +491,11 @@ export default function RightPanel() {
         }
       </Section>
 
-      <Section title="ENVIRONNEMENT" icon={Trees} defaultOpen={true}>
+      <Section title={t('panel.sections.surroundings')} icon={Trees} defaultOpen={true}>
         {/* Niveaux */}
         {niveaux.length > 0 && (
           <div className="env-subgroup">
-            <span className="env-sublabel"><Layers size={11}/> Niveaux</span>
+            <span className="env-sublabel"><Layers size={11}/> {t('panel.levels')}</span>
             {niveaux.map(n => (
               <button key={n.id}
                 className={`panel-list-item ${selectedObj?.type === 'niveau' && selectedObj.id === n.id ? 'selected' : ''}`}
@@ -498,7 +511,7 @@ export default function RightPanel() {
         {/* Arbres */}
         {arbres.length > 0 && (
           <div className="env-subgroup">
-            <span className="env-sublabel"><Trees size={11}/> Arbres</span>
+            <span className="env-sublabel"><Trees size={11}/> {t('panel.trees')}</span>
             {arbres.map(a => (
               <button key={a.id}
                 className={`panel-list-item ${selectedObj?.type === 'arbre' && selectedObj.id === a.id ? 'selected' : ''}`}
@@ -513,21 +526,21 @@ export default function RightPanel() {
         {/* Poulailler */}
         {poulailler && (
           <div className="env-subgroup">
-            <span className="env-sublabel"><Bird size={11}/> Poulailler</span>
+            <span className="env-sublabel"><Bird size={11}/> {t('panel.coop.title')}</span>
             <button
               className={`panel-list-item ${selectedObj?.type === 'poulailler' ? 'selected' : ''}`}
               onClick={() => selectObject('poulailler', poulailler.id)}
             >
               <Bird size={11}/>
-              <span>Poulailler</span>
-              <span className="muted">{poulailler.capaciteMax} poules</span>
+              <span>{t('panel.coop.title')}</span>
+              <span className="muted">{t('panel.coop.hens', { count: poulailler.capaciteMax ?? 0 })}</span>
             </button>
           </div>
         )}
         {/* Cuves */}
         {cuves.length > 0 && (
           <div className="env-subgroup">
-            <span className="env-sublabel"><Waves size={11}/> Cuves IBC</span>
+            <span className="env-sublabel"><Waves size={11}/> {t('panel.tanks')}</span>
             {cuves.map(c => (
               <button key={c.id}
                 className={`panel-list-item ${selectedObj?.type === 'cuve' && selectedObj.id === c.id ? 'selected' : ''}`}
@@ -541,7 +554,7 @@ export default function RightPanel() {
           </div>
         )}
         {niveaux.length === 0 && arbres.length === 0 && !poulailler && cuves.length === 0 && (
-          <p className="panel-empty">Aucun élément</p>
+          <p className="panel-empty">{t('panel.nothing')}</p>
         )}
       </Section>
     </div>

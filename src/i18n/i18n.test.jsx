@@ -45,11 +45,14 @@ describe('translation files', () => {
   }
 
   it('every key written in the code exists', () => {
-    const known = new Set(keys(DEFAULT_LANGUAGE))
+    // Full keys, and the groups given to labels()
+    const known = new Set(keys(DEFAULT_LANGUAGE).flatMap(k => k.split('.').map((_, i, parts) => parts.slice(0, i + 1).join('.'))))
+    const groups = Object.keys(i18n.getResourceBundle(DEFAULT_LANGUAGE, 'translation')).join('|')
+    const pattern = new RegExp(`['"]((?:${groups})\\.[\\w.-]+)['"]`, 'g')
     const sources = readdirSync('src', { recursive: true }).filter(f => /\.jsx?$/.test(f) && !f.includes('.test.'))
     const used = sources.flatMap(f => [...readFileSync(join('src', f), 'utf8')
-      .matchAll(/['"]((?:common|input|language|limits|toolbar|units|wizard)\.[\w.]+)['"]/g)].map(m => m[1]))
-    expect(used.length).toBeGreaterThan(50)
+      .matchAll(pattern)].map(m => m[1]))
+    expect(used.length).toBeGreaterThan(150)
     expect(used.filter(k => !known.has(k))).toEqual([])
   })
 

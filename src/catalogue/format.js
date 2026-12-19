@@ -1,4 +1,5 @@
 // Mise en forme lisible des valeurs du catalogue de plantes (src/data/plantes.json).
+import { labels } from '../i18n/labels.js'
 
 const nombre = n => String(n).replace('.', ',')
 
@@ -62,14 +63,8 @@ export function recolte(r) {
   return `${plage(r, 'jours')} après ${DEPUIS[r.depuis] ?? r.depuis}`
 }
 
-export const GROUPES_ROTATION = {
-  choux: 'choux (Brassicacées)',
-  legumineuses: 'légumineuses',
-  alliacees: 'alliacées',
-  solanacees: 'solanacées',
-  racines: 'racines',
-  'hors-rotation': 'hors rotation',
-}
+export const GROUPES_ROTATION = labels('rotation.groups',
+  ['choux', 'legumineuses', 'alliacees', 'solanacees', 'racines', 'hors-rotation'])
 export const RUSTICITES = {
   rustique: 'rustique',
   'semi-rustique': 'semi-rustique',

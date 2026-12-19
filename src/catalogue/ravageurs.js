@@ -31,7 +31,7 @@ export function validerFiche(f, idsSources, clesPlantes, clesRavageurs) {
   if (!Array.isArray(f?.methodes) || (!f.methodes.length && !texte(f.sansMethode))) raisons.push('aucune méthode')
   for (const m of f?.methodes ?? []) {
     if (!texte(m?.texte)) raisons.push('méthode sans texte')
-    if (!SOURCES.niveaux[m?.niveau]) raisons.push(`méthode sans niveau de preuve connu « ${m?.niveau} »`)
+    if (!SOURCES.niveaux.includes(m?.niveau)) raisons.push(`méthode sans niveau de preuve connu « ${m?.niveau} »`)
   }
   if (f?.categorie === 'auxiliaire') {
     if (!texte(f.mange)) raisons.push('ce qu\'il mange (mange) manquant')

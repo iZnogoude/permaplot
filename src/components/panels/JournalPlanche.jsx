@@ -1,14 +1,17 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Trash2, Plus } from 'lucide-react'
 import { db } from '../../db/database'
-import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree, dateFr as date } from '../../journal'
+import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree } from '../../journal'
+import { formatDay as date, compareText } from '../../i18n/format'
 
 // ─── Onglet Journal d'une planche : saisie rapide (CDC F1.10, #14) ───────────
 
-const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr')
+const parNom = (a, b) => compareText(a.nom, b.nom)
 
 export default function JournalPlanche({ planche }) {
+  const { t } = useTranslation()
   const donnees = useLiveQuery(async () => ({
     entrees: await db.journal.where('plancheId').equals(planche.id).toArray(),
     cultures: await db.cultures.where('plancheId').equals(planche.id).toArray(),
@@ -19,7 +22,7 @@ export default function JournalPlanche({ planche }) {
   }))
   const [erreur, setErreur] = useState('')
 
-  if (!donnees) return <p className="editor-hint">Chargement…</p>
+  if (!donnees) return <p className="editor-hint">{t('common.loading')}</p>
   const { entrees, cultures, plantes } = donnees
   const nomPlante = id => plantes.find(p => p.id === id)?.nom ?? ''
   const cultivees = new Set(cultures.map(c => c.planteId))
@@ -43,35 +46,35 @@ export default function JournalPlanche({ planche }) {
   return (
     <div className="editor-fields cultures-planche">
       <form className="editor-fields" onSubmit={noter} noValidate>
-        <label>Action
+        <label>{t('journal.action')}
           <select {...champ('type')}>
             {Object.entries(TYPES).map(([cle, nom]) => <option key={cle} value={cle}>{nom}</option>)}
           </select>
         </label>
-        <label>Date<input type="date" max={aujourdhui()} {...champ('date')} /></label>
-        <label>Plante
+        <label>{t('journal.date')}<input type="date" max={aujourdhui()} {...champ('date')} /></label>
+        <label>{t('journal.plant')}
           <select {...champ('planteId')}>
-            <option value="">Aucune</option>
-            {ici.length > 0 && <optgroup label="Cultivées ici">{options(ici)}</optgroup>}
-            <optgroup label="Autres plantes">{options(autres)}</optgroup>
+            <option value="">{t('journal.noPlant')}</option>
+            {ici.length > 0 && <optgroup label={t('journal.grownHere')}>{options(ici)}</optgroup>}
+            <optgroup label={t('journal.otherPlants')}>{options(autres)}</optgroup>
           </select>
         </label>
         {saisie.type === 'recolte' && (
           <>
-            <label>Quantité récoltée<input inputMode="decimal" {...champ('quantite')} /></label>
-            <label>Unité
+            <label>{t('journal.quantity')}<input inputMode="decimal" {...champ('quantite')} /></label>
+            <label>{t('journal.unit')}
               <select {...champ('unite')}>
                 {Object.entries(UNITES).map(([cle, nom]) => <option key={cle} value={cle}>{nom}</option>)}
               </select>
             </label>
           </>
         )}
-        <label>Note<input {...champ('note')} /></label>
+        <label>{t('journal.note')}<input {...champ('note')} /></label>
         {erreur && <p className="field-error" role="alert">{erreur}</p>}
-        <button type="submit" className="btn-primary small"><Plus size={13} aria-hidden="true"/> Noter</button>
+        <button type="submit" className="btn-primary small"><Plus size={13} aria-hidden="true"/> {t('journal.add')}</button>
       </form>
       {triees.length === 0
-        ? <p className="editor-hint">Rien de noté sur cette planche.</p>
+        ? <p className="editor-hint">{t('journal.empty')}</p>
         : (
           <ul className="liste-cultures">
             {triees.map(e => {
@@ -80,7 +83,7 @@ export default function JournalPlanche({ planche }) {
                 <li key={e.id}>
                   <div className="culture-ligne">
                     <span><strong>{date(e.date)}</strong> — {titre}</span>
-                    <button type="button" className="btn-icon danger" aria-label={`Retirer l'entrée ${titre} du ${date(e.date)}`} title="Retirer"
+                    <button type="button" className="btn-icon danger" aria-label={t('journal.removeNamed', { title: titre, date: date(e.date) })} title={t('common.remove')}
                       onClick={() => db.journal.delete(e.id)}>
                       <Trash2 size={12} aria-hidden="true"/>
                     </button>

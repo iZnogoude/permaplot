@@ -1,5 +1,6 @@
 // Réglage de la date et de l'heure des ombres portées (CDC F2.2, #33), posé sur le plan
 // quand le calque « Ombres portées » est affiché.
+import { useTranslation } from 'react-i18next'
 import { useApp } from '../../AppContext'
 import { ombresPortees } from '../../ombres'
 import { DIRECTIONS } from '../../zones'
@@ -15,32 +16,31 @@ function moment(jour, minutes) {
   return new Date(a, mo - 1, j, Math.floor(minutes / 60), minutes % 60)
 }
 
-function resume({ raison, soleil }) {
-  if (raison === 'position') {
-    return 'Renseignez la position du terrain (Administration › Terrain) pour calculer les ombres.'
-  }
-  if (raison === 'nuit') return 'Soleil couché à cette heure : pas d’ombre.'
-  const az = Math.round(soleil.azimutDeg) % 360
-  const dir = DIRECTIONS[Math.round(az / 45) % 8]
-  return `Soleil à ${Math.round(soleil.hauteurDeg)}° au-dessus de l’horizon, ${dir.a} (azimut ${az}°).`
+function resume({ raison, soleil }, t) {
+  if (raison === 'position') return t('plan.shadows.noPosition')
+  if (raison === 'nuit') return t('plan.shadows.night')
+  const azimuth = Math.round(soleil.azimutDeg) % 360
+  const direction = DIRECTIONS[Math.round(azimuth / 45) % 8].a
+  return t('plan.shadows.sun', { height: Math.round(soleil.hauteurDeg), direction, azimuth })
 }
 
 export default function ReglageOmbres() {
+  const { t } = useTranslation()
   const { terrain, arbres, momentOmbres, setMomentOmbres } = useApp()
   const jour = texteDate(momentOmbres)
   const minutes = minutesDuJour(momentOmbres)
   const resultat = ombresPortees({ terrain, arbres, date: momentOmbres })
 
   return (
-    <section className="reglage-ombres" aria-label="Ombres portées">
+    <section className="reglage-ombres" aria-label={t('plan.shadows.title')}>
       <div className="reglage-ombres-ligne">
-        <label>Date
+        <label>{t('plan.shadows.date')}
           <input
             type="date" value={jour} required
             onChange={e => { if (e.target.value) setMomentOmbres(moment(e.target.value, minutes)) }}
           />
         </label>
-        <label className="reglage-ombres-heure">Heure
+        <label className="reglage-ombres-heure">{t('plan.shadows.time')}
           <input
             type="range" min="0" max="1425" step="15" value={minutes - (minutes % 15)}
             aria-valuetext={texteHeure(minutes)}
@@ -49,13 +49,12 @@ export default function ReglageOmbres() {
           <output>{texteHeure(minutes)}</output>
         </label>
         <button type="button" className="btn-secondary small" onClick={() => setMomentOmbres(new Date())}>
-          Maintenant
+          {t('plan.shadows.now')}
         </button>
       </div>
-      <p className="reglage-ombres-resume" aria-live="polite">{resume(resultat)}</p>
+      <p className="reglage-ombres-resume" aria-live="polite">{resume(resultat, t)}</p>
       <p className="reglage-ombres-note">
-        Terrain supposé plat, feuillage identique en toute saison, heure de cet appareil.
-        Position du soleil : équations de la NOAA.
+        {t('plan.shadows.note')}
       </p>
     </section>
   )

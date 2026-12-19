@@ -4,12 +4,13 @@
 // quantite et unite (récoltes seulement, sinon null), note (texte, éventuellement vide) }.
 // Retirer une planche garde ses entrées : le bilan des récoltes reste juste.
 import { BORNES, lireNombre } from './saisie.js'
+import i18n from './i18n'
+import { formatTyped } from './i18n/format'
+import { labels } from './i18n/labels'
 
-export const TYPES = {
-  semis: 'Semé', plantation: 'Planté', recolte: 'Récolté', arrosage: 'Arrosé',
-  paillage: 'Paillé', compost: 'Composté', traitement: 'Traité', observation: 'Observation',
-}
-export const UNITES = { kg: 'kg', piece: 'pièce(s)' }
+export const TYPES = labels('journal.types',
+  ['semis', 'plantation', 'recolte', 'arrosage', 'paillage', 'compost', 'traitement', 'observation'])
+export const UNITES = labels('journal.units', ['kg', 'piece'])
 const AVEC_PLANTE = ['semis', 'plantation', 'recolte']
 
 /** Date du jour, 'AAAA-MM-JJ', à l'heure locale. */
@@ -23,13 +24,13 @@ const refus = message => ({ ok: false, message })
 /** Contrôle la saisie d'une entrée (champs texte du formulaire). */
 export function lireEntree(saisie, jour = aujourdhui()) {
   const { type, date } = saisie
-  if (!TYPES[type]) return refus('Action : choisir une action.')
-  if (!date) return refus('Date : saisir la date.')
-  if (date > jour) return refus('Date : le journal note ce qui est fait, pas une date à venir.')
+  if (!TYPES[type]) return refus(i18n.t('journal.actionMissing'))
+  if (!date) return refus(i18n.t('journal.dateMissing'))
+  if (date > jour) return refus(i18n.t('journal.dateFuture'))
   const planteId = saisie.planteId ? Number(saisie.planteId) : null
-  if (AVEC_PLANTE.includes(type) && !planteId) return refus('Plante : choisir une plante.')
+  if (AVEC_PLANTE.includes(type) && !planteId) return refus(i18n.t('crops.plantMissing'))
   const note = (saisie.note ?? '').trim()
-  if (type === 'observation' && !note) return refus('Note : écrire l\'observation.')
+  if (type === 'observation' && !note) return refus(i18n.t('journal.noteMissing'))
 
   let quantite = null, unite = null
   if (type === 'recolte') {
@@ -62,11 +63,8 @@ export function bilanRecoltes(journal) {
     .map(([saison, plantes]) => ({ saison, cultures: [...plantes.values()] }))
 }
 
-/** Date 'AAAA-MM-JJ' → 'JJ/MM/AAAA'. */
-export const dateFr = iso => iso.split('-').reverse().join('/')
-
 /** « Récolté · Tomate · 2,5 kg » : action, plante (si elle existe) et quantité d'une entrée. */
 export function titreEntree(e, nomPlante) {
-  const quantite = e.quantite ? `${String(e.quantite).replace('.', ',')} ${UNITES[e.unite]}` : ''
+  const quantite = e.quantite ? `${formatTyped(e.quantite)} ${UNITES[e.unite]}` : ''
   return [TYPES[e.type], nomPlante(e.planteId), quantite].filter(Boolean).join(' · ')
 }

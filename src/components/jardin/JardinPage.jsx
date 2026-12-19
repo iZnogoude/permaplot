@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Plus } from 'lucide-react'
 import { db, getSetting, setSetting } from '../../db/database'
-import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree, dateFr } from '../../journal'
+import { TYPES, UNITES, aujourdhui, lireEntree, titreEntree } from '../../journal'
+import { formatDay } from '../../i18n/format'
 
 // ─── Au jardin : saisie rapide au journal, pensée pour le téléphone (CDC F2.4, #34) ───
 // Même règles de saisie que l'onglet « journal » d'une planche (lireEntree), sans passer par
@@ -112,7 +113,7 @@ export default function JardinPage() {
           <ul aria-label="Dernières notes" className="jardin-recentes">
             {recentes.map(e => (
               <li key={e.id}>
-                <strong>{dateFr(e.date)}</strong> — {titreEntree(e, nomPlante)}
+                <strong>{formatDay(e.date)}</strong> — {titreEntree(e, nomPlante)}
                 <span className="muted"> · {nomPlanche(e.plancheId)}</span>
                 {e.note && <p className="muted">{e.note}</p>}
               </li>
