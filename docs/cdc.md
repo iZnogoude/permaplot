@@ -619,6 +619,11 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   au choix tant que tous les écrans ne sont pas traduits ; ensuite seulement, détection de la
   langue du navigateur. Le choix est gardé sur l'appareil, hors des sauvegardes.
   L'application s'affiche sous le nom « Permaplot ».
+- 19/12/2026 : tous les écrans et toutes les fiches existent en anglais. L'application s'ouvre
+  dans la **langue du navigateur** (première langue disponible dans l'ordre du navigateur),
+  en anglais s'il n'en demande aucune des deux. Un choix fait dans le menu des langues passe
+  avant. Remplace « français par défaut pour tous » ; l'anglais reste « beta » jusqu'à sa
+  relecture.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

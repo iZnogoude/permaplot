@@ -18,8 +18,8 @@ watering from rainwater tanks.
   (proven, recognised, tradition, myth).
 - **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
-> **The app is available in French and English.** It opens in French: choose *English (beta)* in
-> the language menu. The English texts still need proofreading: corrections are welcome.
+> **The app is available in French and English.** It opens in your
+> browser's language, or in English if that is neither; you can switch in the language menu. The English texts still need proofreading: corrections are welcome.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
 > browser's data erases it. Export a backup regularly (*Administration › Backup*).

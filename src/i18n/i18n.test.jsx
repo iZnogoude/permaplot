@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { render, screen, cleanup } from '@testing-library/react'
@@ -9,7 +9,7 @@ import { db, setSetting } from '../db/database'
 import { violations, doublures } from '../a11y/axe'
 import { BORNES, lireNombre, lireGps } from '../saisie'
 import LIMITES from '../data/bornes.json'
-import i18n, { LANGUAGES, DEFAULT_LANGUAGE, STORAGE_KEY, changeLanguage, storedLanguage } from './index'
+import i18n, { LANGUAGES, DEFAULT_LANGUAGE, STORAGE_KEY, changeLanguage, storedLanguage, browserLanguage, startLanguage } from './index'
 import { formatNumber, formatDate } from './format'
 
 doublures()
@@ -62,10 +62,24 @@ describe('translation files', () => {
 })
 
 describe('language choice', () => {
-  it('is French by default, and when the stored choice is unknown', () => {
-    expect(storedLanguage()).toBe('fr')
-    localStorage.setItem(STORAGE_KEY, 'xx')
-    expect(storedLanguage()).toBe('fr')
+  it('follows the browser, in the order of its languages; English when it has none of ours', () => {
+    expect(browserLanguage(['fr-CA', 'en'])).toBe('fr')
+    expect(browserLanguage(['en-US', 'fr'])).toBe('en')
+    expect(browserLanguage(['de-DE', 'FR', 'en'])).toBe('fr')
+    expect(browserLanguage(['de-DE'])).toBe('en')
+    expect(browserLanguage([])).toBe('en')
+  })
+
+  it('at start-up: the choice made on this device first, then the browser', () => {
+    const languages = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-GB'])
+    try {
+      expect(startLanguage()).toBe('en')
+      localStorage.setItem(STORAGE_KEY, 'fr')
+      expect(startLanguage()).toBe('fr')
+      localStorage.setItem(STORAGE_KEY, 'xx')
+      expect(storedLanguage()).toBeNull()
+      expect(startLanguage()).toBe('en')
+    } finally { languages.mockRestore() }
   })
 
   it('is remembered on this device and set on the page; an unknown language is ignored', async () => {
