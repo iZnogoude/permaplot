@@ -9,6 +9,8 @@
 // supposée.
 
 import i18n from './i18n'
+import { labels } from './i18n/labels'
+import { formatNumber, formatTyped } from './i18n/format'
 
 export const BAR_PAR_METRE = 0.0981
 
@@ -73,13 +75,12 @@ export function decrirePression(r) {
 
 // ─── contrôle du matériel raccordé (CDC F1.11) ───────────────────────────────
 
-const nombreFr = (v, decimales) => v.toFixed(decimales).replace('.', ',')
-const barSaisi = v => `${String(v).replace('.', ',')} bar`
+const nombre = (v, decimales) => formatNumber(v, { minimumFractionDigits: decimales, maximumFractionDigits: decimales })
 const saisi = v => typeof v === 'number' && Number.isFinite(v)
 
 /** Dénivelé qui manque pour atteindre `minBar`, en m, arrondi au dixième supérieur. */
 function denivele(minBar, disponibleBar) {
-  return nombreFr(Math.ceil(((minBar - disponibleBar) / BAR_PAR_METRE) * 10 - 1e-9) / 10, 1)
+  return nombre(Math.ceil(((minBar - disponibleBar) / BAR_PAR_METRE) * 10 - 1e-9) / 10, 1)
 }
 
 function juger(disponible, min, max) {
@@ -113,22 +114,20 @@ export function controlerMateriel(pression, materiel) {
 
 function expliquer(pression, min, max, vide, pleine) {
   if (pression.statut !== 'ok') return decrirePression(pression)
-  if (!saisi(min)) return 'Saisissez la pression minimale de la fiche de ce matériel pour la contrôler.'
-  const dispo = bar => `${nombreFr(bar, 3)} bar`
+  if (!saisi(min)) return i18n.t('equipment.enterMinimum')
+  const manque = bar => ({ available: nombre(bar, 3), needed: formatTyped(min), height: denivele(min, bar) })
   const phrases = []
   if (pleine === 'sous-minimum') {
-    phrases.push(`Pression insuffisante même cuve pleine : ${dispo(pression.pleineBar)} disponibles, ${barSaisi(min)} demandés. `
-      + `Il manque au moins ${denivele(min, pression.pleineBar)} m de dénivelé : surélever la cuve ou choisir un matériel prévu pour une pression plus basse.`)
+    phrases.push(i18n.t('equipment.tooLowFull', manque(pression.pleineBar)))
   } else if (vide === 'sous-minimum') {
-    phrases.push(`Pression insuffisante quand la cuve se vide : ${dispo(pression.videBar)} cuve presque vide, ${barSaisi(min)} demandés. `
-      + `Pour tenir jusqu'au fond, surélever la cuve d'au moins ${denivele(min, pression.videBar)} m.`)
-    if (pleine === 'inconnu') phrases.push('Renseignez la hauteur de la cuve pour juger le cas cuve pleine.')
+    phrases.push(i18n.t('equipment.tooLowEmpty', manque(pression.videBar)))
+    if (pleine === 'inconnu') phrases.push(i18n.t('equipment.enterHeight'))
   } else if (pleine === 'inconnu') {
-    phrases.push('Renseignez la hauteur de la cuve pour juger le cas cuve pleine.')
+    phrases.push(i18n.t('equipment.enterHeight'))
   }
   const haute = pleine === 'au-dessus-maximum' ? pression.pleineBar : vide === 'au-dessus-maximum' ? pression.videBar : null
   if (haute !== null) {
-    phrases.push(`Pression trop forte : ${dispo(haute)} disponibles, ${barSaisi(max)} au plus pour ce matériel.`)
+    phrases.push(i18n.t('equipment.tooHigh', { available: nombre(haute, 3), allowed: formatTyped(max) }))
   }
   return phrases.join(' ') || null
 }
@@ -138,13 +137,7 @@ function expliquer(pression, min, max, vide, pleine) {
 // La source donne le Kc au démarrage (ini), en pleine croissance (mid) et en fin de
 // cycle (end). Entre deux, il varie : on rend un intervalle plutôt qu'une valeur choisie.
 
-export const STADES = {
-  initial: 'Démarrage',
-  developpement: 'En croissance',
-  pleine: 'Pleine croissance',
-  fin: 'Fin de culture',
-  terminee: 'Terminée (ou pas encore en place)',
-}
+export const STADES = labels('water.stages', ['initial', 'developpement', 'pleine', 'fin', 'terminee'])
 
 const intervalle = (...valeurs) => {
   const v = valeurs.flatMap(x => (typeof x === 'number' ? [x] : [x?.min, x?.max])).filter(saisi)

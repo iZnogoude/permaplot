@@ -13,6 +13,7 @@ import { HOTE, ATTRIBUTION, urlOpenMeteo, lireReponseOpenMeteo } from './openMet
 import * as mf from './meteoFrance.js'
 import * as proj from './projections.js'
 import DEPARTEMENTS from '../data/departements-meteo-france.json'
+import i18n from '../i18n'
 
 export { ANNEES_GEL_MIN } from './gelees.js'
 export const ATTRIBUTION_OPEN_METEO = ATTRIBUTION
@@ -58,7 +59,7 @@ async function obtenir(telecharger, url) {
   if (!r.ok) {
     const corps = await r.json().catch(() => null)
     if (corps?.error) return corps // message d'erreur d'Open-Meteo, lu plus loin
-    throw new Error(`Le service a répondu ${r.status}.`)
+    throw new Error(i18n.t('network.status', { status: r.status }))
   }
   return r
 }

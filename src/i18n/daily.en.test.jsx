@@ -1,13 +1,11 @@
 // @vitest-environment jsdom
 // Everyday screens in English: no French left outside lang="fr", no accessibility problem.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { render, screen, cleanup, within, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import App from '../App'
+import { screen, cleanup, within, waitFor } from '@testing-library/react'
 import { db, setSetting } from '../db/database'
 import { violations, doublures } from '../a11y/axe'
 import { changeLanguage, DEFAULT_LANGUAGE } from './index'
-import { frenchLeft } from './frenchLeft'
+import { frenchLeft, openPage } from './frenchLeft'
 import { calendrierCulture } from '../calendrier'
 import { groupesDuPlan, placerGroupe } from '../rotation'
 import { formaterJourMois } from '../gel'
@@ -47,17 +45,9 @@ beforeEach(async () => {
 afterEach(async () => { cleanup(); await changeLanguage(DEFAULT_LANGUAGE); localStorage.clear() })
 
 async function open(name) {
-  const u = userEvent.setup()
-  const { container } = render(<App />)
-  await u.click(await screen.findByRole('button', { name }))
+  const page = await openPage(name)
   await screen.findByRole('heading', { level: 2, name })
-  const body = container.querySelector('.app-body')
-  expect(body.hasAttribute('lang')).toBe(false)
-  const check = async () => {
-    expect(await frenchLeft(body)).toEqual([])
-    expect(await violations(body)).toEqual([])
-  }
-  return { u, body, check }
+  return page
 }
 
 describe('everyday screens in English', () => {

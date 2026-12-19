@@ -44,7 +44,7 @@ export default function ConseilSol({ zone, type }) {
         <p className="field-error" role="status">{t('soil.preferRaisedBed', { type: libelleType(type) })}</p>
       )}
       <ul>
-        {conseils.map(c => <li key={c.cle} className="small"><span lang="fr">{c.texte}</span> <Cite id={c.source} /></li>)}
+        {conseils.map(c => <li key={c.cle} className="small">{c.texte} <Cite id={c.source} /></li>)}
       </ul>
     </div>
   )

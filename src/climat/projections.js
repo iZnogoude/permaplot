@@ -6,6 +6,7 @@
 // La ligne datée de 2005 est la référence (1976-2005 dans l'Hexagone), sans fourchette ;
 // 2030, 2050 et 2100 sont les horizons de la TRACC (médiane, borne basse, borne haute).
 // Module interne : passer par index.js.
+import i18n from '../i18n'
 
 export const HOTE = 'tabular-api.data.gouv.fr'
 const RESSOURCE = 'cb689d5a-2cb5-4bf7-9585-825f77534da8'
@@ -26,7 +27,7 @@ export const urlRechercheCommune = nom =>
 export const urlProjections = code => adresse({ geocode_commune__exact: code })
 
 function lignes(reponse) {
-  if (!Array.isArray(reponse?.data)) throw new Error('data.gouv.fr a envoyé une réponse inattendue.')
+  if (!Array.isArray(reponse?.data)) throw new Error(i18n.t('network.unexpected', { service: 'data.gouv.fr' }))
   return reponse.data
 }
 
