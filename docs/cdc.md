@@ -638,6 +638,9 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   logiciel de synchronisation du jardinier : l'application n'envoie rien et ne demande aucun
   compte. Le dossier reste propre à l'appareil, hors des sauvegardes. La synchronisation
   entre appareils n'est pas traitée.
+- 19/12/2026 : **rappel de sauvegarde** sur toutes les pages quand le potager a changé et que
+  le dernier téléchargement a 7 jours ou plus, sauf si la sauvegarde automatique est réglée.
+  Il se reporte au lendemain. Utile surtout aux navigateurs sans accès aux dossiers.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

@@ -78,7 +78,7 @@ export function AutoBackupNotice() {
   const { status, folder, reason } = state
   if (status === 'off' || status === 'active' || hidden === status) return null
   return (
-    <section className="auto-backup-notice" aria-label={t('autoBackup.title')}>
+    <section className="app-notice" aria-label={t('autoBackup.title')}>
       <p role="status" className="warn-text small">
         <AlertTriangle size={14} aria-hidden="true"/> {failure ? t('autoBackup.failure', { reason: failure }) : t(`autoBackup.${status}`, { folder, reason })}
       </p>

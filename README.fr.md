@@ -42,7 +42,7 @@ des cuves d'eau de pluie.
   prévisions, conseils chaleur et sécheresse.
 - **Sauvegarde** : export et import de toutes vos données dans un fichier JSON, ou une
   sauvegarde par jour écrite par l'application dans un dossier de votre ordinateur, que votre
-  cloud peut synchroniser (Chrome, Edge).
+  cloud peut synchroniser (Chrome, Edge). Sinon, un rappel au bout de 7 jours.
 
 | Calendrier, depuis votre dernière gelée | Arrosage, avec la pression par planche |
 |---|---|

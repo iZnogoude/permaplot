@@ -108,13 +108,13 @@
 .btn-primary.danger { background: var(--danger-bg); border-color: var(--danger-bg) }
 .btn-primary.danger:hover:not(:disabled) { background: #dc2626; color: #fff }
 
-/* ── Automatic backup ── */
+/* ── Backup: automatic backup, notices shown on every page ── */
 .auto-backup-actions { flex-wrap: wrap }
-.auto-backup-notice {
+.app-notice {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3);
   padding: var(--s2) var(--s4); background: var(--bg-2); border-bottom: 1px solid var(--border);
 }
-.auto-backup-notice p { flex: 1 1 220px }
+.app-notice p { flex: 1 1 220px }
 
 /* ── Plantes : fiches sourcées (#9) ── */
 .btn-lien {

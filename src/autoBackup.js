@@ -43,7 +43,7 @@ const two = n => String(n).padStart(2, '0')
 export const autoBackupName = (device, date = new Date()) =>
   `permaplot-auto-${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}-${device}.json`
 
-async function fingerprint(text) {
+export async function fingerprint(text) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('')
 }

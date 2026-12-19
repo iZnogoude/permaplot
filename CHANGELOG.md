@@ -14,6 +14,7 @@ format and database version.
 
 ## 0.10 — Multilingual app
 
+- **0.10.16** (2026-12-19): Reminder to download a backup after 7 days — [PR 102](https://github.com/iZnogoude/permaplot/pull/102)
 - **0.10.15** (2026-12-19): Automatic backup to a folder of your computer, which your cloud can synchronise — [PR 101](https://github.com/iZnogoude/permaplot/pull/101)
 - **0.10.14** (2026-12-19): The app asks the browser not to erase the garden when space runs out — [PR 100](https://github.com/iZnogoude/permaplot/pull/100)
 - **0.10.13** (2026-12-19): Fix: the starting chicken breeds could be added twice on the first start — [PR 99](https://github.com/iZnogoude/permaplot/pull/99), [issue 48](https://github.com/iZnogoude/permaplot/issues/48)
