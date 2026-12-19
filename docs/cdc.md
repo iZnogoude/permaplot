@@ -628,6 +628,10 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   fusionnée), une version par PR, tag `v0.X.Y` sur le commit de fusion, liste dans
   `CHANGELOG.md`. L'historique est numéroté après coup, de 0.1.0 à 0.10.11. Remplace le
   « 2.0.0 » hérité du projet précédent.
+- 19/12/2026 : l'application demande au navigateur de **protéger le stockage** du potager
+  (`navigator.storage.persist`) : à la création du potager, puis à l'ouverture tant que ce
+  n'est pas accordé, au plus tous les 30 jours. État et bouton dans Administration ›
+  Sauvegarde. Le navigateur décide ; les sauvegardes restent nécessaires.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

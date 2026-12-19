@@ -2016,6 +2016,13 @@
       "journal_other": "{{count}} journal entries",
       "semences_one": "{{count}} seed lot",
       "semences_other": "{{count}} seed lots"
+    },
+    "storage": {
+      "title": "Storage protection",
+      "protected": "Protected: the browser will not erase your garden on its own, even if space runs out. Clearing the browser's data still erases it: keep backups.",
+      "unprotected": "Not protected: if the device runs out of space, the browser may erase your garden.",
+      "refused": "The browser did not accept for now. Installing the app or bookmarking it may help. In the meantime, download backups regularly.",
+      "ask": "Ask for protection"
     }
   },
   "about": {
