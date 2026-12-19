@@ -147,7 +147,9 @@ export async function setSetting(key, value) {
 }
 
 // ─── seed données par défaut ─────────────────────────────────────────────────
-export async function seedDefaultData() {
+// One transaction: two starts at the same time (two tabs, or React's strict mode) must not
+// both see an empty database and fill it twice (issue 48).
+export const seedDefaultData = () => db.transaction('rw', db.settings, db.races, async () => {
   const alreadySeeded = await getSetting('seeded')
   if (alreadySeeded) return
 
@@ -170,4 +172,4 @@ export async function seedDefaultData() {
   // synchroniserAssociations (src/catalogue/associations.js) à chaque démarrage.
 
   await setSetting('seeded', true)
-}
+})
