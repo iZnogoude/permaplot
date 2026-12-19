@@ -18,9 +18,8 @@ des cuves d'eau de pluie.
   niveau de preuve (prouvé, reconnu, tradition, mythe).
 - **Libre** : licence [AGPL-3.0](LICENSE). Les contributions sont bienvenues.
 
-> **L'interface est en cours de traduction en anglais** (*English (beta)* dans le menu des
-> langues) : tous les écrans sont faits. Les fiches
-> des engrais verts sont encore en français.
+> **L'application existe en français et en anglais** (*English (beta)* dans le menu des langues).
+> Les textes anglais restent à relire : les corrections sont bienvenues.
 
 > **État : en développement actif.** Votre potager vit dans votre navigateur : vider ses
 > données l'efface. Exportez régulièrement une sauvegarde (*Administration › Sauvegarde*).

@@ -12,6 +12,7 @@ import SectionVoisinage from './SectionVoisinage'
 import SectionRotation from './SectionRotation'
 import { lireCarteActive, activerCarte, HOTE_TUILES, capHautDuPlan } from '../../carte'
 import { formatNumber } from '../../i18n/format'
+import { storedSuitedTo, suitedTo } from '../../i18n/sheets'
 import { BORNES, lireChamps, lireGps, lireNombre, texteSaisie } from '../../saisie'
 import {
   Settings, Sprout, Bird, MapPin, Save,
@@ -336,7 +337,7 @@ function TabPoulailler({ poulailler, onUpdate }) {
 
 // ─── Onglet Races de poules ──────────────────────────────────────────────────
 function TabRaces() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [races, setRaces] = useState([])
   useEffect(() => { db.races.toArray().then(setRaces) }, [])
 
@@ -366,7 +367,7 @@ function TabRaces() {
               <td><input aria-label={t('admin.breeds.nameOf', { name: r.nom })} defaultValue={r.nom} onBlur={e => update(r.id, 'nom', e.target.value)} /></td>
               <td><input aria-label={t('admin.breeds.layingOf', { name: r.nom })} type="number" step="0.05" min="0" max="1" defaultValue={r.ponteJour} onBlur={e => update(r.id, 'ponteJour', e.target.value)} /></td>
               <td><input aria-label={t('admin.breeds.hardinessOf', { name: r.nom })} type="number" min="1" max="5" defaultValue={r.rusticite} onBlur={e => update(r.id, 'rusticite', e.target.value)} /></td>
-              <td><input aria-label={t('admin.breeds.suitedToOf', { name: r.nom })} defaultValue={r.adaptation} onBlur={e => update(r.id, 'adaptation', e.target.value)} /></td>
+              <td><input aria-label={t('admin.breeds.suitedToOf', { name: r.nom })} key={i18n.language} defaultValue={suitedTo(r.adaptation)} onBlur={e => update(r.id, 'adaptation', storedSuitedTo(e.target.value))} /></td>
               <td><button className="btn-icon danger" onClick={() => del(r.id)} aria-label={t('admin.breeds.remove', { name: r.nom })} title={t('admin.breeds.remove', { name: r.nom })}><Trash2 size={13} aria-hidden="true"/></button></td>
             </tr>
           ))}

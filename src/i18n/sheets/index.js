@@ -6,9 +6,17 @@ import plantsEn from './plants.en.json'
 import companionsEn from './companions.en.json'
 import pestsEn from './pests.en.json'
 import fruitsEn from './fruits.en.json'
+import greenManuresEn from './greenManures.en.json'
+import breedsEn from './breeds.en.json'
+import sourcesEn from './sources.en.json'
 
 const PLANT_NAMES = new Map(PLANTS.plantes.map(p => [p.cle, p.nom]))
-const SHEETS = { en: { ...plantsEn, companions: companionsEn, pests: pestsEn, fruits: fruitsEn } }
+const SHEETS = {
+  en: {
+    ...plantsEn, companions: companionsEn, pests: pestsEn, fruits: fruitsEn,
+    greenManures: greenManuresEn, breeds: breedsEn, sources: sourcesEn,
+  },
+}
 const sheets = () => SHEETS[i18n.language]
 
 const FRENCH_FAMILIES = new Map(Object.values(SHEETS).flatMap(({ families }) =>
@@ -57,3 +65,33 @@ export const fruitWords = sheet =>
 
 /** Species that start with one of these words without being that fruit (cherry laurel…). */
 export const FRUIT_HOMONYMS = Object.values(SHEETS).flatMap(({ fruits }) => fruits.homonyms)
+
+/** Green manure, with its texts in the current language. */
+export function greenManureSheet(sheet) {
+  const own = sheets()?.greenManures.species[sheet.cle]
+  const famille = { ...sheet.famille, valeur: familyName(sheet.famille.valeur) }
+  if (!own) return { ...sheet, famille }
+  const list = key => sheet[key]?.map((v, i) => ({ ...v, valeur: own[key]?.[i] ?? v.valeur }))
+  return {
+    ...sheet, famille, nom: own.nom,
+    semis: { ...sheet.semis, texte: own.semis ?? sheet.semis.texte },
+    enPlace: sheet.enPlace && { ...sheet.enPlace, valeur: own.enPlace ?? sheet.enPlace.valeur },
+    hiver: list('hiver'), remarques: list('remarques'),
+  }
+}
+
+/** Rules about green manures, in the order of `src/data/engrais-verts.json`. */
+export const greenManureRules = rules =>
+  rules.map((rule, i) => ({ ...rule, texte: sheets()?.greenManures.rules[i] ?? rule.texte }))
+
+const FRENCH_SUITED_TO = new Map(Object.values(SHEETS).flatMap(({ breeds }) =>
+  Object.entries(breeds.suitedTo).map(([french, text]) => [text, french])))
+
+/** Climate that suits a chicken breed: the texts supplied with the app are translated, not the gardener's. */
+export const suitedTo = text => sheets()?.breeds.suitedTo[text] ?? text
+
+/** The same text as it is stored: in French when it is one supplied with the app. */
+export const storedSuitedTo = typed => FRENCH_SUITED_TO.get(typed) ?? typed
+
+/** A source, with its name, use and rights in the current language. Titles stay as published. */
+export const sourceSheet = source => ({ ...source, ...sheets()?.sources[source.id] })

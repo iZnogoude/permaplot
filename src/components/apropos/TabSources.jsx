@@ -3,6 +3,7 @@ import SOURCES from '../../data/sources.json'
 import RESEAU from '../../data/destinations-reseau.json'
 import { catalogue, NIVEAUX } from '../../catalogue/catalogue'
 import { formatDate } from '../../i18n/format'
+import { sourceSheet } from '../../i18n/sheets'
 import { NewTabLink } from '../ExternalLink'
 
 // Crédits traduits ; celui d'OpenStreetMap est imposé tel quel
@@ -13,7 +14,6 @@ const CREDITS = {
   'projections-climadiag': 'projections.credit',
   'restrictions-eau': 'about.waterCredit',
 }
-const FICHE = { text: <span lang="fr" /> } // texte des données, encore en français
 
 // ─── Sources et crédits, partie de l'écran « À propos » (CDC §5 ; #9, #39) ─────
 // Les liens s'ouvrent seulement au clic, dans un nouvel onglet, sans transmettre la page
@@ -40,15 +40,15 @@ export default function TabSources() {
 
       <h4>{t('about.gardeningSources')}</h4>
       <ul className="liste-sources">
-        {SOURCES.sources.map(s => (
+        {SOURCES.sources.map(sourceSheet).map(s => (
           <li key={s.id}>
-            <h5>{s.titre}</h5>
+            <h5 lang={s.langue}>{s.titre}</h5>
             <p className="small">
-              <span lang="fr">{s.auteur}{s.annee ? `, ${s.annee}` : ''}</span>.{' '}
+              {s.auteur}{s.annee ? `, ${s.annee}` : ''}.{' '}
               <span className={`niveau-badge niveau-${s.niveau}`}>{NIVEAUX[s.niveau].libelle}</span>
             </p>
-            <p className="small muted"><Trans i18nKey="about.usedFor" values={{ text: s.utiliseePour }} components={FICHE} /></p>
-            <p className="small muted"><Trans i18nKey="about.rights" values={{ text: s.droits }} components={FICHE} /></p>
+            <p className="small muted">{t('about.usedFor', { text: s.utiliseePour })}</p>
+            <p className="small muted">{t('about.rights', { text: s.droits })}</p>
             <p className="small">
               <NewTabLink href={s.url}>{s.url}</NewTabLink>
               <span className="muted"> {t('about.readOn', { date: formatDate(s.consulteLe) })}</span>

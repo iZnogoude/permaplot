@@ -93,10 +93,9 @@ describe('everyday screens in English', () => {
     expect(screen.getByLabelText(`Group for North bed in ${year}`).value).toBe('choux')
     const between = screen.getByLabelText(`Between ${year} (Brassicas) and ${year + 1} (Potatoes and tomatoes)`)
     await u.selectOptions(between, within(between).getAllByRole('option')[1])
-    // Green manure sheets are still in French: names quoted in an English sentence
-    const copy = body.cloneNode(true)
-    copy.querySelectorAll('.interculture > .small').forEach(e => { expect(e.textContent).toMatch(/^(Left out, same family as "[A-Z][a-z, ]+": [^:]+\. )+$/); e.remove() })
-    expect(await frenchLeft(copy)).toEqual([])
+    expect(body.textContent).toMatch(/Left out, same family as "Brassicas": Oilseed rape, White mustard/)
+    expect(within(between).getByRole('option', { name: /^Rye — sown August to November \(British timing\)$/ })).toBeTruthy()
+    expect(await frenchLeft(body)).toEqual([])
     expect(await violations(body)).toEqual([])
   })
 

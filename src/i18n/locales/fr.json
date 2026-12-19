@@ -584,7 +584,9 @@
     "bed": "Planche",
     "unnamedBed": "planche",
     "groupOf": "Groupe de {{bed}} en {{year}}",
-    "notInPlan": "Hors plan"
+    "notInPlan": "Hors plan",
+    "britishTiming": "{{text}} (repère britannique)",
+    "greenManureOption": "{{name}} — semis {{sowing}}"
   },
   "evidence": {
     "prouve": {
@@ -2028,8 +2030,8 @@
     "sourcesIntro": "Chaque donnée de jardinage de l'application porte sa source et un niveau de preuve. Une valeur absente des sources n'est jamais devinée : la fiche affiche « non renseigné ». Pour corriger une donnée, ouvrez une demande sur le dépôt du projet (fichiers <plants>src/data/plantes.json</plants> et <sources>src/data/sources.json</sources>).",
     "evidence": "Niveaux de preuve",
     "gardeningSources": "Sources des données de jardinage",
-    "usedFor": "Utilisée pour : <text>{{text}}</text>",
-    "rights": "Droits : <text>{{text}}</text>",
+    "usedFor": "Utilisée pour : {{text}}",
+    "rights": "Droits : {{text}}",
     "readOn": "— consultée le {{date}}",
     "online": "Données en ligne (fonctions facultatives)",
     "onlineIntro": "Ces services ne sont appelés que si vous activez la fonction correspondante. Leurs données exigent un crédit, affiché aussi près des résultats.",

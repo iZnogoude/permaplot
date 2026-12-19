@@ -12,6 +12,7 @@
 // une fiche retirée (`retiree: true`) reste en base et n'est pas remise.
 import PLANTES from '../data/plantes.json'
 import SOURCES from '../data/sources.json'
+import { sourceSheet } from '../i18n/sheets/index.js'
 import i18n from '../i18n'
 
 /** Champs d'une fiche qui portent une valeur sourcée. */
@@ -41,7 +42,8 @@ export const NIVEAUX = Object.fromEntries(SOURCES.niveaux.map(cle => [cle, nivea
 /** Fiche de la source d'une valeur (ou celle de « votre saisie »). */
 export function sourceDe(id) {
   if (id === SOURCE_JARDINIER) return SOURCE_JARDINIER_FICHE
-  return SOURCES_PAR_ID.get(id) ?? null
+  const s = SOURCES_PAR_ID.get(id)
+  return s ? sourceSheet(s) : null
 }
 
 /** Niveau de preuve d'une source : { libelle, sens }. */

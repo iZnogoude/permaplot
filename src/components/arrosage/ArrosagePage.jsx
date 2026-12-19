@@ -5,7 +5,7 @@ import { db } from '../../db/database'
 import { calculerPressionPlanche, controlerMateriel, decrirePression, BAR_PAR_METRE } from '../../hydraulique'
 import { TYPES_MATERIEL, typeMateriel, formaterPlage } from '../../catalogue/materiel'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
-import SOURCES from '../../data/sources.json'
+import { sourceDe } from '../../catalogue/catalogue'
 import { NIVEAUX } from '../../catalogue/catalogue'
 import i18n from '../../i18n'
 import { formatNumber, formatTyped } from '../../i18n/format'
@@ -15,7 +15,6 @@ import { Droplets, Plus, Zap, AlertTriangle, Check, Trash2, Save } from 'lucide-
 
 // « Autre » est la valeur enregistrée, quelle que soit la langue
 const nomType = cle => typeMateriel(cle)?.nom ?? (cle && cle !== 'Autre' ? cle : i18n.t('equipment.other'))
-const sourceDe = id => SOURCES.sources.find(s => s.id === id)
 
 /** Repères publiés pour un type : jamais appliqués au contrôle, seulement montrés. */
 function Reperes({ type }) {

@@ -5,10 +5,10 @@ import {
   CYCLES, lireCycle, groupesDuPlan, genererPlan, interculture, ecartsPlan,
   lirePlans, lireReglagesPlan, placerGroupe, reglerPlan, choisirInterculture,
 } from '../../rotation'
-import { ENGRAIS_VERTS, REGLES_ENGRAIS_VERTS, engraisVert, formaterSemis } from '../../catalogue/engraisVerts'
+import { ENGRAIS_VERTS, REGLES_ENGRAIS_VERTS, formaterSemis } from '../../catalogue/engraisVerts'
 import { sourceDe, niveauDe } from '../../catalogue/catalogue'
 import { compareText } from '../../i18n/format'
-import { plantName } from '../../i18n/sheets'
+import { greenManureRules, greenManureSheet, plantName } from '../../i18n/sheets'
 
 // ─── Plan de rotation pluriannuel et intercultures (CDC F1.6, #17) ───────────
 
@@ -24,9 +24,7 @@ function Cite({ id }) {
   )
 }
 
-// Textes des fiches, encore en français seulement
-const Fiche = ({ children }) => <span lang="fr">{children}</span>
-const valeurs = liste => liste?.map((h, i) => <span key={i}>{i > 0 && ' · '}<Fiche>{h.valeur}</Fiche> <Cite id={h.source} /></span>)
+const valeurs = liste => liste?.map((h, i) => <span key={i}>{i > 0 && ' · '}{h.valeur} <Cite id={h.source} /></span>)
 
 function Reglages({ anneeDebut, cycle, cycleAlerte, aDesGroupes }) {
   const { t } = useTranslation()
@@ -83,25 +81,26 @@ function Ecarts({ lignes, nomPlante, nomPlanche, debut }) {
 function Intercultures({ lignes, nomPlanche }) {
   const { t } = useTranslation()
   const avecPlan = lignes.filter(l => l.annees.length)
+  const engraisVerts = ENGRAIS_VERTS.map(greenManureSheet)
   return (
     <section aria-labelledby="titre-intercultures">
       <h3 id="titre-intercultures">{t('rotation.coverCrops')}</h3>
       <ul className="regles-engrais">
-        {REGLES_ENGRAIS_VERTS.map((r, i) => <li key={i}><Fiche>{r.texte}</Fiche> <Cite id={r.source} /></li>)}
+        {greenManureRules(REGLES_ENGRAIS_VERTS).map((r, i) => <li key={i}>{r.texte} <Cite id={r.source} /></li>)}
       </ul>
       {avecPlan.length === 0 && <p className="panel-empty">{t('rotation.placeGroup')}</p>}
       {avecPlan.map(l => (
         <fieldset key={l.plancheId} className="interculture-planche">
           <legend>{nomPlanche(l.plancheId)}</legend>
           {l.annees.map(({ annee }) => {
-            const i = interculture(l.plan, annee, ENGRAIS_VERTS)
-            const choisi = engraisVert(l.plan.intercultures?.[annee])
+            const i = interculture(l.plan, annee, engraisVerts)
+            const choisi = engraisVerts.find(e => e.cle === l.plan.intercultures?.[annee])
             return (
               <div key={annee} className="interculture">
                 <label>{t('rotation.between', { year: annee, before: i.avant.nom, nextYear: annee + 1, after: i.apres.nom })}
                   <select value={choisi?.cle ?? ''} onChange={e => choisirInterculture(l.plancheId, annee, e.target.value || null)}>
                     <option value="">{t('rotation.noGreenManure')}</option>
-                    {i.compatibles.map(e => <option key={e.cle} value={e.cle} lang="fr">{e.nom} — semis {formaterSemis(e.semis)}</option>)}
+                    {i.compatibles.map(e => <option key={e.cle} value={e.cle}>{t('rotation.greenManureOption', { name: e.nom, sowing: formaterSemis(e.semis) })}</option>)}
                   </select>
                 </label>
                 {choisi && i.exclues.some(x => x.espece.cle === choisi.cle) && (
@@ -140,12 +139,12 @@ function Catalogue() {
             <tr><th scope="col">{t('rotation.greenManure')}</th><th scope="col">{t('rotation.family')}</th><th scope="col">{t('rotation.sowing')}</th><th scope="col">{t('rotation.winter')}</th><th scope="col">{t('rotation.notes')}</th></tr>
           </thead>
           <tbody>
-            {ENGRAIS_VERTS.map(e => (
+            {ENGRAIS_VERTS.map(greenManureSheet).map(e => (
               <tr key={e.cle}>
-                <th scope="row"><Fiche>{e.nom}</Fiche>{e.latin && <><br /><i className="muted small">{e.latin.valeur}</i></>}</th>
-                <td><Fiche>{e.famille.valeur}</Fiche> <Cite id={e.famille.source} /></td>
-                <td><Fiche>{formaterSemis(e.semis)}</Fiche> <Cite id={e.semis.source} /></td>
-                <td>{valeurs(e.hiver)}{e.hiver && e.enPlace && ' · '}{e.enPlace && <><Fiche>{e.enPlace.valeur}</Fiche> <Cite id={e.enPlace.source} /></>}</td>
+                <th scope="row">{e.nom}{e.latin && <><br /><i className="muted small">{e.latin.valeur}</i></>}</th>
+                <td>{e.famille.valeur} <Cite id={e.famille.source} /></td>
+                <td>{formaterSemis(e.semis)} <Cite id={e.semis.source} /></td>
+                <td>{valeurs(e.hiver)}{e.hiver && e.enPlace && ' · '}{e.enPlace && <>{e.enPlace.valeur} <Cite id={e.enPlace.source} /></>}</td>
                 <td>{valeurs(e.remarques)}</td>
               </tr>
             ))}

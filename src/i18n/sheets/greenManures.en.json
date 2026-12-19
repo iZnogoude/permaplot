@@ -1,0 +1,182 @@
+{
+  "rules": [
+    "A green manure of the cabbage or legume family counts in the rotation: it catches its family's diseases.",
+    "Choose the family of the green manure according to the crops before and after it; no mustard before or after cabbages.",
+    "Cut before flowering so that it does not self-seed, leave to wilt for a few days, then dig in shallowly.",
+    "Wait at least a month after digging in before sowing or planting the next crop.",
+    "Without digging: cover with cardboard in spring, or cut for the compost heap, leaving the roots in the soil.",
+    "Dense cover shelters slugs and snails; avoid sowing it in years of heavy infestation."
+  ],
+  "species": {
+    "colza": {
+      "nom": "Oilseed rape",
+      "semis": "March to mid-September",
+      "enPlace": "dug in before winter or at the end of winter"
+    },
+    "moutarde-blanche": {
+      "nom": "White mustard",
+      "semis": "April to October",
+      "enPlace": "dug in before the frosts; can be cut 8 to 10 weeks after sowing",
+      "hiver": [
+        "withstands cold and light frosts",
+        "listed among the non-hardy green manures"
+      ],
+      "remarques": [
+        "Never before or after cabbages or turnips."
+      ]
+    },
+    "navette": {
+      "nom": "Turnip rape",
+      "semis": "April to September",
+      "enPlace": "dug in before the frosts"
+    },
+    "millet": {
+      "nom": "Millet",
+      "semis": "May, in rows 30 cm apart",
+      "enPlace": "dug in 3 months after sowing",
+      "remarques": [
+        "Loosens the soil, withstands drought well."
+      ]
+    },
+    "phacelie": {
+      "nom": "Phacelia",
+      "semis": "April to August",
+      "enPlace": "dug in 4 months after sowing; can be cut 8 to 10 weeks after",
+      "hiver": [
+        "withstands cold well",
+        "not hardy; a late sowing may overwinter in a mild climate"
+      ],
+      "remarques": [
+        "Its flowers attract pollinators."
+      ]
+    },
+    "avoine-feverole": {
+      "nom": "Oats and field beans (mix)",
+      "semis": "August to 15 September",
+      "enPlace": "dug in in early spring"
+    },
+    "seigle-vesce": {
+      "nom": "Rye and vetch (mix)",
+      "semis": "March to early September",
+      "enPlace": "dug in in summer or spring"
+    },
+    "seigle-pois": {
+      "nom": "Rye and forage peas (mix)",
+      "semis": "August to 15 September",
+      "enPlace": "dug in at the end of winter"
+    },
+    "vesce-hiver": {
+      "nom": "Winter vetch (winter tares)",
+      "semis": "March to August (2 to 3 months in place), or July to September to overwinter",
+      "hiver": [
+        "hardy, overwinters well, even in heavy soil"
+      ]
+    },
+    "feverole-hiver": {
+      "nom": "Winter field beans",
+      "semis": "September to November",
+      "enPlace": "2 to 3 months, until flowering",
+      "remarques": [
+        "Suits heavy soils."
+      ]
+    },
+    "seigle": {
+      "nom": "Rye",
+      "semis": "August to November",
+      "enPlace": "dug in the following spring",
+      "hiver": [
+        "overwinters well"
+      ],
+      "remarques": [
+        "Good for soil structure."
+      ]
+    },
+    "minette": {
+      "nom": "Black medick (trefoil)",
+      "semis": "March to August",
+      "enPlace": "2 to 3 months, or 1 to 2 years",
+      "hiver": [
+        "overwinters well"
+      ],
+      "remarques": [
+        "Needs a light, dry, chalky soil."
+      ]
+    },
+    "trefle-violet": {
+      "nom": "Red clover",
+      "semis": "March to August",
+      "enPlace": "2 to 3 months, or 1 to 2 years",
+      "hiver": [
+        "hardy perennial, overwinters well"
+      ],
+      "remarques": [
+        "Suits loamy soils."
+      ]
+    },
+    "trefle-incarnat": {
+      "nom": "Crimson clover",
+      "semis": "March to August",
+      "enPlace": "2 to 3 months, until flowering; cut to ground level, it does not grow back",
+      "remarques": [
+        "Suits light soils."
+      ]
+    },
+    "limnanthes": {
+      "nom": "Poached egg plant",
+      "semis": "until September",
+      "hiver": [
+        "hardy annual"
+      ],
+      "remarques": [
+        "Low-growing, smothers weeds, easy to dig in; attracts pollinators when in flower."
+      ]
+    },
+    "ray-grass-italie": {
+      "nom": "Italian ryegrass",
+      "semis": "September to November to overwinter",
+      "remarques": [
+        "Grows very fast."
+      ]
+    },
+    "sarrasin": {
+      "nom": "Buckwheat",
+      "semis": "April to August",
+      "enPlace": "2 to 3 months",
+      "hiver": [
+        "half-hardy, spring and summer only"
+      ],
+      "remarques": [
+        "Grows well in poor soil; dense foliage that smothers weeds."
+      ]
+    },
+    "avoine-rude": {
+      "nom": "Black oats",
+      "semis": "April to September",
+      "enPlace": "about 2 months",
+      "hiver": [
+        "half-hardy"
+      ],
+      "remarques": [
+        "An alternative to mustard outside the cabbage family; suits no-dig gardens."
+      ]
+    },
+    "fenugrec": {
+      "nom": "Fenugreek",
+      "semis": "spring and summer",
+      "hiver": [
+        "not hardy"
+      ],
+      "remarques": [
+        "Unlikely to fix nitrogen in the United Kingdom; dense foliage that smothers weeds."
+      ]
+    },
+    "lupin-bleu": {
+      "nom": "Blue lupin",
+      "semis": "March to June",
+      "enPlace": "2 to 3 months",
+      "remarques": [
+        "Suits light, sandy, acid soils."
+      ]
+    }
+  }
+}

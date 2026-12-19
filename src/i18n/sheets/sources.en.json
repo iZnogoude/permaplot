@@ -1,0 +1,276 @@
+{
+  "csu-semences": {
+    "utiliseePour": "Storage life of seeds by vegetable (seed inventory).",
+    "droits": "© Colorado State University. Only figures are used, with citation."
+  },
+  "rhs-bac": {
+    "utiliseePour": "Filling mix for a raised bed, filling to 5 cm from the rim, maximum width.",
+    "droits": "© Royal Horticultural Society. Only figures are used, with citation."
+  },
+  "rhs-paillage": {
+    "utiliseePour": "Thickness of an organic mulch.",
+    "droits": "© Royal Horticultural Society. Only figures are used, with citation."
+  },
+  "wsu-butte": {
+    "utiliseePour": "Mound over wood: no published study, the mound sinks.",
+    "droits": "© Washington State University. Only the finding is used, with citation."
+  },
+  "unh-calendrier": {
+    "utiliseePour": "Weeks for sowing under cover and planting out relative to the last frost, soil temperature for direct sowing.",
+    "droits": "© University of New Hampshire, all rights reserved. Only figures are used, converted (°F to °C) and cited."
+  },
+  "csu-720": {
+    "annee": "2018, revised in 2024",
+    "utiliseePour": "Hardiness (hardy, semi-hardy, tender, very tender), spacing, depth, time to emergence and to harvest; date rule by category when UNH gives none.",
+    "droits": "© Colorado State University, all rights reserved. Only figures are used, converted (inches to cm, °F to °C) and cited."
+  },
+  "osu-germination": {
+    "auteur": "J. F. Harrington (University of California, Davis, 1954), reproduced by Oregon State University Extension",
+    "annee": "2013, revised in 2024",
+    "utiliseePour": "Minimum, optimum and maximum soil temperatures for germination.",
+    "droits": "© Oregon State University, all rights reserved. Only figures are used, converted (°F to °C) and cited."
+  },
+  "ucmg-germination": {
+    "utiliseePour": "Germination temperatures for broccoli, leeks and celery (missing from the Oregon table).",
+    "droits": "© Regents of the University of California. Only figures are used, converted and cited."
+  },
+  "fao-56": {
+    "court": "FAO-56, table 12",
+    "titre": "Crop evapotranspiration — Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper 56), table 12",
+    "utiliseePour": "Crop coefficients Kc (initial, mid-season, end of season) for water needs.",
+    "droits": "© FAO. Data may be reused with citation of the source."
+  },
+  "gbif": {
+    "auteur": "GBIF Secretariat (Global Biodiversity Information Facility), based notably on the Catalogue of Life",
+    "utiliseePour": "Accepted scientific name and botanical family.",
+    "droits": "Citable dataset; credit: GBIF Secretariat, GBIF Backbone Taxonomy."
+  },
+  "rhs-rotation": {
+    "utiliseePour": "Rotation groups (brassicas, legumes, onion family, potato family, roots, outside the rotation) and plans over 3 or 4 years, each section moving on by one group a year.",
+    "droits": "© Royal Horticultural Society. Only the grouping of vegetables and the order of the plans are used, with citation."
+  },
+  "rhs-no-dig": {
+    "utiliseePour": "Yearly application of about 5 cm of compost in late winter (February - early March, British timing); making a no-dig bed (10 to 15 cm), width and paths.",
+    "droits": "© Royal Horticultural Society. Only figures are used, with citation."
+  },
+  "hooks-2010": {
+    "utiliseePour": "French marigold grown beforehand against nematodes (review of 125 publications).",
+    "droits": "© the publisher, all rights reserved. Only the result is summarised and cited."
+  },
+  "finch-collier-2003": {
+    "titre": "Article in The Biologist 50(3), 2003, cited by the Wikipedia article \"Companion planting\"",
+    "utiliseePour": "Clover around cabbages against cabbage root fly (visual effect). Article with no DOI, read through its citation.",
+    "droits": "Only the numerical result is used and cited."
+  },
+  "balmer-2013": {
+    "utiliseePour": "Cornflowers among cabbages (parasitoid of the cabbage moth).",
+    "droits": "Open access article (CC BY licence). Only the result is summarised and cited."
+  },
+  "saldanha-2019": {
+    "utiliseePour": "Parsley among cabbages (aphids, parasitoids).",
+    "droits": "© the publisher, all rights reserved. Only the result is summarised and cited."
+  },
+  "rim-2020": {
+    "utiliseePour": "Basil and mint attracting a predator (the bug Nesidiocoris tenuis).",
+    "droits": "Open access article (CC BY licence). Only the result is summarised and cited."
+  },
+  "conboy-2019": {
+    "utiliseePour": "French marigolds against tomato whitefly, in a greenhouse.",
+    "droits": "Open access article (CC BY licence). Only the result is summarised and cited."
+  },
+  "holden-2012": {
+    "utiliseePour": "Trap plants: effective in small trials, rarely on a large scale.",
+    "droits": "© the publisher, all rights reserved. Only the result is summarised and cited."
+  },
+  "mount-pleasant-2006": {
+    "auteur": "J. Mt. Pleasant — in Histories of Maize, p. 529-537",
+    "utiliseePour": "Three Sisters (maize, beans, squash): a documented historical system.",
+    "droits": "© the publisher, all rights reserved. Only the result is summarised and cited."
+  },
+  "vdl-protection": {
+    "court": "City of Luxembourg 2010 (protection)",
+    "auteur": "City of Luxembourg",
+    "utiliseePour": "Plants said to repel the cabbage white butterfly, carrot fly and onion fly (no study cited).",
+    "droits": "© City of Luxembourg. Only the pest → plant pairs are used and cited."
+  },
+  "fredon-auvergne": {
+    "auteur": "FREDON Auvergne, Phyt'Eauvergne programme (undated)",
+    "utiliseePour": "Onion and carrot fly, carrot and leek, legumes and the onion family (presented with no study).",
+    "droits": "© FREDON. Only short statements are used and cited."
+  },
+  "franck-vdl": {
+    "court": "Franck, via City of Luxembourg 2010",
+    "auteur": "City of Luxembourg, after G. Franck, Gesunder Garten durch Mischkultur (1980)",
+    "utiliseePour": "Good and bad neighbours among the vegetables in the catalogue (+ and — signs in the table, checked cell by cell).",
+    "droits": "© City of Luxembourg. Only the + and — signs in the table are used and cited."
+  },
+  "snhf-ja": {
+    "auteur": "French National Horticultural Society (SNHF), with the French Biodiversity Agency (OFB)",
+    "utiliseePour": "Pest, disease and beneficial animal sheets: recognition, protection, plants affected.",
+    "droits": "© SNHF, all rights reserved. Only facts are used, reworded for the project and cited; no text or image copied."
+  },
+  "dig-gf100": {
+    "court": "DIG, GF100 manual",
+    "utiliseePour": "Pressure for a gravity-fed drip system.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "dig-autoregulant": {
+    "court": "DIG, pressure-compensating dripper",
+    "utiliseePour": "Compensation range of a pressure-compensating dripper.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "blusoak": {
+    "court": "BluSoak, manual",
+    "auteur": "Sustainable Village (Blumat distributor in the United States)",
+    "utiliseePour": "Pressure for a soaker hose designed for gravity.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "claber-poreux": {
+    "court": "Claber, soaker hose 90350",
+    "utiliseePour": "Pressure for an ordinary soaker hose.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "dig-micro-asperseur": {
+    "court": "DIG, micro-sprinkler",
+    "utiliseePour": "Pressure for a micro-sprinkler.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "rain-amico": {
+    "utiliseePour": "Pressure for a timer with a solenoid valve.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "rain-simplicita-zero": {
+    "utiliseePour": "Pressure for a timer with a ball valve.",
+    "droits": "© the manufacturer. Only figures are used, converted (PSI to bar) and cited."
+  },
+  "rhs-engrais-verts": {
+    "utiliseePour": "Green manures: species, sowing (British timing), overwintering, place in the rotation, wait before the next crop.",
+    "droits": "© Royal Horticultural Society. Only facts are used, reworded and cited; no text copied."
+  },
+  "snhf-engrais-verts": {
+    "court": "SNHF, Green manures",
+    "auteur": "French National Horticultural Society (SNHF)",
+    "utiliseePour": "Green manures: species and French sowing dates, families, rotation between green manure and crop, cutting and digging in.",
+    "droits": "© SNHF, all rights reserved. Only facts are used, reworded and cited; no text or image copied."
+  },
+  "fao-ruban": {
+    "auteur": "FAO, Global Soil Partnership (after the USDA-NRCS, Guide to texture by feel)",
+    "utiliseePour": "Ribbon test: ball, ribbon, lengths of 2.5 and 5 cm, feel, texture classes.",
+    "droits": "Licence not stated on the document. Only facts are used, rewritten and cited."
+  },
+  "csu-texture": {
+    "utiliseePour": "Ribbon test (matching thresholds) and jar test.",
+    "droits": "© Colorado State University. Only facts are used, rewritten and cited."
+  },
+  "clemson-bocal": {
+    "titre": "Soil Texture Analysis \"The Jar Test\"",
+    "utiliseePour": "Jar test: settling times and calculation of percentages.",
+    "droits": "© Clemson University. Only facts are used, rewritten and cited."
+  },
+  "rhs-types-sol": {
+    "utiliseePour": "Signs of soil types, vinegar test, advice by soil type.",
+    "droits": "© RHS. Only facts are used, rewritten and cited."
+  },
+  "rhs-ph": {
+    "utiliseePour": "Measuring pH (kit, laboratory, 3-month wait) and reading it by bands.",
+    "droits": "© RHS. Only facts are used, rewritten and cited."
+  },
+  "rhs-sols-humides": {
+    "utiliseePour": "60 cm pit, high water table, impermeable layer, raised beds, organic matter.",
+    "droits": "© RHS. Only facts are used, rewritten and cited."
+  },
+  "ucipm-drainage": {
+    "court": "UC IPM, percolation test",
+    "utiliseePour": "30 cm hole, recommended drainage rate (2.5 to 5 cm/h), 24-hour rule.",
+    "droits": "© Regents of the University of California. Only facts are used, rewritten and cited."
+  },
+  "quebec-sols": {
+    "court": "Québec.ca, Soil health in the vegetable garden",
+    "auteur": "Government of Quebec",
+    "utiliseePour": "pH of 6 to 6.5 for a vegetable garden, home tests (direction only), sampling for a laboratory.",
+    "droits": "© Government of Quebec. Only facts are used, rewritten and cited."
+  },
+  "rhs-canicule": {
+    "utiliseePour": "Heat: water at the base, priorities for water, no mulch on dry soil, postpone planting.",
+    "droits": "© Royal Horticultural Society. Only facts are used, rewritten and cited."
+  },
+  "rhs-arrosage": {
+    "utiliseePour": "Heat: time of watering, watering at the base, thoroughly and less often, rainwater, grey water.",
+    "droits": "© Royal Horticultural Society. Only facts are used, rewritten and cited."
+  },
+  "rhs-canicule-jardins": {
+    "utiliseePour": "Heat: mulch after watering, pots in the shade, no fertiliser or pruning, harvest early.",
+    "droits": "© Royal Horticultural Society. Only facts are used, rewritten and cited."
+  },
+  "osu-chaleur": {
+    "auteur": "N. Sanchez, Oregon State University Extension (peer-reviewed)",
+    "annee": "2021, revised 2026",
+    "utiliseePour": "Heat: wilted plant, general thresholds, symptoms, flower drop (pepper, squash, cucumber).",
+    "droits": "© Oregon State University. Only facts are used, rewritten and cited."
+  },
+  "ucipm-coup-de-soleil": {
+    "utiliseePour": "Heat: keep enough foliage to protect fruit from sunscald.",
+    "droits": "© Regents of the University of California. Only facts are used, rewritten and cited."
+  },
+  "ucipm-tomate": {
+    "utiliseePour": "Tomato: no fruit set at 38 °C, 10-13 °C minimum at night; training on 2 stems.",
+    "droits": "© Regents of the University of California. Only facts are used, rewritten and cited. Temperatures converted from °F."
+  },
+  "ucmg-ombrage": {
+    "utiliseePour": "Heat: 30-40 % shade cloth, on hoops, on the west side (popular article).",
+    "droits": "© Regents of the University of California. Only facts are used, rewritten and cited."
+  },
+  "ucmg-sonoma": {
+    "utiliseePour": "Heat: shade from 32 °C (90 °F) when lasting or forecast; cloth above the plants (popular article).",
+    "droits": "© Regents of the University of California. Only facts are used, rewritten and cited. Temperature converted from °F."
+  },
+  "ahdb-nouaison": {
+    "utiliseePour": "Tomato: fruit set reduced at around 30 °C (Picken 1984; Paupière et al. 2017); sensitive stage 7 to 13 days before flowering (greenhouse trials).",
+    "droits": "© AHDB, all rights reserved. Only the results are summarised and cited."
+  },
+  "zepeda-2026": {
+    "utiliseePour": "Tomato: 30 and 34 °C reduce pollen viability (climate chamber).",
+    "droits": "CC BY 4.0."
+  },
+  "pressman-2002": {
+    "utiliseePour": "Tomato: 32/26 °C day/night reduces pollen number and viability (climate chamber).",
+    "droits": "© the publisher. Only the result is summarised and cited."
+  },
+  "egri-2010": {
+    "utiliseePour": "Myth of water drops burning leaves in the sun (read through the abstract and the journal's commentary).",
+    "droits": "© the publisher. Only the result is summarised and cited."
+  },
+  "climadiag-precipitations": {
+    "auteur": "Météo-France (Climadiag Commune), dataset published by Ecolab on data.gouv.fr",
+    "utiliseePour": "Weather forecast: heavy rain alert from 20 mm in a day (mainland France).",
+    "droits": "French Open Licence (Licence Ouverte). Only the threshold is used."
+  },
+  "rhs-fruits": {
+    "court": "RHS, Grow your own (fruit and herbs)",
+    "titre": "Grow your own: one sheet per fruit, herb and perennial vegetable",
+    "utiliseePour": "Fruit trees, soft fruit, perennial herbs: spacing, pruning, harvest (one page per plant). British climate.",
+    "droits": "© Royal Horticultural Society. Only figures and dates are used, reworded and cited; no text or image copied."
+  },
+  "rhs-porte-greffes": {
+    "utiliseePour": "Fruit tree rootstocks: vigour, mature height, spacing, first crop.",
+    "droits": "© Royal Horticultural Society. Only figures and dates are used, reworded and cited; no text or image copied."
+  },
+  "be-jardin-fruitier": {
+    "court": "Brussels Environment 2018 (fruit garden)",
+    "auteur": "Brussels Environment",
+    "utiliseePour": "Harvest months and planting distances by form. Weak support: the sheet does not cite its own sources; Belgian climate.",
+    "droits": "© Brussels Environment. Only figures and dates are used, reworded and cited; no text or image copied."
+  },
+  "be-petits-fruits": {
+    "court": "Brussels Environment 2012 (soft fruit)",
+    "auteur": "Brussels Environment",
+    "utiliseePour": "Raspberry, blackberry, currants: spacing, pruning, harvest. Weak support: sources not cited; Belgian climate. Its \"remontant\" (perpetual) labels are not used.",
+    "droits": "© Brussels Environment. Only figures and dates are used, reworded and cited; no text or image copied."
+  },
+  "ca-bulletin-8": {
+    "court": "Chambers of agriculture 41-45, FREDON, bulletin no. 8 (2017)",
+    "auteur": "Chambers of agriculture of Loir-et-Cher and Loiret, FREDON Centre-Val de Loire; funded by the SNHF",
+    "utiliseePour": "Pruning fruit trees: in dry weather, biennial bearing, timing for stone fruit trees (a different opinion from the RHS).",
+    "droits": "© Chambers of agriculture, FREDON Centre-Val de Loire. Only figures and dates are used, reworded and cited; no text or image copied."
+  }
+}
