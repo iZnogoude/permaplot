@@ -11,7 +11,7 @@ Dx, feuille de route par lots). Le guide des contributeurs est `CONTRIBUTING.md`
 
 ### Issue tracker
 
-Tickets et specs dans les GitHub Issues de `iZnogoude/potager-manager` (CLI `gh`) ; le
+Tickets et specs dans les GitHub Issues de `iZnogoude/permaplot` (CLI `gh`) ; le
 CDC `docs/cdc.md` fait foi pour les exigences. Voir `docs/agents/issue-tracker.md`.
 
 ### Triage labels

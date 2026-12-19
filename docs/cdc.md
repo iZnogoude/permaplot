@@ -330,7 +330,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
 ## 7. Architecture et stack
 - Aujourd'hui : React 18 + Vite 5, Dexie.js 4, canvas HTML5 natif, lucide-react 0.460,
   vite-plugin-pwa 0.21. Déploiement : GitHub Actions → GitHub Pages (adresse en
-  `/potager-manager/`), Node 20.
+  `/permaplot/`), Node 20.
 - Cible (versions publiées au 06/12/2026) : Vite 8.4, @vitejs/plugin-react 6.3,
   vite-plugin-pwa 2.0 (compatible Vite 8), React 19.3, Dexie 4.4, lucide-react 1.x,
   Node 22.
@@ -340,7 +340,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   sur la stack finale.
 
 ## 8. Gouvernance open source
-- Dépôt public `potager-manager`, licence AGPL-3.0, documentation en français.
+- Dépôt public `permaplot`, licence AGPL-3.0, documentation en français.
 - Guide de contribution, modèles d'issues et de pull requests, CI sur chaque pull
   request.
 - Les exigences de ce CDC deviennent des issues ; les plus simples sont étiquetées
@@ -371,7 +371,7 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   sécheresse, restrictions d'eau, fruitiers et vivaces.
 - 06/12/2026 : toutes les exigences ajoutées ce jour (F1.6 à F1.13, autonomie de F1.5,
   F2.3, F2.5 à F2.9) sont **validées** et entrent dans le périmètre. Spec chapeau
-  publiée : [issue n°1](https://github.com/iZnogoude/potager-manager/issues/1), à
+  publiée : [issue n°1](https://github.com/iZnogoude/permaplot/issues/1), à
   découper en tickets par lot.
 - 06/12/2026 : format du fichier de sauvegarde (F0.1) arrêté, c'est un contrat :
   `application`, `format` (version de l'enveloppe, 1), `schema` (version de la base
@@ -605,6 +605,10 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   de 640 px de large au plus, l'application s'ouvre sur cette page au lieu du plan ; la barre
   de pages défile au lieu de déborder. Entièrement locale : marche hors ligne, aucun envoi.
   Le plan lui-même reste conçu pour un grand écran (consultation seulement sur téléphone).
+- 19/12/2026 : dépôt GitHub renommé `permaplot` (ancien nom `potager-manager`), pour
+  préparer une application multilingue et accueillir des contributions hors de la
+  francophonie. L'adresse du site devient `/permaplot/`. L'identifiant `potager-manager`
+  des fichiers de sauvegarde ne change pas : c'est un contrat.
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

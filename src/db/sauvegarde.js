@@ -8,6 +8,7 @@
 import Dexie from 'dexie'
 import { db as dbApp, SCHEMAS, declarerSchema } from './database.js'
 
+// Ancien nom du dépôt, gardé exprès : le changer ferait refuser les sauvegardes existantes.
 export const APPLICATION = 'potager-manager'
 export const FORMAT = 1
 

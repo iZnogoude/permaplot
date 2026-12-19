@@ -147,7 +147,7 @@ describe('à propos', () => {
     await terrainPret()
     const { container } = await ouvrir('À propos')
     await screen.findByRole('heading', { name: 'À propos' })
-    expect(screen.getByRole('link', { name: /github\.com\/iZnogoude\/potager-manager/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /github\.com\/iZnogoude\/permaplot/ })).toBeTruthy()
     expect(container.textContent).toMatch(/dexie 4\.[\d.]+ — Apache-2\.0/)
     expect(container.textContent).toMatch(/À décider/)
     expect(screen.getByRole('heading', { name: 'Sources et crédits' })).toBeTruthy()
