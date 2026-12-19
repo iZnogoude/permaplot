@@ -55,6 +55,7 @@ describe('climate, weather and heat in English', () => {
     await u.click(screen.getByRole('button', { name: 'Run the analysis' }))
     await within(body).findByRole('table', { name: /Frost dates/ })
     await within(body).findByRole('rowheader', { name: 'Poivron' })
+    await within(body).findByRole('button', { name: 'Use these dates' })
     for (const text of [
       'still frost after 17 April', '30 of 30', '224 days without frost', '−22.8', '+51.6',
       '19 January (16 of 30 years); already reached on 1 January in 14 years', 'On average 5.2 days a year at 30 °C or more',
@@ -109,10 +110,9 @@ describe('climate, weather and heat in English', () => {
     await check()
   })
 
-  it('frost dates form, inside the administration page still in French', async () => {
+  it('frost dates form', async () => {
     const { container } = render(<SectionGel />)
     await screen.findByRole('heading', { name: 'Frost dates' })
-    expect(container.firstChild.lang).toBe('en')
     const choose = (name, value) => fireEvent.change(screen.getByLabelText(name), { target: { value } })
     choose('Last frost, 1 year in 2: day', '15')
     fireEvent.click(screen.getByRole('button', { name: 'Save frost dates' }))

@@ -22,14 +22,16 @@ export async function openPage(name) {
   return { u, body, check }
 }
 
-// Short names of sources are data too
-const sourceNames = new Set(SOURCES.sources.map(s => s.court))
+// Names, titles and addresses of sources are data too
+const sourceNames = SOURCES.sources.flatMap(s => [s.court, s.titre, s.auteur, s.url])
 
 // Accents or common French words in what is read or announced, outside lang="fr"
 const FRENCH = /[àâçéèêëîïôûùœ«»]|\b(le|la|les|un|une|des|du|de|et|est|dans|avec|planche|cuve|niveau|arbre|poules?|semis|aucune?|année|plante|récolte|jours|semaines?)\b/i
 export async function frenchLeft(panel) {
-  // Names of catalogue plants are data: still in French
-  const plants = new Set((await db.plantes.toArray()).filter(p => p.cle).map(p => p.nom))
+  // Names of catalogue plants and chicken breeds are data: still in French
+  const names = [...(await db.plantes.toArray()).filter(p => p.cle), ...await db.races.toArray()]
+    .map(x => x.nom).concat(sourceNames).sort((a, b) => b.length - a.length)
+  const withoutNames = text => names.reduce((rest, name) => rest.replaceAll(name, ''), text)
   const copy = panel.cloneNode(true)
   copy.querySelectorAll('[lang="fr"], datalist').forEach(e => e.remove())
   const texts = [...copy.querySelectorAll('*')].flatMap(e => [
@@ -37,5 +39,5 @@ export async function frenchLeft(panel) {
     ...['aria-label', 'title', 'placeholder'].map(a => e.getAttribute(a) ?? ''),
   ])
   // French names that stay as they are in an English sentence
-  return texts.filter(x => !plants.has(x) && !sourceNames.has(x)).map(x => x.replace(/Québec\.ca|Météo-France/g, '')).filter(x => FRENCH.test(x) || /\b[a-z]+\.[a-z]+[.\w]*[A-Z]\w*/.test(x))
+  return texts.map(x => withoutNames(x).replace(/Québec\.ca|Météo-France/g, '')).filter(x => FRENCH.test(x) || /\b[a-z]+\.[a-z]+[.\w]*[A-Z]\w*/.test(x))
 }

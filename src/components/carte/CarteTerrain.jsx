@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import ExternalLink from '../ExternalLink'
 import { URL_TUILES, ATTRIBUTION, capHautDuPlan, pointADistance, positionDepuisCarte } from '../../carte'
 
 // Vue de départ quand le terrain n'a pas de position : la France métropolitaine.
@@ -17,6 +19,7 @@ const nombre = v => (v === '' || v === null || v === undefined ? NaN : Number(v)
  * le moyen de placer le terrain (la carte se déplace aux flèches et se zoome avec + et -).
  */
 export default function CarteTerrain({ lat, lon, nord, onPosition }) {
+  const { t } = useTranslation()
   const conteneur = useRef(null)
   const carte = useRef(null)
   const repere = useRef(null)
@@ -67,12 +70,10 @@ export default function CarteTerrain({ lat, lon, nord, onPosition }) {
 
   return (
     <figure className="carte-terrain">
-      <div ref={conteneur} className="carte-zone" role="application" aria-label="Carte OpenStreetMap du terrain : cliquer pour placer le terrain" />
+      <div ref={conteneur} className="carte-zone" role="application" aria-label={t('map.label')} />
       <figcaption className="small muted">
-        Trait rouge : direction du haut du plan.{' '}
-        <a href={ATTRIBUTION.url} target="_blank" rel="noopener noreferrer">{ATTRIBUTION.texte}</a>,
-        données sous licence{' '}
-        <a href={ATTRIBUTION.licenceUrl} target="_blank" rel="noopener noreferrer">{ATTRIBUTION.licence}</a>.
+        <Trans i18nKey="map.caption" values={{ name: ATTRIBUTION.texte, licence: ATTRIBUTION.licence }}
+          components={{ site: <ExternalLink href={ATTRIBUTION.url} />, licence: <ExternalLink href={ATTRIBUTION.licenceUrl} /> }} />
       </figcaption>
     </figure>
   )

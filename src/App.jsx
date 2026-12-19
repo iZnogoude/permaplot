@@ -20,8 +20,8 @@ import MeteoPage from './components/meteo/MeteoPage'
 import CreationPage from './components/creation/CreationPage'
 import JardinPage from './components/jardin/JardinPage'
 
-// The other pages are still in French only: they are marked as such for screen readers
-const TRANSLATED_PAGES = ['canvas', 'jardin', 'calendrier', 'recoltes', 'rotation', 'semences', 'creation', 'sol', 'arrosage', 'climat', 'meteo', 'chaleur']
+// The pest and fruit tree pages are still in French only: they are marked as such for screen readers
+const TRANSLATED_PAGES = ['canvas', 'jardin', 'calendrier', 'recoltes', 'rotation', 'semences', 'creation', 'sol', 'arrosage', 'climat', 'meteo', 'chaleur', 'admin', 'apropos']
 
 function AppInner() {
   const { wizardDone, page, setPage } = useApp()

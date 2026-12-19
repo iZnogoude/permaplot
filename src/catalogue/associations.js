@@ -19,11 +19,7 @@ import { labels } from '../i18n/labels.js'
 export const MECANISMES = labels('associations.mechanisms',
   ['piege', 'auxiliaires', 'couvre-sol', 'support', 'azote', 'allelopathie', 'odeur', 'nematodes'])
 
-export const RELATIONS = {
-  favorable: 'Favorable',
-  defavorable: 'Défavorable',
-  'culture-prealable': 'Culture préalable',
-}
+export const RELATIONS = labels('associations.relations', ['favorable', 'defavorable', 'culture-prealable'])
 
 const ORDRE_NIVEAUX = ['prouve', 'reconnu', 'tradition', 'mythe']
 

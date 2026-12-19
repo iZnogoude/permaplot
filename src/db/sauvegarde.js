@@ -6,11 +6,14 @@
 //     exporteLe: <date ISO>, tables: { <table>: [lignes brutes avec leur id] } }
 // `format` décrit l'enveloppe ; `schema` est la version de la base (SCHEMAS de database.js).
 import Dexie from 'dexie'
+import i18n from '../i18n/index.js'
 import { db as dbApp, SCHEMAS, declarerSchema } from './database.js'
 
 // Ancien nom du dépôt, gardé exprès : le changer ferait refuser les sauvegardes existantes.
 export const APPLICATION = 'potager-manager'
 export const FORMAT = 1
+
+const texte = (cle, valeurs) => i18n.t(cle, valeurs)
 
 /** Toutes les tables de la base, dans un objet prêt à sérialiser en JSON. */
 export async function exporterDonnees(base = dbApp) {
@@ -38,11 +41,11 @@ const estObjet = v => v !== null && typeof v === 'object' && !Array.isArray(v)
 const estEntierPositif = v => Number.isInteger(v) && v > 0
 
 /** Lit le texte d'un fichier choisi par l'utilisateur. */
-export function lireFichierSauvegarde(texte) {
+export function lireFichierSauvegarde(contenu) {
   try {
-    return JSON.parse(texte)
+    return JSON.parse(contenu)
   } catch {
-    throw new ErreurSauvegarde("Ce fichier n'est pas un fichier JSON lisible.")
+    throw new ErreurSauvegarde(texte('backup.errors.json'))
   }
 }
 
@@ -62,29 +65,26 @@ export function tablesDuSchema(version, schemas = SCHEMAS) {
 /** Vérifie la structure d'un fichier ; lève une ErreurSauvegarde sinon. */
 export function validerSauvegarde(fichier, schemas = SCHEMAS) {
   if (!estObjet(fichier) || fichier.application !== APPLICATION) {
-    throw new ErreurSauvegarde("Ce fichier n'est pas une sauvegarde de Permaplot.")
+    throw new ErreurSauvegarde(texte('backup.errors.notOurs'))
   }
   const versionSchema = schemas.at(-1).version
-  if (!estEntierPositif(fichier.format)) throw new ErreurSauvegarde('Sauvegarde abîmée : numéro de format invalide.')
-  if (!estEntierPositif(fichier.schema)) throw new ErreurSauvegarde('Sauvegarde abîmée : numéro de schéma invalide.')
+  if (!estEntierPositif(fichier.format)) throw new ErreurSauvegarde(texte('backup.errors.format'))
+  if (!estEntierPositif(fichier.schema)) throw new ErreurSauvegarde(texte('backup.errors.schema'))
   if (fichier.format > FORMAT || fichier.schema > versionSchema) {
-    throw new ErreurSauvegarde(
-      'Cette sauvegarde a été créée par une version plus récente de Permaplot. '
-      + "Mettez l'application à jour pour l'importer.",
-    )
+    throw new ErreurSauvegarde(texte('backup.errors.newer'))
   }
-  if (!estObjet(fichier.tables)) throw new ErreurSauvegarde('Sauvegarde abîmée : liste des tables absente.')
+  if (!estObjet(fichier.tables)) throw new ErreurSauvegarde(texte('backup.errors.noTables'))
   const connues = tablesDuSchema(fichier.schema, schemas)
   for (const [nom, lignes] of Object.entries(fichier.tables)) {
-    if (!connues.has(nom)) throw new ErreurSauvegarde(`Sauvegarde abîmée : table inconnue « ${nom} ».`)
-    if (!Array.isArray(lignes)) throw new ErreurSauvegarde(`Sauvegarde abîmée : table « ${nom} » mal formée.`)
+    if (!connues.has(nom)) throw new ErreurSauvegarde(texte('backup.errors.unknownTable', { table: nom }))
+    if (!Array.isArray(lignes)) throw new ErreurSauvegarde(texte('backup.errors.table', { table: nom }))
     const ids = new Set()
     lignes.forEach((ligne, i) => {
-      if (!estObjet(ligne)) throw new ErreurSauvegarde(`Sauvegarde abîmée : table « ${nom} » : ligne ${i + 1} mal formée.`)
+      if (!estObjet(ligne)) throw new ErreurSauvegarde(texte('backup.errors.row', { table: nom, row: i + 1 }))
       if (!estEntierPositif(ligne.id)) {
-        throw new ErreurSauvegarde(`Sauvegarde abîmée : table « ${nom} » : ligne ${i + 1} sans identifiant valide.`)
+        throw new ErreurSauvegarde(texte('backup.errors.rowId', { table: nom, row: i + 1 }))
       }
-      if (ids.has(ligne.id)) throw new ErreurSauvegarde(`Sauvegarde abîmée : table « ${nom} » : identifiant ${ligne.id} en double.`)
+      if (ids.has(ligne.id)) throw new ErreurSauvegarde(texte('backup.errors.duplicate', { table: nom, id: ligne.id }))
       ids.add(ligne.id)
     })
   }
@@ -235,7 +235,7 @@ const MODES = ['remplacer', 'fusionner']
  * Renvoie le bilan { ajoutes: {table: n}, ignores: {table: n} }.
  */
 export async function importerDonnees(fichier, mode, base = dbApp, schemas = SCHEMAS) {
-  if (!MODES.includes(mode)) throw new ErreurSauvegarde(`Mode d'import inconnu : ${mode}.`)
+  if (!MODES.includes(mode)) throw new ErreurSauvegarde(texte('backup.errors.mode', { mode }))
   validerSauvegarde(fichier, schemas)
   const donnees = await migrerSauvegarde(fichier, schemas)
   await base.open()
@@ -251,28 +251,16 @@ export function nomFichierSauvegarde(date = new Date()) {
   return `potager-manager-sauvegarde-${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}.json`
 }
 
-const LIBELLES = [
-  ['niveaux', 'niveau', 'niveaux'],
-  ['planches', 'planche', 'planches'],
-  ['cuves', 'cuve', 'cuves'],
-  ['arbres', 'arbre', 'arbres'],
-  ['secteurs', 'secteur', 'secteurs'],
-  ['sol', 'diagnostic du sol', 'diagnostics du sol'],
-  ['poulailler', 'poulailler', 'poulaillers'],
-  ['materielArrosage', "matériel d'arrosage", "matériels d'arrosage"],
-  ['plantes', 'plante', 'plantes'],
-  ['races', 'race de poule', 'races de poules'],
-  ['associations', 'association', 'associations'],
-  ['cultures', 'culture', 'cultures'],
-  ['journal', 'entrée de journal', 'entrées de journal'],
-  ['semences', 'lot de semences', 'lots de semences'],
+const TABLES_RESUMEES = [
+  'niveaux', 'planches', 'cuves', 'arbres', 'secteurs', 'sol', 'poulailler', 'materielArrosage',
+  'plantes', 'races', 'associations', 'cultures', 'journal', 'semences',
 ]
 
 /** Résumé lisible du contenu d'un fichier (« 2 niveaux, 5 planches… »). */
 export function resumeSauvegarde(fichier) {
-  const parties = LIBELLES
-    .map(([table, un, plusieurs]) => [fichier.tables?.[table]?.length ?? 0, un, plusieurs])
-    .filter(([n]) => n > 0)
-    .map(([n, un, plusieurs]) => `${n} ${n > 1 ? plusieurs : un}`)
-  return parties.length ? parties.join(', ') : 'aucune donnée de jardin'
+  const parties = TABLES_RESUMEES
+    .map(table => [table, fichier.tables?.[table]?.length ?? 0])
+    .filter(([, n]) => n > 0)
+    .map(([table, n]) => texte(`backup.contents.${table}`, { count: n }))
+  return parties.length ? parties.join(', ') : texte('backup.empty')
 }

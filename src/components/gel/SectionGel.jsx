@@ -78,13 +78,12 @@ function Formulaire({ gel }) {
 }
 
 export default function SectionGel() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   // `false` : lecture en cours (différent de « rien d'enregistré »)
   const gel = useLiveQuery(lireGelEnregistre, [], false)
   if (gel === false) return null
   return (
-    // Language set here: the administration page around it is still in French
-    <section className="section-gel" lang={i18n.language} aria-labelledby="titre-gel">
+    <section className="section-gel" aria-labelledby="titre-gel">
       <h3 id="titre-gel">{t('frost.title')}</h3>
       <Formulaire gel={gel} />
     </section>

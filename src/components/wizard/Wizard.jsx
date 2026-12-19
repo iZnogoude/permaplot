@@ -501,8 +501,7 @@ export default function Wizard() {
       <div className="wizard-overlay">
         <main className="wizard-container wizard-apropos">
           <button type="button" className="btn-primary small" onClick={() => setAPropos(false)}>{t('wizard.backToWizard')}</button>
-          {/* not translated yet */}
-          <div lang="fr"><AProposPage /></div>
+          <AProposPage />
         </main>
       </div>
     )

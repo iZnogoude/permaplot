@@ -68,8 +68,8 @@ app so that it works offline.
 - `npm test` fails if a key, a placeholder or a plural form is missing.
 - What the gardener types (names of beds, levels…) is never translated.
 
-Most screens are still in French only, and so are the plant, pest and companion planting
-sheets. `App.jsx` marks these screens with `lang="fr"` for screen readers until they are done.
+The pest and fruit tree pages are still in French only, and so are the plant, pest and companion
+planting sheets. They are marked with `lang="fr"` for screen readers until they are done.
 
 ## Set up the project
 

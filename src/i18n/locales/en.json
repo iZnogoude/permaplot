@@ -21,7 +21,10 @@
     "yes": "Yes",
     "no": "No",
     "removedPlant": "Removed plant",
-    "credit": "<site>{{name}}</site>, licence: <licence>{{licence}}</licence>."
+    "credit": "<site>{{name}}</site>, licence: <licence>{{licence}}</licence>.",
+    "add": "Add",
+    "actions": "Actions",
+    "newTab": "(opens in a new tab)"
   },
   "input": {
     "number": "{{label}}: enter a number between {{min}} and {{max}}{{unit}}.",
@@ -238,7 +241,7 @@
       "date": "Date",
       "time": "Time",
       "now": "Now",
-      "noPosition": "Enter the plot location (Administration › Terrain) to calculate shadows.",
+      "noPosition": "Enter the plot location (Administration › Plot) to calculate shadows.",
       "night": "The sun is down at this time: no shadows.",
       "sun": "Sun {{height}}° above the horizon, {{direction}} (azimuth {{azimuth}}°).",
       "note": "Assumes flat ground and the same foliage all year; time of this device. Sun position: NOAA equations."
@@ -506,7 +509,25 @@
       "allelopathie": "allelopathy",
       "odeur": "scent",
       "nematodes": "effect on soil nematodes"
-    }
+    },
+    "title": "Companion planting",
+    "intro": "Good and bad neighbours, companion and repellent plants, with their level of evidence and their source. Studies come first. Most of the \"good and bad neighbours\" charts in circulation (including Gertrud Franck's, 1980) are tradition: gardeners' observations, not proven by trials.",
+    "filter": "Filter by plant",
+    "all": "All plants",
+    "none": "No companion planting data for this plant.",
+    "with": "with",
+    "deletedPlant": "deleted plant",
+    "finding": "What the source shows: <text>{{text}}</text>",
+    "myth": "Myth: <text>{{text}}</text>",
+    "relations": {
+      "favorable": "Good",
+      "defavorable": "Bad",
+      "culture-prealable": "Grow beforehand"
+    },
+    "count_one": "{{count}} combination",
+    "count_other": "{{count}} combinations",
+    "countFor_one": "{{count}} combination for {{plant}}",
+    "countFor_other": "{{count}} combinations for {{plant}}"
   },
   "rotation": {
     "tooSoon": "<strong>Back too soon</strong>: {{what}} already in this bed in {{year}} ({{plants}}).",
@@ -533,7 +554,7 @@
     "firstYear": "Year 1 of the plan",
     "cycle": "Cycle",
     "years": "{{years}} years",
-    "alertCycle": "The rotation warning on beds uses a {{years}}-year cycle (Administration › Terrain).",
+    "alertCycle": "The rotation warning on beds uses a {{years}}-year cycle (Administration › Plot).",
     "gaps": "Differences from what is grown",
     "gapsHint": "Based on the crops and journal of each bed, from year 1 to {{year}}. Plants outside the rotation do not count.",
     "notStarted": "The plan starts in {{year}}: nothing to compare yet.",
@@ -1284,7 +1305,7 @@
     "show": "Show restrictions in {{town}}",
     "loading": "Request in progress…",
     "sendPosition": "Send the plot location to VigiEau (accurate to about 100 m)",
-    "noPosition": "Enter the plot location (Administration › Terrain) to identify the right zone.",
+    "noPosition": "Enter the plot location (Administration › Plot) to identify the right zone.",
     "rainwater": "The app does not say whether your stored rainwater is affected: it depends on each order, so read it.",
     "attribution": "<site>Water restrictions: VigiEau, French Ministry for the Ecological Transition</site>, licence: <licence>{{licence}}</licence>.",
     "errors": {
@@ -1333,7 +1354,7 @@
     "none": "No analysis saved.",
     "seasons": "{{start}} to {{end}} ({{seasons}} seasons, July to June)",
     "sent": {
-      "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Terrain to run the analysis.",
+      "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Plot to run the analysis.",
       "noDepartment": "Choose the department in which to look for the station.",
       "titleFiles": "<strong>What is sent over the network when you run the analysis</strong> (the file list, then the files of the department):",
       "title": "<strong>What is sent over the network when you run the analysis</strong> (a single request):",
@@ -1352,7 +1373,7 @@
       "meteo-france": "Indicators calculated by Permaplot from daily temperatures and rain."
     },
     "altitude": {
-      "unknown": "plot altitude not set (Administration › Terrain)",
+      "unknown": "plot altitude not set (Administration › Plot)",
       "same": "same altitude as the plot",
       "higher": "{{metres}} m higher than the plot",
       "lower": "{{metres}} m lower than the plot"
@@ -1418,7 +1439,7 @@
       "already_other": "already reached on 1 January in {{count}} years",
       "never_one": "not reached by 30 June in {{count}} year",
       "never_other": "not reached by 30 June in {{count}} years",
-      "note": "Soil from 0 to 7 cm deep, daily average, from the reanalysis: first day after 1 January when the average of the last 7 days reaches the temperature, averaged over the years. Germination temperatures come from each plant sheet (Administration › Plantes). A thermometer in your own bed is still the best judge."
+      "note": "Soil from 0 to 7 cm deep, daily average, from the reanalysis: first day after 1 January when the average of the last 7 days reaches the temperature, averaged over the years. Germination temperatures come from each plant sheet (Administration › Plants). A thermometer in your own bed is still the best judge."
     },
     "hot": {
       "unknown": "Hot days: cannot be calculated (maximum temperatures are incomplete).",
@@ -1490,7 +1511,7 @@
     "offByDefault": "Off by default. The app is complete without them.",
     "sentTitle": "<strong>What is sent over the network</strong>, each time this page is opened while the box is ticked:",
     "sentPosition": "Location: latitude {{lat}}, longitude {{lon}}, rounded to 0.1° (about 10 km)",
-    "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Terrain.",
+    "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Plot.",
     "refresh": "Refresh",
     "refreshing": "Refreshing…",
     "unavailable": "Forecast not available: {{reason}}",
@@ -1605,5 +1626,357 @@
       "No first-rank French source found; the sources are British and American.",
       "Official heatwave threshold of your French department (Météo-France): will come with the weather forecast."
     ]
+  },
+  "admin": {
+    "tabs": {
+      "terrain": "Plot",
+      "niveaux": "Levels",
+      "cuves": "Tanks",
+      "poulailler": "Chicken coop",
+      "plantes": "Plants",
+      "associations": "Companions",
+      "races": "Breeds",
+      "sauvegarde": "Backup"
+    },
+    "plot": {
+      "title": "Plot settings",
+      "name": "Garden name",
+      "nameMissing": "Garden name: enter a name.",
+      "location": "Location",
+      "map": "Map (optional)",
+      "showMap": "Show the OpenStreetMap map to place the plot (downloads its tiles from an online server)",
+      "mapSent": "While the map is shown, your browser downloads its tiles from <host>{{host}}</host> (OpenStreetMap): this reveals the area you are looking at, your IP address and the name of your browser.",
+      "mapNotSent": "The garden name, the plan and the crops are not sent. Untick to close the map; the rest of the app works without it and without a network connection.",
+      "mapLoading": "Loading the map…",
+      "mapHint": "Click the map or drag the marker to fill in latitude and longitude, then save. The top of the plan currently faces bearing {{bearing}}°; set the north angle below to line it up with your plot.",
+      "orientation": "Orientation",
+      "north": "North angle (°)",
+      "saved": "Saved",
+      "runSetup": "Run the setup again"
+    },
+    "levels": {
+      "altitude": "Altitude (cm)",
+      "nameOf": "Name of level {{name}}",
+      "altitudeOf": "Altitude (cm) of level {{name}}",
+      "remove": "Delete level {{name}}"
+    },
+    "tanks": {
+      "stand": "Stand (cm)",
+      "bottom": "Bottom (cm)",
+      "nameOf": "Name of tank {{name}}",
+      "capacityOf": "Capacity (L) of tank {{name}}",
+      "levelOf": "Level of tank {{name}}",
+      "standHeightOf": "Stand height (cm) of tank {{name}}",
+      "heightOf": "Height (cm) of tank {{name}}",
+      "bottomHint": "Altitude of the bottom of the tank: level + stand",
+      "noLevel": "no level assigned",
+      "remove": "Delete tank {{name}}"
+    },
+    "coop": {
+      "none": "No chicken coop set up. Run the setup again to add one.",
+      "eggs": "Estimated total laying: <strong>~{{eggs}} eggs/day</strong>",
+      "places": "{{taken}}/{{capacity}} places",
+      "occupants": "Hens",
+      "add": "Add a hen",
+      "name": "Name (optional)",
+      "breed": "Breed",
+      "laying": "Eggs/day",
+      "nameOf": "Name of hen {{number}}",
+      "example": "E.g. Kiki",
+      "breedOf": "Breed of hen {{number}}",
+      "remove": "Remove hen {{name}}"
+    },
+    "breeds": {
+      "title": "Chicken breeds",
+      "new": "New breed",
+      "laying": "Eggs/day",
+      "hardiness": "Hardiness",
+      "suitedTo": "Suited to",
+      "nameOf": "Name of breed {{name}}",
+      "layingOf": "Eggs per day of breed {{name}}",
+      "hardinessOf": "Hardiness of breed {{name}}",
+      "suitedToOf": "What breed {{name}} is suited to",
+      "remove": "Delete breed {{name}}"
+    },
+    "neighbours": {
+      "title": "Neighbouring beds",
+      "intro": "Two beds are neighbours when their edges, on the plan, are no further apart than this distance. Companion planting warnings then take them into account. Set it to suit your garden: it is not a proven distance at which plants affect each other.",
+      "distance": "Neighbour distance (cm)",
+      "saved": "Distance saved.",
+      "save": "Save the distance"
+    },
+    "rotation": {
+      "title": "Crop rotation",
+      "intro": "A vegetable family should not come back to the same bed before the end of the cycle. The {{source}} suggests cycles of 3 or 4 years.",
+      "cycle": "Rotation cycle"
+    }
+  },
+  "plants": {
+    "fields": {
+      "nomScientifique": "Scientific name",
+      "famille": "Botanical family",
+      "groupeRotation": "Rotation group",
+      "frileuse": "Frost-tender",
+      "rusticite": "Hardiness",
+      "germination": "Germination (soil temperature)",
+      "semisAbri": "Sowing under cover",
+      "miseEnPlace": "Sowing or planting outdoors",
+      "espacementCm": "Spacing",
+      "profondeurCm": "Sowing depth",
+      "leveeJours": "Emergence",
+      "recolteJours": "Time to harvest",
+      "kc": "Crop coefficients (Kc)"
+    },
+    "values": {
+      "atLeast": "at least {{value}}",
+      "or": "; or ",
+      "beforePlantingOut": "{{duration}} before planting out",
+      "soilAt": "when the soil reaches {{temperature}} °C",
+      "sol-degele": "as soon as the soil has thawed",
+      "min": "min. {{value}} °C",
+      "max": "max. {{value}} °C",
+      "optimum": "optimum {{value}}",
+      "range": "(range {{range}})",
+      "kcStart": "initial {{value}}",
+      "kcMid": "mid-season {{value}}",
+      "kcEnd": "end {{value}}",
+      "since": {
+        "semis": "{{duration}} after sowing",
+        "repiquage": "{{duration}} after planting out",
+        "plantation": "{{duration}} after planting"
+      },
+      "tender": "yes, frost-tender",
+      "notTender": "no"
+    },
+    "frost": {
+      "after": "after the last frost",
+      "orMore": "{{weeks}} or more after the last frost",
+      "onDate": "on the last frost date",
+      "before": "{{weeks}} before the last frost",
+      "afterBy": "{{weeks}} after the last frost",
+      "across": "from {{before}} before to {{after}} after the last frost"
+    },
+    "weeks_one": "{{number}} week",
+    "weeks_other": "{{number}} weeks",
+    "hardiness": {
+      "rustique": "hardy",
+      "semi-rustique": "semi-hardy",
+      "frileuse": "tender",
+      "tres-frileuse": "very tender"
+    },
+    "yours": "Your entry",
+    "origin": {
+      "catalogue": "Catalogue",
+      "corrected": "Catalogue, corrected",
+      "yours": "Your plant"
+    },
+    "removed": "{{origin}} · removed",
+    "notApplicable": "Not applicable (not planted out)",
+    "notInSources": "Not provided (missing from the sources read)",
+    "oldData": "Old data",
+    "backToList": "Back to the list",
+    "columns": {
+      "field": "Information",
+      "value": "Value",
+      "source": "Source",
+      "evidence": "Level of evidence",
+      "family": "Family",
+      "origin": "Origin"
+    },
+    "notes": "Notes: {{notes}}",
+    "oldTitle": "Old data (no source)",
+    "oldHint": "Values from an earlier version of the app, with no source. Kept as they were.",
+    "oldValue": "<field>{{field}}</field>: {{value}}",
+    "correct": "Correct the sheet",
+    "restore": "Restore the catalogue sheet",
+    "putBack": "Put back in the catalogue",
+    "remove": "Remove from the catalogue",
+    "delete": "Delete the plant",
+    "inJournal": "This plant appears in the journal of a bed: remove it from the list instead.",
+    "inCrops": "This plant is grown in a bed: remove those crops first.",
+    "confirmation": "Confirmation",
+    "removeHint": "The plant will no longer appear in lists. You can put it back from \"Show removed plants\".",
+    "deleteHint": "The plant will be permanently deleted from this browser.",
+    "confirmRemove": "Confirm removal",
+    "confirmDelete": "Confirm deletion",
+    "title": "Plants",
+    "add": "Add a plant",
+    "intro": "Each value in the catalogue has its source and level of evidence (see \"Sources and credits\" on the About page). Open a sheet to read or correct it.",
+    "search": "Search for a plant",
+    "showRemoved": "Show removed plants",
+    "open": "Open the sheet for {{name}}",
+    "noMatch": "No plant matches.",
+    "form": {
+      "editTitle": "Correct the sheet \"{{name}}\"",
+      "newTitle": "New plant",
+      "hint": "Each value you change will be marked \"your entry, no source\"; the others keep their source. You can restore the catalogue sheet at any time.",
+      "germinationMin": "Germination: minimum temperature (°C)",
+      "germinationBest": "Germination: optimum temperature (°C)",
+      "semisAbri": {
+        "name": "Sowing under cover",
+        "min": "Sowing under cover, minimum number of weeks",
+        "max": "Sowing under cover, maximum number of weeks"
+      },
+      "espacementCm": {
+        "name": "Spacing",
+        "min": "Minimum spacing (cm)",
+        "max": "Maximum spacing (cm)"
+      },
+      "profondeurCm": {
+        "name": "Depth",
+        "min": "Minimum depth (cm)",
+        "max": "Maximum depth (cm)"
+      },
+      "leveeJours": {
+        "name": "Emergence",
+        "min": "Minimum emergence time (days)",
+        "max": "Maximum emergence time (days)"
+      },
+      "recolteJours": {
+        "name": "Harvest",
+        "min": "Minimum time to harvest (days)",
+        "max": "Maximum time to harvest (days)"
+      },
+      "outdoors": "Sowing or planting outdoors, from the last frost (weeks: negative = before, positive = after)",
+      "method": "Method {{number}}",
+      "timing": "Timing {{number}}",
+      "timings": {
+        "semaines": "Weeks / last frost",
+        "sol": "Soil temperature",
+        "sol-degele": "Soil thawed"
+      },
+      "start": "Start {{number}} (weeks)",
+      "end": "End {{number}} (empty = or more)",
+      "soilMin": "Minimum soil {{number}} (°C)",
+      "removeMethod": "Remove method {{number}}",
+      "addMethod": "Add a method",
+      "since": "Harvest counted from",
+      "sinceOptions": {
+        "semis": "sowing",
+        "repiquage": "planting out",
+        "plantation": "planting"
+      },
+      "kcStart": "Initial Kc",
+      "kcMid": "Mid-season Kc",
+      "kcEnd": "End Kc",
+      "kcEndMin": "Minimum end Kc",
+      "kcEndMax": "Maximum end Kc",
+      "notes": "Notes",
+      "errors": {
+        "name": "Name: enter the plant name.",
+        "order": "{{label}}: the minimum must be less than or equal to the maximum.",
+        "germination": "Germination: enter at least the minimum temperature.",
+        "weeks": "Method {{number}}: enter the number of weeks.",
+        "startEnd": "Method {{number}}: the start must come before the end."
+      }
+    }
+  },
+  "backup": {
+    "title": "Backup",
+    "intro": "Your data stays in this browser. Clearing it, or switching to another browser or device, makes it disappear: export it to a file regularly.",
+    "export": "Export",
+    "download": "Download a backup",
+    "import": "Import",
+    "choose": "Choose a file…",
+    "file": "Backup file",
+    "exportedOn": "— exported on {{date}}",
+    "question": "What should be done with this file?",
+    "merge": "<strong>Merge</strong>: add its contents to my garden. My settings and my chicken coop are kept; a plant or breed that is already there (same name) is not copied again. Merging the same file twice creates duplicates.",
+    "replace": "<strong>Replace</strong>: erase all my data and put the data from the file in its place.",
+    "mergeButton": "Merge with my garden",
+    "replaceButton": "Replace my data…",
+    "warning": "All the data currently in this browser will be erased and replaced with the data from the file. This cannot be undone.",
+    "downloadFirst": "Download my current data first",
+    "confirm": "Yes, replace my data",
+    "merged": "Merge complete: {{added}}.",
+    "mergedSkipped": "Merge complete: {{added}}, {{skipped}}.",
+    "empty": "no garden data",
+    "errors": {
+      "export": "Could not export: {{reason}}",
+      "read": "Could not read the file: {{reason}}",
+      "import": "Could not import, your data has not been changed: {{reason}}",
+      "json": "This file is not a readable JSON file.",
+      "notOurs": "This file is not a Permaplot backup.",
+      "format": "Damaged backup: invalid format number.",
+      "schema": "Damaged backup: invalid schema number.",
+      "newer": "This backup was created by a newer version of Permaplot. Update the app to import it.",
+      "noTables": "Damaged backup: the list of tables is missing.",
+      "unknownTable": "Damaged backup: unknown table \"{{table}}\".",
+      "table": "Damaged backup: table \"{{table}}\" is malformed.",
+      "row": "Damaged backup: table \"{{table}}\": row {{row}} is malformed.",
+      "rowId": "Damaged backup: table \"{{table}}\": row {{row}} has no valid identifier.",
+      "duplicate": "Damaged backup: table \"{{table}}\": duplicate identifier {{id}}.",
+      "mode": "Unknown import mode: {{mode}}."
+    },
+    "replaced_one": "Data replaced: {{count}} row imported.",
+    "replaced_other": "Data replaced: {{count}} rows imported.",
+    "added_one": "{{count}} item added",
+    "added_other": "{{count}} items added",
+    "skipped_one": "{{count}} skipped (already there or with no valid link)",
+    "skipped_other": "{{count}} skipped (already there or with no valid link)",
+    "contents": {
+      "niveaux_one": "{{count}} level",
+      "niveaux_other": "{{count}} levels",
+      "planches_one": "{{count}} bed",
+      "planches_other": "{{count}} beds",
+      "cuves_one": "{{count}} tank",
+      "cuves_other": "{{count}} tanks",
+      "arbres_one": "{{count}} tree",
+      "arbres_other": "{{count}} trees",
+      "secteurs_one": "{{count}} sector",
+      "secteurs_other": "{{count}} sectors",
+      "sol_one": "{{count}} soil test",
+      "sol_other": "{{count}} soil tests",
+      "poulailler_one": "{{count}} chicken coop",
+      "poulailler_other": "{{count}} chicken coops",
+      "materielArrosage_one": "{{count}} piece of watering equipment",
+      "materielArrosage_other": "{{count}} pieces of watering equipment",
+      "plantes_one": "{{count}} plant",
+      "plantes_other": "{{count}} plants",
+      "races_one": "{{count}} chicken breed",
+      "races_other": "{{count}} chicken breeds",
+      "associations_one": "{{count}} plant combination",
+      "associations_other": "{{count}} plant combinations",
+      "cultures_one": "{{count}} crop",
+      "cultures_other": "{{count}} crops",
+      "journal_one": "{{count}} journal entry",
+      "journal_other": "{{count}} journal entries",
+      "semences_one": "{{count}} seed lot",
+      "semences_other": "{{count}} seed lots"
+    }
+  },
+  "about": {
+    "title": "About",
+    "licence": "Free software under the GNU AGPL-3.0 licence: you can use, study, change and share it. Any modified version, even one hosted online, must publish its code. It comes with no warranty.",
+    "code": "Source code:",
+    "fullLicence": "Full text of the AGPL-3.0 licence",
+    "libraries": "Bundled libraries and fonts",
+    "dataLicence": "Licence of the gardening data",
+    "dataLicencePending": "To be decided: the licence of the catalogue, companion planting data and sheets has not been settled yet.",
+    "sources": "Sources and credits",
+    "sourcesIntro": "Each piece of gardening data in the app has its source and a level of evidence. A value missing from the sources is never guessed: the sheet shows \"not provided\". To correct some data, open an issue or a pull request on the project repository (files <plants>src/data/plantes.json</plants> and <sources>src/data/sources.json</sources>).",
+    "evidence": "Levels of evidence",
+    "gardeningSources": "Sources of the gardening data",
+    "usedFor": "Used for: <text>{{text}}</text>",
+    "rights": "Rights: <text>{{text}}</text>",
+    "readOn": "— read on {{date}}",
+    "online": "Online data (optional features)",
+    "onlineIntro": "These services are only contacted if you turn on the matching feature. Their data requires a credit, also shown next to the results.",
+    "licenceOf": "— licence:",
+    "services": {
+      "carte-osm": "Map (OpenStreetMap)",
+      "climat-open-meteo": "Local climate (Open-Meteo, past weather)",
+      "meteo-open-meteo": "Weather forecast (Open-Meteo)",
+      "climat-meteo-france": "Local climate (Météo-France station)",
+      "projections-climadiag": "Projections of very hot days (Climadiag)",
+      "restrictions-eau": "Water restrictions (VigiEau)"
+    },
+    "refused_one": "{{count}} catalogue sheet rejected on loading (value with no source):",
+    "refused_other": "{{count}} catalogue sheets rejected on loading (value with no source):",
+    "waterCredit": "Water restrictions: VigiEau, French Ministry for the Ecological Transition"
+  },
+  "map": {
+    "label": "OpenStreetMap map of the plot: click to place the plot",
+    "caption": "Red line: direction of the top of the plan. <site>{{name}}</site>, data licensed under <licence>{{licence}}</licence>."
   }
 }

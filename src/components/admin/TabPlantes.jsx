@@ -1,41 +1,50 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { Trans, useTranslation } from 'react-i18next'
 import { Plus, ArrowLeft, Pencil, RotateCcw, Trash2, Undo2, X } from 'lucide-react'
 import { db } from '../../db/database'
 import {
-  CHAMPS_SOURCES, corrigerPlante, retablirPlante, sourceDe, niveauDe, NIVEAU_NON_SOURCE, NIVEAUX,
+  CHAMPS_SOURCES, SOURCE_JARDINIER, corrigerPlante, retablirPlante, sourceDe, niveauDe, NIVEAU_NON_SOURCE, NIVEAUX,
 } from '../../catalogue/catalogue'
 import {
   plage, miseEnPlace, germination, kc, recolte, valeurSimple,
   GROUPES_ROTATION, RUSTICITES, MODES,
 } from '../../catalogue/format'
+import i18n from '../../i18n'
+import { compareText, formatTyped } from '../../i18n/format'
 import { BORNES, lireNombre } from '../../saisie'
 import RappelGel from '../gel/RappelGel'
 import SantePlante from '../sante/FichesSante'
 
 // ─── Onglet Plantes : catalogue sourcé et plantes du jardinier (CDC F1.2, #9) ──
 
+const t = (cle, valeurs) => i18n.t(cle, valeurs)
+
+// Champs d'une fiche (libellés : `plants.fields` des locales) et leur mise en forme
 const LIGNES = [
-  ['nomScientifique', 'Nom scientifique', v => <em>{v.valeur}</em>],
-  ['famille', 'Famille botanique', v => v.valeur],
-  ['groupeRotation', 'Groupe de rotation', v => valeurSimple('groupeRotation', v.valeur)],
-  ['frileuse', 'Craint le gel', v => valeurSimple('frileuse', v.valeur)],
-  ['rusticite', 'Rusticité', v => valeurSimple('rusticite', v.valeur)],
-  ['germination', 'Germination (température du sol)', germination],
-  ['semisAbri', 'Semis sous abri', v => `${plage(v.semaines, 'semaines')} avant la mise en place`],
-  ['miseEnPlace', 'Mise en place', v => v.options.map(miseEnPlace).join(' ; ou ')],
-  ['espacementCm', 'Espacement', v => plage(v, 'cm')],
-  ['profondeurCm', 'Profondeur de semis', v => plage(v, 'cm')],
-  ['leveeJours', 'Levée', v => plage(v, 'jours')],
-  ['recolteJours', 'Durée jusqu\'à la récolte', recolte],
-  ['kc', 'Coefficients culturaux (Kc)', kc],
+  ['nomScientifique', v => <em>{v.valeur}</em>],
+  ['famille', v => (v.source === SOURCE_JARDINIER ? v.valeur : <span lang="fr">{v.valeur}</span>)],
+  ['groupeRotation', v => valeurSimple('groupeRotation', v.valeur)],
+  ['frileuse', v => valeurSimple('frileuse', v.valeur)],
+  ['rusticite', v => valeurSimple('rusticite', v.valeur)],
+  ['germination', germination],
+  ['semisAbri', v => t('plants.values.beforePlantingOut', { duration: plage(v.semaines, t('units.semaines')) })],
+  ['miseEnPlace', v => v.options.map(miseEnPlace).join(t('plants.values.or'))],
+  ['espacementCm', v => plage(v, 'cm')],
+  ['profondeurCm', v => plage(v, 'cm')],
+  ['leveeJours', v => plage(v, t('units.jours'))],
+  ['recolteJours', recolte],
+  ['kc', kc],
 ]
 
 const CHAMPS_CONNUS = new Set(['id', 'cle', 'nom', 'origine', 'modifie', 'retiree', 'notes', ...CHAMPS_SOURCES])
-const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr')
+const parNom = (a, b) => compareText(a.nom, b.nom)
 const famille = p => (typeof p.famille === 'object' ? p.famille?.valeur : p.famille) || '—'
 const frileuse = p => (typeof p.frileuse === 'object' && p.frileuse ? valeurSimple('frileuse', p.frileuse.valeur) : '—')
-const origine = p => (p.origine === 'catalogue' ? (p.modifie ? 'Catalogue, corrigée' : 'Catalogue') : 'Votre plante')
+function origine(p) {
+  const origin = t(p.origine !== 'catalogue' ? 'plants.origin.yours' : p.modifie ? 'plants.origin.corrected' : 'plants.origin.catalogue')
+  return p.retiree ? t('plants.removed', { origin }) : origin
+}
 
 function Niveau({ niveau }) {
   if (!niveau) return null
@@ -43,28 +52,29 @@ function Niveau({ niveau }) {
   return <span className={`niveau-badge niveau-${classe}`} title={niveau.sens}>{niveau.libelle}</span>
 }
 
-function LigneFiche({ plante, champ, libelle, rendu }) {
+function LigneFiche({ plante, champ, rendu }) {
   const v = plante[champ]
   let valeur, source = null, niveau = null
   const options = typeof plante.miseEnPlace === 'object' ? plante.miseEnPlace?.options : null
   if ((v === undefined || v === null) && champ === 'semisAbri' && options?.length && !options.some(o => o.mode === 'repiquage')) {
-    valeur = <span className="muted">Sans objet (pas de repiquage)</span>
+    valeur = <span className="muted">{t('plants.notApplicable')}</span>
   } else if (v === undefined || v === null) {
-    valeur = <span className="muted">Non renseigné{plante.origine === 'catalogue' ? ' (absent des sources lues)' : ''}</span>
+    valeur = <span className="muted">{t(plante.origine === 'catalogue' ? 'plants.notInSources' : 'common.notProvided')}</span>
   } else if (typeof v !== 'object' || !v.source) {
-    const unite = typeof v === 'number' ? (champ.endsWith('Cm') ? ' cm' : champ.endsWith('Jours') ? ' jours' : '') : ''
-    valeur = `${String(v.valeur ?? v).replace('.', ',')}${unite}`
-    source = 'Ancienne donnée'
+    const unite = typeof v === 'number' ? (champ.endsWith('Cm') ? ' cm' : champ.endsWith('Jours') ? ` ${t('units.jours')}` : '') : ''
+    const brute = v.valeur ?? v
+    valeur = `${typeof brute === 'number' ? formatTyped(brute) : String(brute)}${unite}`
+    source = t('plants.oldData')
     niveau = NIVEAU_NON_SOURCE
   } else {
-    valeur = <>{rendu(v)}{v.note && <span className="muted small"> — {v.note}</span>}</>
+    valeur = <>{rendu(v)}{v.note && <span className="muted small"> — <span lang="fr">{v.note}</span></span>}</>
     const s = sourceDe(v.source)
     source = s ? <span title={s.auteur ? `${s.titre} — ${s.auteur}` : s.titre}>{s.court ?? s.titre}</span> : v.source
     niveau = niveauDe(v.source)
   }
   return (
     <tr>
-      <th scope="row">{libelle}</th>
+      <th scope="row">{t(`plants.fields.${champ}`)}</th>
       <td>{valeur}</td>
       <td className="muted">{source}</td>
       <td><Niveau niveau={niveau} /></td>
@@ -73,6 +83,7 @@ function LigneFiche({ plante, champ, libelle, rendu }) {
 }
 
 function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
+  const { t } = useTranslation()
   const [confirmer, setConfirmer] = useState(null) // 'retrait' | 'suppression'
   const [refus, setRefus] = useState('')
   const anciennes = Object.entries(plante).filter(([k, v]) => !CHAMPS_CONNUS.has(k) && v !== null && v !== undefined)
@@ -85,13 +96,13 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
   async function supprimer() {
     // Une plante notée au journal ne se supprime pas : le bilan des récoltes perdrait son nom
     if (await db.journal.where('planteId').equals(plante.id).count()) {
-      setRefus('Cette plante figure dans le journal d\'une planche : retirez-la plutôt de la liste.')
+      setRefus(t('plants.inJournal'))
       setConfirmer(null)
       return
     }
     // Une plante cultivée ne se supprime pas : ses cultures perdraient leur nom
     if (await db.cultures.where('planteId').equals(plante.id).count()) {
-      setRefus('Cette plante est cultivée dans une planche : retirez d\'abord ces cultures.')
+      setRefus(t('plants.inCrops'))
       setConfirmer(null)
       return
     }
@@ -102,62 +113,63 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
   return (
     <div className="admin-tab-content">
       <div className="admin-actions">
-        <button className="btn-ghost" onClick={onRetour}><ArrowLeft size={14} aria-hidden="true"/> Retour à la liste</button>
+        <button className="btn-ghost" onClick={onRetour}><ArrowLeft size={14} aria-hidden="true"/> {t('plants.backToList')}</button>
       </div>
       <div className="admin-section-header">
         <h3 className="fiche-titre">{plante.nom}</h3>
-        <span className="info-badge">{origine(plante)}{plante.retiree ? ' · retirée' : ''}</span>
+        <span className="info-badge">{origine(plante)}</span>
       </div>
       <RappelGel onSaisir={onSaisirGel} />
       <table className="admin-table fiche-plante">
-        <thead><tr><th scope="col">Donnée</th><th scope="col">Valeur</th><th scope="col">Source</th><th scope="col">Niveau de preuve</th></tr></thead>
+        <thead><tr><th scope="col">{t('plants.columns.field')}</th><th scope="col">{t('plants.columns.value')}</th><th scope="col">{t('plants.columns.source')}</th><th scope="col">{t('plants.columns.evidence')}</th></tr></thead>
         <tbody>
-          {LIGNES.map(([champ, libelle, rendu]) => (
-            <LigneFiche key={champ} plante={plante} champ={champ} libelle={libelle} rendu={rendu} />
+          {LIGNES.map(([champ, rendu]) => (
+            <LigneFiche key={champ} plante={plante} champ={champ} rendu={rendu} />
           ))}
         </tbody>
       </table>
-      {plante.notes && <p className="muted small">Notes : {plante.notes}</p>}
+      {plante.notes && <p className="muted small">{t('plants.notes', { notes: plante.notes })}</p>}
       {anciennes.length > 0 && (
         <section aria-labelledby="anciennes-donnees" className="info-badge anciennes-donnees">
-          <h4 id="anciennes-donnees">Anciennes données (non sourcées)</h4>
-          <p className="small">Valeurs d&apos;une version précédente de l&apos;application, sans source. Gardées telles quelles.</p>
+          <h4 id="anciennes-donnees">{t('plants.oldTitle')}</h4>
+          <p className="small">{t('plants.oldHint')}</p>
           <ul className="small">
-            {anciennes.map(([k, v]) => <li key={k}><code>{k}</code> : {String(v)}</li>)}
+            {anciennes.map(([k, v]) => (
+              <li key={k}><Trans i18nKey="plants.oldValue" values={{ field: k, value: String(v) }} components={{ field: <code /> }} /></li>
+            ))}
           </ul>
         </section>
       )}
-      <SantePlante planteId={plante.id} niveau="h4" />
+      {/* not translated yet */}
+      <div lang="fr"><SantePlante planteId={plante.id} niveau="h4" /></div>
       <div className="admin-actions">
-        <button className="btn-secondary" onClick={onCorriger}><Pencil size={14} aria-hidden="true"/> Corriger la fiche</button>
+        <button className="btn-secondary" onClick={onCorriger}><Pencil size={14} aria-hidden="true"/> {t('plants.correct')}</button>
         {plante.origine === 'catalogue' && plante.modifie && (
           <button className="btn-secondary" onClick={() => retablirPlante(db, plante.id)}>
-            <RotateCcw size={14} aria-hidden="true"/> Rétablir la fiche du catalogue
+            <RotateCcw size={14} aria-hidden="true"/> {t('plants.restore')}
           </button>
         )}
         {plante.origine === 'catalogue' && plante.retiree && (
-          <button className="btn-secondary" onClick={() => retirer(false)}><Undo2 size={14} aria-hidden="true"/> Remettre dans le catalogue</button>
+          <button className="btn-secondary" onClick={() => retirer(false)}><Undo2 size={14} aria-hidden="true"/> {t('plants.putBack')}</button>
         )}
         {plante.origine === 'catalogue' && !plante.retiree && !confirmer && (
-          <button className="btn-ghost" onClick={() => setConfirmer('retrait')}><X size={14} aria-hidden="true"/> Retirer du catalogue</button>
+          <button className="btn-ghost" onClick={() => setConfirmer('retrait')}><X size={14} aria-hidden="true"/> {t('plants.remove')}</button>
         )}
         {plante.origine !== 'catalogue' && !confirmer && (
-          <button className="btn-ghost" onClick={() => setConfirmer('suppression')}><Trash2 size={14} aria-hidden="true"/> Supprimer la plante</button>
+          <button className="btn-ghost" onClick={() => setConfirmer('suppression')}><Trash2 size={14} aria-hidden="true"/> {t('plants.delete')}</button>
         )}
       </div>
       {refus && <p className="field-error" role="alert">{refus}</p>}
       {confirmer && (
-        <div className="sauvegarde-confirmation" role="group" aria-label="Confirmation">
+        <div className="sauvegarde-confirmation" role="group" aria-label={t('plants.confirmation')}>
           <p className="warn-text small">
-            {confirmer === 'retrait'
-              ? 'La plante n\'apparaîtra plus dans les listes. Vous pourrez la remettre depuis « Afficher les plantes retirées ».'
-              : 'La plante sera supprimée définitivement de ce navigateur.'}
+            {t(confirmer === 'retrait' ? 'plants.removeHint' : 'plants.deleteHint')}
           </p>
           <div className="admin-actions">
             {confirmer === 'retrait'
-              ? <button className="btn-primary danger" onClick={() => retirer(true)}>Confirmer le retrait</button>
-              : <button className="btn-primary danger" onClick={supprimer}>Confirmer la suppression</button>}
-            <button className="btn-ghost" onClick={() => setConfirmer(null)}>Annuler</button>
+              ? <button className="btn-primary danger" onClick={() => retirer(true)}>{t('plants.confirmRemove')}</button>
+              : <button className="btn-primary danger" onClick={supprimer}>{t('plants.confirmDelete')}</button>}
+            <button className="btn-ghost" onClick={() => setConfirmer(null)}>{t('common.cancel')}</button>
           </div>
         </div>
       )}
@@ -166,7 +178,7 @@ function FichePlante({ plante, onRetour, onCorriger, onSaisirGel }) {
 }
 
 // ─── formulaire ──────────────────────────────────────────────────────────────
-const t = v => (v === undefined || v === null ? '' : String(v).replace('.', ','))
+const txt = v => (v === undefined || v === null ? '' : typeof v === 'number' ? formatTyped(v) : String(v))
 const objet = v => (v && typeof v === 'object' ? v : null)
 
 /** Champs texte du formulaire, groupés par valeur sourcée. */
@@ -181,18 +193,18 @@ function etatInitial(p) {
     groupeRotation: { valeur: objet(p.groupeRotation)?.valeur ?? '' },
     frileuse: { valeur: objet(p.frileuse) ? (p.frileuse.valeur ? 'oui' : 'non') : '' },
     rusticite: { valeur: objet(p.rusticite)?.valeur ?? '' },
-    germination: { min: t(g?.min), optimum: t(g?.optimum) },
-    semisAbri: { min: t(sa?.semaines?.min), max: t(sa?.semaines?.max) },
+    germination: { min: txt(g?.min), optimum: txt(g?.optimum) },
+    semisAbri: { min: txt(sa?.semaines?.min), max: txt(sa?.semaines?.max) },
     miseEnPlace: (objet(p.miseEnPlace)?.options ?? []).map(o => ({
       mode: o.mode,
       repere: o.semaines ? 'semaines' : o.solMinC !== undefined ? 'sol' : 'sol-degele',
-      min: t(o.semaines?.min), max: t(o.semaines?.max), sol: t(o.solMinC),
+      min: txt(o.semaines?.min), max: txt(o.semaines?.max), sol: txt(o.solMinC),
     })),
-    espacementCm: { min: t(e?.min), max: t(e?.max) },
-    profondeurCm: { min: t(pr?.min), max: t(pr?.max) },
-    leveeJours: { min: t(l?.min), max: t(l?.max) },
-    recolteJours: { min: t(r?.min), max: t(r?.max), depuis: r?.depuis ?? 'semis' },
-    kc: { ini: t(k?.ini), mid: t(k?.mid), endMin: t(k?.end?.min), endMax: t(k?.end?.max) },
+    espacementCm: { min: txt(e?.min), max: txt(e?.max) },
+    profondeurCm: { min: txt(pr?.min), max: txt(pr?.max) },
+    leveeJours: { min: txt(l?.min), max: txt(l?.max) },
+    recolteJours: { min: txt(r?.min), max: txt(r?.max), depuis: r?.depuis ?? 'semis' },
+    kc: { ini: txt(k?.ini), mid: txt(k?.mid), endMin: txt(k?.end?.min), endMax: txt(k?.end?.max) },
   }
 }
 
@@ -203,11 +215,11 @@ function nombre(texte, borne, optionnel = true) {
   if (!r.ok) throw new Refus(r.message)
   return r.valeur
 }
-function intervalle({ min, max }, borne, libelle) {
+function intervalle({ min, max }, borne, cleLibelle) {
   if (vide(min) && vide(max)) return null
   const a = nombre(vide(min) ? max : min, borne, false)
   const b = nombre(vide(max) ? min : max, borne, false)
-  if (a > b) throw new Refus(`${libelle} : le minimum doit être inférieur ou égal au maximum.`)
+  if (a > b) throw new Refus(t('plants.form.errors.order', { label: t(`plants.form.${cleLibelle}`) }))
   return { min: a, max: b }
 }
 
@@ -220,13 +232,13 @@ const LECTEURS = {
   rusticite: e => (e.valeur ? { valeur: e.valeur } : null),
   germination: e => {
     if (vide(e.min) && vide(e.optimum)) return null
-    if (vide(e.min)) throw new Refus('Germination : saisir au moins la température minimale.')
+    if (vide(e.min)) throw new Refus(t('plants.form.errors.germination'))
     const g = { min: nombre(e.min, BORNES.temperatureSolC, false) }
     if (!vide(e.optimum)) g.optimum = nombre(e.optimum, BORNES.temperatureSolC)
     return g
   },
   semisAbri: e => {
-    const s = intervalle(e, BORNES.semainesSemisAbri, 'Semis sous abri')
+    const s = intervalle(e, BORNES.semainesSemisAbri, 'semisAbri.name')
     return s && { semaines: s }
   },
   miseEnPlace: options => {
@@ -235,10 +247,10 @@ const LECTEURS = {
       options: options.map((o, i) => {
         const r = { mode: o.mode }
         if (o.repere === 'semaines') {
-          if (vide(o.min)) throw new Refus(`Mise en place ${i + 1} : saisir le nombre de semaines.`)
+          if (vide(o.min)) throw new Refus(t('plants.form.errors.weeks', { number: i + 1 }))
           const min = nombre(o.min, BORNES.semainesGelee, false)
           const max = vide(o.max) ? null : nombre(o.max, BORNES.semainesGelee)
-          if (max !== null && min > max) throw new Refus(`Mise en place ${i + 1} : le début doit précéder la fin.`)
+          if (max !== null && min > max) throw new Refus(t('plants.form.errors.startEnd', { number: i + 1 }))
           r.semaines = { min, max }
         } else if (o.repere === 'sol') r.solMinC = nombre(o.sol, BORNES.temperatureSolC, false)
         else r.condition = 'sol-degele'
@@ -246,11 +258,11 @@ const LECTEURS = {
       }),
     }
   },
-  espacementCm: e => intervalle(e, BORNES.espacementPlanteCm, 'Espacement'),
-  profondeurCm: e => intervalle(e, BORNES.profondeurSemisCm, 'Profondeur'),
-  leveeJours: e => intervalle(e, BORNES.dureeLeveeJours, 'Levée'),
+  espacementCm: e => intervalle(e, BORNES.espacementPlanteCm, 'espacementCm.name'),
+  profondeurCm: e => intervalle(e, BORNES.profondeurSemisCm, 'profondeurCm.name'),
+  leveeJours: e => intervalle(e, BORNES.dureeLeveeJours, 'leveeJours.name'),
   recolteJours: e => {
-    const r = intervalle(e, BORNES.dureeRecolteJours, 'Récolte')
+    const r = intervalle(e, BORNES.dureeRecolteJours, 'recolteJours.name')
     return r && { ...r, depuis: e.depuis }
   },
   kc: e => {
@@ -258,20 +270,22 @@ const LECTEURS = {
     const k = {}
     if (!vide(e.ini)) k.ini = nombre(e.ini, BORNES.coefficientCultural)
     if (!vide(e.mid)) k.mid = nombre(e.mid, BORNES.coefficientCultural)
-    const fin = intervalle({ min: e.endMin, max: e.endMax }, BORNES.coefficientCultural, 'Kc de fin')
+    const fin = intervalle({ min: e.endMin, max: e.endMax }, BORNES.coefficientCultural, 'kcEnd')
     if (fin) k.end = fin
     return k
   },
 }
 
-function Intervalle({ libelle, unite, valeur, onChange, feminin = false }) {
-  const e = feminin ? 'e' : ''
+const REPERES = ['semaines', 'sol', 'sol-degele']
+const DEPUIS = ['semis', 'repiquage', 'plantation']
+
+function Intervalle({ champ, valeur, onChange }) {
   return (
     <div className="field-row">
-      <label>{libelle} minimal{e}{unite ? ` (${unite})` : ''}
+      <label>{t(`plants.form.${champ}.min`)}
         <input inputMode="decimal" value={valeur.min} onChange={e => onChange({ ...valeur, min: e.target.value })} />
       </label>
-      <label>{libelle} maximal{e}{unite ? ` (${unite})` : ''}
+      <label>{t(`plants.form.${champ}.max`)}
         <input inputMode="decimal" value={valeur.max} onChange={e => onChange({ ...valeur, max: e.target.value })} />
       </label>
     </div>
@@ -279,7 +293,8 @@ function Intervalle({ libelle, unite, valeur, onChange, feminin = false }) {
 }
 
 function FormulairePlante({ plante, onFini, onAnnuler }) {
-  const initial = etatInitial(plante ?? {})
+  const { t } = useTranslation()
+  const [initial] = useState(() => etatInitial(plante ?? {}))
   const [etat, setEtat] = useState(initial)
   const [erreur, setErreur] = useState('')
   const maj = (champ, valeur) => setEtat(e => ({ ...e, [champ]: valeur }))
@@ -288,7 +303,7 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
   async function enregistrer(ev) {
     ev.preventDefault()
     try {
-      if (vide(etat.nom)) throw new Refus('Nom : saisir le nom de la plante.')
+      if (vide(etat.nom)) throw new Refus(t('plants.form.errors.name'))
       const changements = {}
       if (etat.nom.trim() !== initial.nom) changements.nom = etat.nom.trim()
       if (etat.notes.trim() !== initial.notes) changements.notes = etat.notes.trim() || null
@@ -309,72 +324,69 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
 
   return (
     <form className="admin-tab-content" onSubmit={enregistrer} noValidate>
-      <h3>{plante ? `Corriger la fiche « ${plante.nom} »` : 'Nouvelle plante'}</h3>
+      <h3>{plante ? t('plants.form.editTitle', { name: plante.nom }) : t('plants.form.newTitle')}</h3>
       {plante?.origine === 'catalogue' && (
         <p className="muted small">
-          Chaque valeur que vous changez sera marquée « votre saisie, non sourcé » ; les autres
-          gardent leur source. Vous pourrez rétablir la fiche du catalogue à tout moment.
+          {t('plants.form.hint')}
         </p>
       )}
       <div className="admin-fields">
         <div className="field-row">
-          <label>Nom<input value={etat.nom} onChange={e => maj('nom', e.target.value)} /></label>
-          <label>Nom scientifique<input value={etat.nomScientifique.valeur} onChange={e => maj('nomScientifique', { valeur: e.target.value })} /></label>
-          <label>Famille botanique<input value={etat.famille.valeur} onChange={e => maj('famille', { valeur: e.target.value })} /></label>
+          <label>{t('common.name')}<input value={etat.nom} onChange={e => maj('nom', e.target.value)} /></label>
+          <label>{t('plants.fields.nomScientifique')}<input value={etat.nomScientifique.valeur} onChange={e => maj('nomScientifique', { valeur: e.target.value })} /></label>
+          <label>{t('plants.fields.famille')}<input value={etat.famille.valeur} onChange={e => maj('famille', { valeur: e.target.value })} /></label>
         </div>
         <div className="field-row">
-          <label>Groupe de rotation
+          <label>{t('plants.fields.groupeRotation')}
             <select value={etat.groupeRotation.valeur} onChange={e => maj('groupeRotation', { valeur: e.target.value })}>
-              <option value="">Non renseigné</option>
+              <option value="">{t('common.notProvided')}</option>
               {Object.entries(GROUPES_ROTATION).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </label>
-          <label>Craint le gel
+          <label>{t('plants.fields.frileuse')}
             <select value={etat.frileuse.valeur} onChange={e => maj('frileuse', { valeur: e.target.value })}>
-              <option value="">Non renseigné</option><option value="oui">Oui</option><option value="non">Non</option>
+              <option value="">{t('common.notProvided')}</option><option value="oui">{t('common.yes')}</option><option value="non">{t('common.no')}</option>
             </select>
           </label>
-          <label>Rusticité
+          <label>{t('plants.fields.rusticite')}
             <select value={etat.rusticite.valeur} onChange={e => maj('rusticite', { valeur: e.target.value })}>
-              <option value="">Non renseigné</option>
+              <option value="">{t('common.notProvided')}</option>
               {Object.entries(RUSTICITES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </label>
         </div>
         <div className="field-row">
-          <label>Germination : température minimale (°C)
+          <label>{t('plants.form.germinationMin')}
             <input inputMode="decimal" value={etat.germination.min} onChange={e => maj('germination', { ...etat.germination, min: e.target.value })} />
           </label>
-          <label>Germination : température optimale (°C)
+          <label>{t('plants.form.germinationBest')}
             <input inputMode="decimal" value={etat.germination.optimum} onChange={e => maj('germination', { ...etat.germination, optimum: e.target.value })} />
           </label>
         </div>
-        <Intervalle libelle="Semis sous abri, nombre de semaines" valeur={etat.semisAbri} onChange={v => maj('semisAbri', v)} />
+        <Intervalle champ="semisAbri" valeur={etat.semisAbri} onChange={v => maj('semisAbri', v)} />
 
         <fieldset className="fieldset-plante">
-          <legend>Mise en place, par rapport à la dernière gelée (semaines : négatif = avant, positif = après)</legend>
+          <legend>{t('plants.form.outdoors')}</legend>
           {etat.miseEnPlace.map((o, i) => (
             <div className="field-row" key={i}>
-              <label>Façon {i + 1}
+              <label>{t('plants.form.method', { number: i + 1 })}
                 <select value={o.mode} onChange={e => majOption(i, { mode: e.target.value })}>
                   {Object.entries(MODES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </label>
-              <label>Repère {i + 1}
+              <label>{t('plants.form.timing', { number: i + 1 })}
                 <select value={o.repere} onChange={e => majOption(i, { repere: e.target.value })}>
-                  <option value="semaines">Semaines / dernière gelée</option>
-                  <option value="sol">Température du sol</option>
-                  <option value="sol-degele">Sol dégelé</option>
+                  {REPERES.map(r => <option key={r} value={r}>{t(`plants.form.timings.${r}`)}</option>)}
                 </select>
               </label>
               {o.repere === 'semaines' && <>
-                <label>Début {i + 1} (semaines)<input inputMode="decimal" value={o.min} onChange={e => majOption(i, { min: e.target.value })} /></label>
-                <label>Fin {i + 1} (vide = ou plus)<input inputMode="decimal" value={o.max} onChange={e => majOption(i, { max: e.target.value })} /></label>
+                <label>{t('plants.form.start', { number: i + 1 })}<input inputMode="decimal" value={o.min} onChange={e => majOption(i, { min: e.target.value })} /></label>
+                <label>{t('plants.form.end', { number: i + 1 })}<input inputMode="decimal" value={o.max} onChange={e => majOption(i, { max: e.target.value })} /></label>
               </>}
               {o.repere === 'sol' && (
-                <label>Sol minimal {i + 1} (°C)<input inputMode="decimal" value={o.sol} onChange={e => majOption(i, { sol: e.target.value })} /></label>
+                <label>{t('plants.form.soilMin', { number: i + 1 })}<input inputMode="decimal" value={o.sol} onChange={e => majOption(i, { sol: e.target.value })} /></label>
               )}
-              <button type="button" className="btn-icon danger" aria-label={`Supprimer la façon ${i + 1}`} title={`Supprimer la façon ${i + 1}`}
+              <button type="button" className="btn-icon danger" aria-label={t('plants.form.removeMethod', { number: i + 1 })} title={t('plants.form.removeMethod', { number: i + 1 })}
                 onClick={() => maj('miseEnPlace', etat.miseEnPlace.filter((_, j) => j !== i))}>
                 <Trash2 size={13} aria-hidden="true"/>
               </button>
@@ -383,34 +395,34 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
           <div>
             <button type="button" className="btn-secondary small"
               onClick={() => maj('miseEnPlace', [...etat.miseEnPlace, { mode: 'semis', repere: 'semaines', min: '', max: '', sol: '' }])}>
-              <Plus size={14} aria-hidden="true"/> Ajouter une façon de mettre en place
+              <Plus size={14} aria-hidden="true"/> {t('plants.form.addMethod')}
             </button>
           </div>
         </fieldset>
 
-        <Intervalle libelle="Espacement" unite="cm" valeur={etat.espacementCm} onChange={v => maj('espacementCm', v)} />
-        <Intervalle feminin libelle="Profondeur" unite="cm" valeur={etat.profondeurCm} onChange={v => maj('profondeurCm', v)} />
-        <Intervalle feminin libelle="Levée" unite="jours" valeur={etat.leveeJours} onChange={v => maj('leveeJours', v)} />
+        <Intervalle champ="espacementCm" valeur={etat.espacementCm} onChange={v => maj('espacementCm', v)} />
+        <Intervalle champ="profondeurCm" valeur={etat.profondeurCm} onChange={v => maj('profondeurCm', v)} />
+        <Intervalle champ="leveeJours" valeur={etat.leveeJours} onChange={v => maj('leveeJours', v)} />
         <div className="field-row">
-          <Intervalle feminin libelle="Récolte" unite="jours" valeur={etat.recolteJours} onChange={v => maj('recolteJours', v)} />
-          <label>Récolte comptée depuis
+          <Intervalle champ="recolteJours" valeur={etat.recolteJours} onChange={v => maj('recolteJours', v)} />
+          <label>{t('plants.form.since')}
             <select value={etat.recolteJours.depuis} onChange={e => maj('recolteJours', { ...etat.recolteJours, depuis: e.target.value })}>
-              <option value="semis">le semis</option><option value="repiquage">le repiquage</option><option value="plantation">la plantation</option>
+              {DEPUIS.map(d => <option key={d} value={d}>{t(`plants.form.sinceOptions.${d}`)}</option>)}
             </select>
           </label>
         </div>
         <div className="field-row">
-          <label>Kc initial<input inputMode="decimal" value={etat.kc.ini} onChange={e => maj('kc', { ...etat.kc, ini: e.target.value })} /></label>
-          <label>Kc pleine croissance<input inputMode="decimal" value={etat.kc.mid} onChange={e => maj('kc', { ...etat.kc, mid: e.target.value })} /></label>
-          <label>Kc de fin minimal<input inputMode="decimal" value={etat.kc.endMin} onChange={e => maj('kc', { ...etat.kc, endMin: e.target.value })} /></label>
-          <label>Kc de fin maximal<input inputMode="decimal" value={etat.kc.endMax} onChange={e => maj('kc', { ...etat.kc, endMax: e.target.value })} /></label>
+          <label>{t('plants.form.kcStart')}<input inputMode="decimal" value={etat.kc.ini} onChange={e => maj('kc', { ...etat.kc, ini: e.target.value })} /></label>
+          <label>{t('plants.form.kcMid')}<input inputMode="decimal" value={etat.kc.mid} onChange={e => maj('kc', { ...etat.kc, mid: e.target.value })} /></label>
+          <label>{t('plants.form.kcEndMin')}<input inputMode="decimal" value={etat.kc.endMin} onChange={e => maj('kc', { ...etat.kc, endMin: e.target.value })} /></label>
+          <label>{t('plants.form.kcEndMax')}<input inputMode="decimal" value={etat.kc.endMax} onChange={e => maj('kc', { ...etat.kc, endMax: e.target.value })} /></label>
         </div>
-        <label>Notes<textarea rows={2} value={etat.notes} onChange={e => maj('notes', e.target.value)} /></label>
+        <label>{t('plants.form.notes')}<textarea rows={2} value={etat.notes} onChange={e => maj('notes', e.target.value)} /></label>
       </div>
       {erreur && <p className="field-error" role="alert">{erreur}</p>}
       <div className="admin-actions">
-        <button type="submit" className="btn-primary">Enregistrer</button>
-        <button type="button" className="btn-ghost" onClick={onAnnuler}>Annuler</button>
+        <button type="submit" className="btn-primary">{t('common.save')}</button>
+        <button type="button" className="btn-ghost" onClick={onAnnuler}>{t('common.cancel')}</button>
       </div>
     </form>
   )
@@ -418,12 +430,13 @@ function FormulairePlante({ plante, onFini, onAnnuler }) {
 
 // ─── onglet ──────────────────────────────────────────────────────────────────
 export default function TabPlantes({ onSaisirGel }) {
+  const { t } = useTranslation()
   const plantes = useLiveQuery(() => db.plantes.toArray(), [], null)
   const [vue, setVue] = useState({ type: 'liste' }) // liste | fiche | edition | ajout
   const [recherche, setRecherche] = useState('')
   const [retirees, setRetirees] = useState(false)
 
-  if (plantes === null) return <div className="admin-tab-content"><p className="muted">Chargement…</p></div>
+  if (plantes === null) return <div className="admin-tab-content"><p className="muted">{t('common.loading')}</p></div>
   const courante = vue.id ? plantes.find(p => p.id === vue.id) : null
 
   if (vue.type === 'ajout') {
@@ -436,47 +449,46 @@ export default function TabPlantes({ onSaisirGel }) {
     return <FichePlante plante={courante} onSaisirGel={onSaisirGel} onRetour={() => setVue({ type: 'liste' })} onCorriger={() => setVue({ type: 'edition', id: courante.id })} />
   }
 
-  const filtre = recherche.trim().toLocaleLowerCase('fr')
+  const filtre = recherche.trim().toLocaleLowerCase()
   const visibles = plantes
     .filter(p => retirees || !p.retiree)
-    .filter(p => !filtre || p.nom.toLocaleLowerCase('fr').includes(filtre))
+    .filter(p => !filtre || p.nom.toLocaleLowerCase().includes(filtre))
     .sort(parNom)
 
   return (
     <div className="admin-tab-content">
       <div className="admin-section-header">
-        <h3>Plantes</h3>
-        <button className="btn-secondary small" onClick={() => setVue({ type: 'ajout' })}><Plus size={14} aria-hidden="true"/> Ajouter une plante</button>
+        <h3>{t('plants.title')}</h3>
+        <button className="btn-secondary small" onClick={() => setVue({ type: 'ajout' })}><Plus size={14} aria-hidden="true"/> {t('plants.add')}</button>
       </div>
       <p className="muted small">
-        Chaque valeur du catalogue porte sa source et son niveau de preuve (onglet « Sources et
-        crédits »). Ouvrez une fiche pour la consulter ou la corriger.
+        {t('plants.intro')}
       </p>
       <div className="field-row">
-        <label>Chercher une plante
+        <label>{t('plants.search')}
           <input type="search" value={recherche} onChange={e => setRecherche(e.target.value)} />
         </label>
         <label className="toggle-label">
           <input type="checkbox" checked={retirees} onChange={e => setRetirees(e.target.checked)} />
-          Afficher les plantes retirées
+          {t('plants.showRemoved')}
         </label>
       </div>
       <table className="admin-table">
-        <thead><tr><th scope="col">Nom</th><th scope="col">Famille</th><th scope="col">Craint le gel</th><th scope="col">Origine</th></tr></thead>
+        <thead><tr><th scope="col">{t('common.name')}</th><th scope="col">{t('plants.columns.family')}</th><th scope="col">{t('plants.fields.frileuse')}</th><th scope="col">{t('plants.columns.origin')}</th></tr></thead>
         <tbody>
           {visibles.map(p => (
             <tr key={p.id}>
               <td>
-                <button className="btn-lien" onClick={() => setVue({ type: 'fiche', id: p.id })} aria-label={`Voir la fiche ${p.nom}`}>{p.nom}</button>
+                <button className="btn-lien" onClick={() => setVue({ type: 'fiche', id: p.id })} aria-label={t('plants.open', { name: p.nom })}>{p.nom}</button>
               </td>
-              <td>{famille(p)}</td>
+              <td lang={p.cle ? 'fr' : undefined}>{famille(p)}</td>
               <td>{frileuse(p)}</td>
-              <td className="muted">{origine(p)}{p.retiree ? ' · retirée' : ''}</td>
+              <td className="muted">{origine(p)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {visibles.length === 0 && <p className="panel-empty">Aucune plante ne correspond.</p>}
+      {visibles.length === 0 && <p className="panel-empty">{t('plants.noMatch')}</p>}
     </div>
   )
 }

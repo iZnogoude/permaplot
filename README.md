@@ -19,12 +19,11 @@ watering from rainwater tanks.
 - **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
 > **The interface is being translated into English.** It opens in French: choose *English
-> (beta)* in the language menu. The setup steps, the plan, the everyday screens (in the garden,
-> calendar, harvests, rotation, seeds), garden creation, the soil test, watering, climate, weather
-> and heat are done; the other screens and the plant names are still in French.
+> (beta)* in the language menu. All the screens are done except the pest and fruit tree pages. Plant
+> names and the content of the reference sheets are still in French.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
-> browser's data erases it. Export a backup regularly (*Administration › Sauvegarde*).
+> browser's data erases it. Export a backup regularly (*Administration › Backup*).
 
 ## Features
 
