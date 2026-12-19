@@ -17,7 +17,7 @@ describe('catalogue de types de matériel', () => {
   it('chaque plage porte une source connue ; un type sans plage le dit', () => {
     const ids = new Set(SOURCES.sources.map(s => s.id))
     for (const t of TYPES_MATERIEL) {
-      if (!t.plages.length) expect(t.sansPlage, t.cle).toBeTruthy()
+      if (!t.plages.length) expect(t.remarque, t.cle).toBeTruthy()
       for (const p of t.plages) expect(ids.has(p.source), `${t.cle} ${p.modele}`).toBe(true)
     }
   })

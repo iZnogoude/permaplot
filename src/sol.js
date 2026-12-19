@@ -1,20 +1,28 @@
 // Diagnostic du sol (CDC F1.12, #23) : tests simples à faire soi-même — texture (boudin,
 // bocal), pH, drainage — et ce qu'ils disent du choix de planche. Toutes les valeurs
-// viennent de src/data/sol.json, sourcées ; aucune règle n'est déduite au-delà des sources
+// viennent de src/data/sol.json, sourcées, et les textes du groupe `soilTest` des locales ; aucune règle n'est déduite au-delà des sources
 // (par exemple, rien ne relie « calcaire » à un type de planche).
 import { db } from './db/database.js'
 import SOL from './data/sol.json'
 import { BORNES, lireChamps } from './saisie.js'
+import i18n from './i18n'
+import { labels } from './i18n/labels'
 
-export const METHODES = SOL.methodes
-export const TEXTURE = SOL.texture
+export const METHODES = Object.fromEntries(Object.entries(SOL.methodes).map(([cle, { sources }]) => [cle, {
+  sources,
+  get titre() { return i18n.t(`soilTest.methods.${cle}.title`) },
+  get materiel() { return i18n.t(`soilTest.methods.${cle}.material`) },
+  get etapes() { return i18n.t(`soilTest.methods.${cle}.steps`, { returnObjects: true }) },
+  get limite() { return i18n.t(`soilTest.methods.${cle}.limit`) },
+}]))
+export const TEXTURE = { ...SOL.texture, finesses: labels('soilTest.grades', ['grossiere', 'moyenne', 'fine']) }
 export const PH = SOL.ph
 export const DRAINAGE = SOL.drainage
 
 const nombre = v => (v === null || v === undefined || v === '' ? NaN : Number(v))
 const positif = v => Number.isFinite(nombre(v)) && nombre(v) > 0
 
-const classe = cle => ({ cle, ...TEXTURE.classes[cle] })
+const classe = cle => ({ cle, ...TEXTURE.classes[cle], libelle: i18n.t(`soilTest.classes.${cle}`) })
 
 // Table 1 de la FAO : famille (longueur du ruban) × toucher → classe
 const VARIANTES = {
@@ -23,9 +31,9 @@ const VARIANTES = {
   argile: { rugueux: 'argile-sableuse', doux: 'argile-silteuse', neutre: 'argile' },
 }
 const FAMILLES = {
-  limon: { libelle: 'Famille des limons', finesse: 'moyenne' },
-  'limon-argileux': { libelle: 'Famille des limons argileux', finesse: 'fine' },
-  argile: { libelle: 'Famille des argiles', finesse: 'fine' },
+  limon: { finesse: 'moyenne' },
+  'limon-argileux': { finesse: 'fine' },
+  argile: { finesse: 'fine' },
 }
 
 /**
@@ -42,7 +50,7 @@ export function classeTexture({ boule, ruban, rubanCm, toucher } = {}) {
   const famille = l <= TEXTURE.rubanLimonMaxCm ? 'limon'
     : l <= TEXTURE.rubanLimonArgileuxMaxCm ? 'limon-argileux' : 'argile'
   const variante = VARIANTES[famille][toucher]
-  return variante ? classe(variante) : { cle: `famille-${famille}`, ...FAMILLES[famille] }
+  return variante ? classe(variante) : { cle: `famille-${famille}`, ...FAMILLES[famille], libelle: i18n.t(`soilTest.families.${famille}`) }
 }
 
 /** Pourcentages du test du bocal, arrondis, ou null si une couche manque. */
@@ -55,11 +63,16 @@ export function pourcentagesBocal({ sableCm, limonCm, argileCm } = {}) {
   return { sable, limon, argile }
 }
 
-/** Bande de pH de la RHS, ou null hors des bandes publiées (3 à 8). */
+/** Bande de pH de la RHS, avec son libellé et sa lecture, ou null hors des bandes publiées (3 à 8). */
 export function lecturePh(ph) {
   const v = nombre(ph)
   if (!Number.isFinite(v) || v < PH.bandes[0].min || v > PH.bandes.at(-1).max) return null
-  return PH.bandes.find(b => v <= b.max)
+  const bande = PH.bandes.find(b => v <= b.max)
+  return {
+    ...bande,
+    libelle: i18n.t(`soilTest.phBands.${bande.cle}.label`),
+    lecture: i18n.t(`soilTest.phBands.${bande.cle}.reading`),
+  }
 }
 
 /** Vitesse de drainage en cm/h, ou null. */
@@ -70,7 +83,7 @@ export function vitesseDrainage({ baisseCm, dureeH } = {}) {
 
 /** Lecture du drainage { cle, texte, vitesse } ou null. */
 export function lectureDrainage(d = {}) {
-  const lecture = (cle, vitesse = null) => ({ cle, texte: DRAINAGE.lectures[cle], vitesse })
+  const lecture = (cle, vitesse = null) => ({ cle, texte: i18n.t(`soilTest.drainageReadings.${cle}`), vitesse })
   if (d.eauApres24h === true) return lecture('lent')
   const v = vitesseDrainage(d)
   if (v === null) return null
@@ -93,7 +106,7 @@ export function conseilsSol(d = {}) {
   if (finesse === 'grossiere') cles.push('grossiere-mo', 'grossiere-arrosage')
   if (d.vinaigre === true) cles.push('calcaire')
   if (lecturePh(d.ph)?.cle === 'tres-acide') cles.push('tres-acide')
-  return cles.map(cle => ({ cle, ...SOL.conseils[cle] }))
+  return cles.map(cle => ({ cle, ...SOL.conseils[cle], texte: i18n.t(`soilTest.advice.${cle}`) }))
 }
 
 // ─── saisie ──────────────────────────────────────────────────────────────────
@@ -108,13 +121,13 @@ const CHAMPS_CHOIX = ['toucher', 'phMethode', 'drainageMethode']
  * { ok: true, valeur } prêt pour la table `sol`, ou { ok: false, message }.
  */
 export function lireDiagnostic(saisie) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(saisie.date ?? '')) return { ok: false, message: 'Saisir la date du diagnostic.' }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(saisie.date ?? '')) return { ok: false, message: i18n.t('soilTest.dateMissing') }
   const couche = libelle => ({ ...BORNES.coucheBocalCm, libelle })
   const r = lireChamps({
     rubanCm: { texte: saisie.rubanCm, borne: BORNES.rubanSolCm, optionnel: true },
-    bocalSableCm: { texte: saisie.bocalSableCm, borne: couche('Couche de sable'), optionnel: true },
-    bocalLimonCm: { texte: saisie.bocalLimonCm, borne: couche('Couche de limon'), optionnel: true },
-    bocalArgileCm: { texte: saisie.bocalArgileCm, borne: couche("Couche d'argile"), optionnel: true },
+    bocalSableCm: { texte: saisie.bocalSableCm, borne: couche(i18n.t('soilTest.sandLayer')), optionnel: true },
+    bocalLimonCm: { texte: saisie.bocalLimonCm, borne: couche(i18n.t('soilTest.siltLayer')), optionnel: true },
+    bocalArgileCm: { texte: saisie.bocalArgileCm, borne: couche(i18n.t('soilTest.clayLayer')), optionnel: true },
     ph: { texte: saisie.ph, borne: BORNES.phSol, optionnel: true },
     baisseCm: { texte: saisie.baisseCm, borne: BORNES.baisseDrainageCm, optionnel: true },
     dureeH: { texte: saisie.dureeH, borne: BORNES.dureeDrainageH, optionnel: true },
@@ -129,7 +142,7 @@ export function lireDiagnostic(saisie) {
     notes: texte(saisie.notes),
   }
   const releves = Object.entries(valeur).filter(([c, v]) => !['date', 'zone', 'notes'].includes(c) && v !== null)
-  if (!releves.length) return { ok: false, message: 'Noter au moins un résultat de test.' }
+  if (!releves.length) return { ok: false, message: i18n.t('soilTest.resultMissing') }
   return { ok: true, valeur }
 }
 

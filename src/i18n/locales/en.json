@@ -15,7 +15,12 @@
     "zone": "Zone {{number}}",
     "source": "Source: {{name}}",
     "sources": "Sources: {{names}}.",
-    "separator": "; "
+    "separator": "; ",
+    "range": "{{min}} to {{max}}",
+    "openPlan": "Open the plan",
+    "yes": "Yes",
+    "no": "No",
+    "removedPlant": "Removed plant"
   },
   "input": {
     "number": "{{label}}: enter a number between {{min}} and {{max}}{{unit}}.",
@@ -737,5 +742,532 @@
     "tooOld": "Too old: they keep for {{life}}, and these seeds are {{age}} years old.",
     "removeNamed": "Remove {{name}}",
     "note": "Storage life: {{source}} (advice from a reference organisation), for thoroughly dry seeds kept cold in an airtight container. Stored any other way, they do not last as long."
+  },
+  "creation": {
+    "title": "Create my garden",
+    "intro": "The steps follow the order of permaculture design: observe first, then go from patterns to details (Holmgren, principle 7). Each one is read from your data: an established garden keeps what is already done, and you can come back to any step on its own, in any order.",
+    "done": "Done",
+    "toDo": "To do",
+    "steps": {
+      "terrain": {
+        "title": "Plot and water",
+        "text": "Size, orientation, levels, tanks and chicken coop."
+      },
+      "observer": {
+        "title": "Observe the site",
+        "text": "Record on the plan the sun path, the prevailing wind, water run-off and frost pockets (sectors)."
+      },
+      "zones": {
+        "title": "Place the zones",
+        "text": "Give each bed its zone, based on how often you visit it."
+      },
+      "sol": {
+        "title": "Test the soil",
+        "text": "Texture, pH and drainage, with simple tests you can do yourself."
+      },
+      "planches": {
+        "title": "Choose and place the beds",
+        "text": "Type, size and position of each bed."
+      },
+      "plantes": {
+        "title": "Choose the plants",
+        "text": "The crops of each bed for the season, and the number of plants."
+      },
+      "courses": {
+        "title": "Shopping list",
+        "text": "Compost, cardboard, mulch, timber and watering equipment."
+      }
+    },
+    "buttons": {
+      "admin": "Administration",
+      "soil": "Soil test"
+    },
+    "levels_one": "{{count}} level",
+    "levels_other": "{{count}} levels",
+    "tanks_one": "{{count}} tank",
+    "tanks_other": "{{count}} tanks",
+    "soilTests_one": "{{count}} soil test recorded.",
+    "soilTests_other": "{{count}} soil tests recorded.",
+    "beds_one": "{{count}} bed. Add more on the plan, with the \"Add an object\" button.",
+    "beds_other": "{{count}} beds. Add more on the plan, with the \"Add an object\" button.",
+    "notRecorded": "Not recorded yet: {{sectors}}. Add them on the plan, with the \"Add an object\" button.",
+    "zonesLater": "Zones are given to beds: come back to this step once the beds are placed.",
+    "noZone": "Beds with no zone:",
+    "noType": "Beds with no type:",
+    "noCrop": "Beds with no crops in {{season}}:",
+    "season": "Season",
+    "noCrops": "No crops for {{season}}.",
+    "plantsCaption": "Number of plants per bed ({{season}})",
+    "bed": "Bed",
+    "plant": "Plant",
+    "plants": "Plants",
+    "calculation": "Calculation",
+    "gridBed": "Square grid over the whole bed, {{spacing}} cm spacing",
+    "gridArea": "Area of {{area}} m² ÷ spacing², {{spacing}} cm spacing",
+    "entered": "entered: {{count}}",
+    "plantGaps": {
+      "espacement": "no spacing in the catalogue",
+      "surface": "enter the area of this crop (several crops share the bed)",
+      "dimensions": "enter the bed size"
+    },
+    "materials": "Materials",
+    "noMaterials": "No quantities calculated: choose the type and size of the beds.",
+    "cardboard": "Cardboard: <strong>{{area}} m²</strong> to cover ({{beds}}). Bed area only: no overlap between sheets is added, for want of a source.",
+    "timber": "Timber for raised beds: <strong>{{area}} m²</strong> of sides (perimeter × depth; {{beds}}). Geometry only: thickness and type of wood are up to you.",
+    "noQuantity": "No quantity for: {{beds}}.",
+    "noQuantityReasons": {
+      "type": "choose the bed type",
+      "tradition": "traditional method: no sourced quantity",
+      "profondeur": "enter the raised bed depth",
+      "dimensions": "enter the size"
+    },
+    "equipment": "Watering equipment",
+    "equipmentHint": "Sorted by the range stated for <strong>one reference model</strong> of each type (manufacturer's data sheet), not for the model you will buy: check its data sheet. Your own equipment is then checked on the Watering page.",
+    "noBeds": "No beds.",
+    "pressureUnknown": {
+      "non-raccordee": "no tank connected: pressure unknown.",
+      "niveau-cuve-inconnu": "tank level unknown: pressure not calculated.",
+      "niveau-planche-inconnu": "bed level unknown: pressure not calculated."
+    },
+    "pressureRange": "Available pressure: {{empty}} bar with the tank almost empty, {{full}} bar with the tank full.",
+    "pressureEmpty": "Available pressure: {{empty}} bar with the tank almost empty (not calculated for a full tank: tank height unknown).",
+    "status": {
+      "fonctionne": "the reference model works, even with the tank almost empty",
+      "cuve-pleine": "the reference model only works when the tank is full enough",
+      "insuffisant": "the reference model does not work: not enough pressure",
+      "trop": "pressure above the maximum of the reference model",
+      "sans-plage": "no pressure range found"
+    },
+    "typeStatus": "<strong>{{type}}</strong>: {{status}}",
+    "filter": "Filter advised upstream of drip lines and soaker hoses (manufacturers)."
+  },
+  "soilTest": {
+    "title": "Soil test",
+    "intro": "Three simple tests you can do yourself: texture, pH and drainage. The results help you choose your beds. Each method comes from a reference organisation; a laboratory analysis is still more accurate.",
+    "methodsTitle": "The tests, step by step",
+    "material": "<strong>You need:</strong> {{material}}",
+    "limit": "Limitation: {{limit}}",
+    "sourcesLabel": "Sources:",
+    "notTested": "— Not tested",
+    "texture": "Texture",
+    "jar": "Jar",
+    "ph": "pH",
+    "vinegar": "Vinegar",
+    "drainage": "Drainage",
+    "waterTable": "Water table",
+    "layers": "Layers",
+    "jarReading": "{{sand}}% sand, {{silt}}% silt, {{clay}}% clay; read the class on the USDA texture triangle.",
+    "phReading": "{{ph}}: {{band}}.",
+    "phOutside": "{{ph}}: outside the bands published by the RHS (3 to 8), so no reading is given.",
+    "fizzes": "The soil fizzes: it contains free lime.",
+    "noFizz": "No fizzing: no free lime detected.",
+    "speed": "{{speed}} cm/h.",
+    "highWaterTable": "High (water appeared in the pit overnight).",
+    "impermeableLayer": "Impermeable layer under the soil.",
+    "confirmRemove": "Delete the soil test of {{date}}?",
+    "editTitle": "Edit the soil test",
+    "recordTitle": "Record a soil test",
+    "newForm": "New soil test",
+    "whereWhen": "Where and when",
+    "date": "Date",
+    "part": "Part of the plot",
+    "wholePlot": "Whole plot",
+    "zoneOption": "Zone {{number}} — {{frequency}}",
+    "ball": "Does the soil form a ball?",
+    "ribbon": "Does it form a ribbon?",
+    "ribbonLength": "Ribbon length (cm)",
+    "feel": "Feel",
+    "feels": {
+      "rugueux": "Gritty (you can feel grains)",
+      "doux": "Smooth (like flour)",
+      "neutre": "Neither"
+    },
+    "jarSand": "Jar: sand (cm)",
+    "jarSilt": "Jar: silt (cm)",
+    "jarClay": "Jar: clay (cm)",
+    "phMeasured": "Measured pH",
+    "phWith": "Measured with",
+    "phMethods": {
+      "kit": "A kit",
+      "labo": "A laboratory"
+    },
+    "vinegarQuestion": "Does the soil fizz with vinegar?",
+    "drainageTest": "Test done",
+    "drainageTests": {
+      "trou30": "30 cm hole",
+      "fosse60": "60 cm pit"
+    },
+    "drop": "Drop in water level (cm)",
+    "hours": "Over how many hours",
+    "waterLeft": "Is there water left after 24 h?",
+    "waterTableQuestion": "Did water appear overnight (high water table)?",
+    "layerQuestion": "Impermeable layer under the soil?",
+    "notes": "Notes",
+    "notesLine": "Notes: {{notes}}",
+    "recorded": "Recorded soil tests",
+    "empty": "No soil tests recorded.",
+    "testTitle": "{{where}}, {{date}}",
+    "editNamed": "Edit soil test {{title}}",
+    "removeNamed": "Delete soil test {{title}}",
+    "delete": "Delete",
+    "forBeds": "For your beds",
+    "dateMissing": "Enter the date of the soil test.",
+    "resultMissing": "Record at least one test result.",
+    "sandLayer": "Sand layer",
+    "siltLayer": "Silt layer",
+    "clayLayer": "Clay layer",
+    "methods": {
+      "boudin": {
+        "title": "Texture: ribbon test (by feel)",
+        "material": "A handful of soil, some water.",
+        "steps": [
+          "Take about 25 g of soil, wet it and knead it until it can be moulded (too wet: add dry soil; too dry: add a little water).",
+          "Shape it into a ball about 3 cm across. If it does not hold together, the soil is sandy: stop the test here.",
+          "Hold the ball between thumb and forefinger and push the soil upwards into a ribbon, until it breaks under its own weight. If no ribbon forms: loamy sand.",
+          "Measure the length of the ribbon when it breaks.",
+          "Wet a little soil in your palm and rub it: gritty (you can feel grains), smooth (like flour), or neither."
+        ],
+        "limit": "Takes a little practice; does not give the percentages of sand, silt and clay."
+      },
+      "bocal": {
+        "title": "Texture: jar test (optional)",
+        "material": "A straight-sided clear jar, a ruler, a marker pen.",
+        "steps": [
+          "Sieve the soil to remove stones, roots and debris.",
+          "Fill the jar with soil to a quarter (CSU) or a third (Clemson), then with water to three quarters. CSU adds a teaspoon of powdered, non-foaming dishwasher detergent.",
+          "Close the jar and shake it hard (CSU: 10 to 15 minutes), then stand it on a level surface and do not move it.",
+          "Mark the top of the sand after 1 minute, the top of the silt after 2 hours, and the top of the clay once the water is clear again (48 hours according to Clemson; 1 to 3 days, sometimes weeks, according to CSU).",
+          "Measure the thickness of each layer. The percentage of a layer is its thickness divided by the total thickness; then read the class on the USDA texture triangle."
+        ],
+        "limit": "The two sources differ on the amount of soil and on the dispersing agent."
+      },
+      "ph": {
+        "title": "pH",
+        "material": "A pH test kit (garden centre) or a soil testing laboratory.",
+        "steps": [
+          "Take the soil as described in the instructions of the kit or the laboratory, so that the sample is representative. For a laboratory, Québec.ca advises 6 samples from 15 to 30 cm deep, mixed together, about 250 ml, preferably in autumn.",
+          "Do not test within 3 months of adding lime, fertiliser or organic matter: the result would be misleading.",
+          "A kit gives a good indication; a laboratory is more reliable.",
+          "Pour a little vinegar on the soil: if it fizzes, it contains free lime, which kits do not always detect."
+        ],
+        "limit": "Home tests (litmus paper, bicarbonate of soda and vinegar, red cabbage water) only show whether the soil is acid or alkaline, with no figure."
+      },
+      "trou30": {
+        "title": "Drainage: 30 cm hole",
+        "material": "A spade, some water, a ruler, a watch.",
+        "steps": [
+          "Dig a hole 30 cm deep and as wide as a spade; scratch the bottom and sides to remove the soil smeared by the tool.",
+          "Fill the hole with water a first time and wet the area around it, to saturate the surrounding soil.",
+          "Wait 24 hours.",
+          "Fill the hole again and measure how far the level drops, and how long it takes."
+        ],
+        "limit": "The advised rate suits many plantings; none of the sources read gives a \"too fast\" threshold."
+      },
+      "fosse60": {
+        "title": "Drainage: 60 cm pit (extra test)",
+        "material": "A spade, a tarpaulin to cover the pit.",
+        "steps": [
+          "Dig a straight-sided pit about 60 cm deep, cover it against the rain and leave it overnight.",
+          "If water has appeared at the bottom, the water table is high.",
+          "If not, fill the pit with water, cover it and wait 24 hours: if any water is left, drainage is poor.",
+          "Look at the sides: roots are mostly in the top 50 centimetres. Note any hard layer they do not go through, or any impermeable clay or rock under the soil."
+        ],
+        "limit": "Takes longer to dig than the 30 cm hole, but shows the water table and the soil layers."
+      }
+    },
+    "classes": {
+      "sable": "Sand",
+      "sable-limoneux": "Loamy sand",
+      "limon-sableux": "Sandy loam",
+      "limon-silteux": "Silt loam",
+      "limon": "Loam",
+      "limon-argilo-sableux": "Sandy clay loam",
+      "limon-argilo-silteux": "Silty clay loam",
+      "limon-argileux": "Clay loam",
+      "argile-sableuse": "Sandy clay",
+      "argile-silteuse": "Silty clay",
+      "argile": "Clay"
+    },
+    "families": {
+      "limon": "Loam group",
+      "limon-argileux": "Clay loam group",
+      "argile": "Clay group"
+    },
+    "grades": {
+      "grossiere": "Coarse texture: often dry and poor, drains very fast.",
+      "moyenne": "Medium texture: does not limit roots or the movement of water and air.",
+      "fine": "Fine texture: fertile, but can form impermeable layers."
+    },
+    "phBands": {
+      "tres-acide": {
+        "label": "Very acidic",
+        "reading": "Add lime to raise the pH above 5."
+      },
+      "acide": {
+        "label": "Acidic",
+        "reading": "Suits ericaceous (acid-loving) plants; add lime only to grow other plants."
+      },
+      "moderement-acide": {
+        "label": "Moderately acidic",
+        "reading": "6.5 is the best general-purpose pH: nutrients are most available and soil life is most active. Usually nothing to add."
+      },
+      "alcalin": {
+        "label": "Alkaline",
+        "reading": "Choose plants that tolerate alkaline soil: phosphorus, iron and manganese are less available (yellowing leaves). Clubroot is less common."
+      }
+    },
+    "phVegetables": "For a vegetable garden, a pH of 6 to 6.5 is right in most cases.",
+    "drainageReadings": {
+      "lent": "Water is left after 24 hours: drainage is too slow.",
+      "bon": "Between 2.5 and 5 cm per hour: the rate advised for many plantings.",
+      "plus-lent": "Slower than the advised rate (2.5 to 5 cm per hour).",
+      "plus-rapide": "Faster than the advised rate (2.5 to 5 cm per hour). The sources read give no \"too fast\" threshold."
+    },
+    "advice": {
+      "bac-impermeable": "Soil lying on impermeable clay or rock: digging will not help; raised beds may be needed.",
+      "bac-nappe": "High water table: many plants grow better in raised beds; otherwise, plan for drainage.",
+      "drainage-lent": "Slow drainage: add organic matter, about one wheelbarrow per square metre for a clear effect. Sand and gravel are rarely effective on clay.",
+      "fine-mo": "Fine texture (rich in clay): organic matter breaks it into crumbs (consistent with adding compost to a no-dig bed). Sand and gravel are rarely effective.",
+      "grossiere-mo": "Coarse texture (sandy): organic matter binds it and holds water (consistent with adding compost to a no-dig bed).",
+      "grossiere-arrosage": "Coarse texture (sandy): the soil dries out fast; expect to water and feed more often.",
+      "calcaire": "Limy soil (it fizzes with vinegar): choose plants that tolerate alkaline soil; such a soil can hardly be made more acidic.",
+      "tres-acide": "Very acidic pH: add lime to raise it above 5. Read the dose on the product label or in the laboratory report: none of the sources read gives it."
+    }
+  },
+  "equipment": {
+    "types": {
+      "goutte-a-goutte": "Standard drip line",
+      "goutteur-autoregulant": "Pressure-compensating drippers",
+      "tuyau-poreux": "Soaker hose",
+      "micro-aspersion": "Micro-sprinklers",
+      "oya": "Ollas (buried clay pots)",
+      "programmateur-electrovanne": "Timer with a solenoid valve",
+      "programmateur-bille": "Timer with a ball valve",
+      "filtre": "Filter",
+      "regulateur": "Pressure regulator",
+      "raccord-cuve": "Tank fittings"
+    },
+    "notes": {
+      "goutte-a-goutte": "The flow of the drippers falls with the pressure: a tank that is emptying waters less.",
+      "goutteur-autoregulant": "Below their minimum they no longer regulate: not well suited to gravity.",
+      "tuyau-poreux": "Models differ widely: only the data sheet of your own counts.",
+      "oya": "No pressure range found. The effectiveness of ollas has no source either.",
+      "programmateur-electrovanne": "The solenoid valve needs pressure to open: with gravity it usually stays closed.",
+      "filtre": "No pressure range found. Manufacturers advise one upstream of drip lines and soaker hoses.",
+      "regulateur": "No pressure range found. The DIG GF100 gravity kit only uses one on a pressurised tap, not on a tank.",
+      "raccord-cuve": "No pressure range found."
+    },
+    "models": {
+      "dig-gf100": {
+        "name": "DIG GF100 gravity kit",
+        "stated": "2 to 15 PSI"
+      },
+      "dig-autoregulant": {
+        "name": "DIG B301 / B302 on a stake",
+        "stated": "10 to 40 PSI (the same page also says 15 PSI)"
+      },
+      "blusoak": {
+        "name": "BluSoak (designed for gravity)",
+        "stated": "2 to 8 PSI"
+      },
+      "claber-poreux": {
+        "name": "Claber 90350",
+        "stated": "0.5 to 2 bar"
+      },
+      "dig-micro-asperseur": {
+        "name": "DIG 507-1B",
+        "stated": "20 to 50 PSI"
+      },
+      "rain-amico": {
+        "name": "Rain Amico D",
+        "stated": "1 to 6 bar"
+      },
+      "rain-simplicita-zero": {
+        "name": "Rain Simplicita Zero",
+        "stated": "0 to 6 bar (an article by the same manufacturer says 8 bar)"
+      }
+    },
+    "other": "Other",
+    "bar": "{{pressure}} bar",
+    "barFrom": "from {{pressure}} bar",
+    "reference": "{{model}}: <strong>{{range}}</strong> (stated: {{stated}})",
+    "filter": "Filter advised upstream (manufacturers).",
+    "minPressure": "Minimum pressure",
+    "maxPressure": "Maximum pressure",
+    "minAboveMax": "The minimum pressure is above the maximum.",
+    "inService": "In use",
+    "outOfService": "Not in use",
+    "brand": "Brand",
+    "model": "Model",
+    "type": "Type",
+    "toSpecify": "{{type}} (to be specified)",
+    "active": "In use",
+    "minField": "Minimum pressure (bar)",
+    "maxField": "Maximum pressure (bar)",
+    "source": "Source of these values",
+    "sourceExample": "Manual, packaging, manufacturer's website…",
+    "hint": "Copy the figures from the data sheet of your model. 1 bar = 14.5 PSI.",
+    "beds": "Beds watered with this equipment",
+    "noBeds": "No beds.",
+    "notesExample": "Flow rate, fittings…",
+    "save": "Save",
+    "removeNamed": "Delete {{name}}",
+    "title": "Watering equipment",
+    "new": "New equipment",
+    "empty": "No equipment yet. Add your timers, soaker hoses and so on.",
+    "check": "Equipment check by bed",
+    "checkHint": "To check your equipment, tick the beds it waters in its details.",
+    "equipment": "Equipment",
+    "verdict": "Verdict",
+    "notConnected": "Bed not connected to a tank: nothing to check.",
+    "enough": "Enough pressure, with the tank full or almost empty.",
+    "enterMinimum": "Enter the minimum pressure from the data sheet of this equipment to check it.",
+    "tooLowFull": "Not enough pressure even with the tank full: {{available}} bar available, {{needed}} bar needed. At least {{height}} m more height is needed: raise the tank, or choose equipment made for a lower pressure.",
+    "tooLowEmpty": "Not enough pressure as the tank empties: {{available}} bar with the tank almost empty, {{needed}} bar needed. To use the tank down to the bottom, raise it by at least {{height}} m.",
+    "enterHeight": "Enter the tank height to check the pressure with the tank full.",
+    "tooHigh": "Too much pressure: {{available}} bar available, {{allowed}} bar at most for this equipment.",
+    "notesField": "Notes"
+  },
+  "water": {
+    "title": "Watering",
+    "storage": "Total storage",
+    "litres": "{{litres}} L",
+    "tanks_one": "{{count}} tank",
+    "tanks_other": "{{count}} tanks",
+    "noTank": "No tanks",
+    "alerts_one": "{{count}} alert",
+    "alerts_other": "{{count}} alerts",
+    "notConnected": "Beds not connected: {{beds}}",
+    "allConnected": "All beds have a water supply",
+    "diagram": "Connection diagram",
+    "noZone": "No bed connected",
+    "noTanks": "No tanks set up",
+    "pressureByBed": "Pressure by connected bed",
+    "noConnection": "No connected beds. Connect a tank in the watering tab of a bed.",
+    "bed": "Bed",
+    "tank": "Tank",
+    "pressure": "Available pressure",
+    "gravity": {
+      "title": "How gravity pressure is calculated",
+      "metre": "1 metre of height = {{bar}} bar.",
+      "height": "The height is measured from the water level in the tank to the bed being watered.",
+      "levels": "Tank almost empty: water level at the bottom of the tank. Tank full: bottom + tank height.",
+      "minimum": "The minimum pressure of a piece of equipment is on its manufacturer's data sheet: enter it so that the check can compare it."
+    },
+    "stages": {
+      "initial": "Starting",
+      "developpement": "Growing",
+      "pleine": "Full growth",
+      "fin": "End of the crop",
+      "terminee": "Finished (or not yet in place)"
+    },
+    "gaps": {
+      "stade": "set the stage",
+      "surface": "set the area (crops tab of the bed)",
+      "kc": "no Kc in its sheet"
+    },
+    "ok": "OK",
+    "climate": {
+      "missing": "The local climate has not been analysed yet: enter ET0 and rain by hand (or run the analysis on the Local climate page).",
+      "month": "Climate month to use",
+      "use": "Use the local climate",
+      "used": "Taken from the local climate: {{month}}, 1 year in 2 ({{source}}, {{years}} years). You can correct the values.",
+      "usedNoEt0": "Taken from the local climate: {{month}}, 1 year in 2 ({{source}}, {{years}} years); ET0 is not available from this source, enter it yourself. You can correct the values.",
+      "sources": {
+        "open-meteo": "Open-Meteo",
+        "meteo-france": "Météo-France weather station"
+      }
+    },
+    "need": {
+      "title": "Water needs of the beds",
+      "et0": "ET0: reference evapotranspiration (mm per day)",
+      "saveEt0": "Save ET0",
+      "hint": "Weather figure for the current season: enter it, or take it from the local climate (monthly median ÷ number of days). Need = Kc × ET0 × area; 1 mm over 1 m² = 1 L.",
+      "conditions": "<site>{{source}}</site>: well-managed crops in a subhumid climate, to be adjusted in a dry or windy climate.",
+      "empty": "No crops in {{season}}. Add them in the crops tab of a bed.",
+      "cropAndStage": "Crop and stage",
+      "withoutRain": "Need without rain",
+      "stageOf": "Stage: {{plant}}, {{bed}}",
+      "stageMissing": "Set the stage",
+      "detail": "Kc {{kc}} · {{area}} m²",
+      "wholeBed": "(whole bed)",
+      "perDay": "{{litres}} L per day",
+      "notCalculated": "not calculated",
+      "partial": "(partial)"
+    },
+    "autonomy": {
+      "title": "How long the tanks last without rain",
+      "empty": "Connect a tank to a bed to estimate how long it lasts.",
+      "tanks": "Tanks",
+      "beds": "Beds watered",
+      "stock": "Full stock",
+      "duration": "Lasts",
+      "days": "{{days}} days",
+      "unknown": "not calculated (need unknown)",
+      "incomplete": "Needs are incomplete: the tanks will not last this long.",
+      "note": "Assumes full tanks at the start, with no rain, leaks or watering losses."
+    },
+    "roofs": {
+      "title": "Filling from roofs",
+      "rain": "Rain (mm)",
+      "saveRain": "Save the rain",
+      "roof": "Roof draining to {{tank}} (m² on the ground)",
+      "saveRoof": "Save the roof for {{tank}}",
+      "volume": "At most <strong>{{litres}} L</strong> for {{rain}} mm of rain.",
+      "overflow": "At most <strong>{{litres}} L</strong> for {{rain}} mm of rain; the tank holds {{capacity}} L, the rest overflows.",
+      "gap": "Gap: the run-off coefficient of a roof has no source. Losses are not deducted, so the tank will receive less."
+    }
+  },
+  "waterLimits": {
+    "levels": {
+      "vigilance": "Watch",
+      "alerte": "Alert",
+      "alerte_renforcee": "Heightened alert",
+      "crise": "Crisis"
+    },
+    "types": {
+      "AEP": "Drinking water (mains)",
+      "SUP": "Surface water (rivers, lakes)",
+      "SOU": "Groundwater (wells, aquifers)"
+    },
+    "zoneTitle": "{{type}}: {{level}}",
+    "noLevel": "level not given",
+    "zone": "Zone <name>\"{{name}}\"</name>.",
+    "zoneFrom": "Zone <name>\"{{name}}\"</name>, order valid from {{start}}.",
+    "zoneRange": "Zone <name>\"{{name}}\"</name>, order valid from {{start}} to {{end}}.",
+    "order": "Order in force (PDF, in French)",
+    "noOrder": "Order not provided by VigiEau.",
+    "frameworkOrder": "Framework order (PDF, in French)",
+    "measures": "Published measures for households ({{count}}, in French)",
+    "measure": "<strong>{{name}}</strong>: {{description}}",
+    "result": "{{town}} ({{department}}), checked on {{date}}",
+    "noZones": "VigiEau returns no alert zone for this request. Check on <site>vigieau.gouv.fr</site> or at the town hall.",
+    "unavailable": "Restrictions not available: {{reason}}",
+    "title": "Water restrictions in your town (France)",
+    "allow": "Allow requests to VigiEau (French government service)",
+    "offByDefault": "Off by default. The app is complete without it.",
+    "sent": {
+      "title": "<strong>What is sent over the network</strong>, only when you ask for it:",
+      "name": "The town name you enter: data.gouv.fr, <code>{{host}}</code>",
+      "code": "The code of the town you choose: VigiEau, <code>{{host}}</code>",
+      "browser": "As for any web page: your IP address and the name of your browser"
+    },
+    "townName": "Town name",
+    "search": "Find the town",
+    "show": "Show restrictions in {{town}}",
+    "loading": "Request in progress…",
+    "sendPosition": "Send the plot location to VigiEau (accurate to about 100 m)",
+    "noPosition": "Enter the plot location (Administration › Terrain) to identify the right zone.",
+    "noTown": "No town found. Check the spelling, including accents and hyphens.",
+    "towns": "Towns found",
+    "rainwater": "The app does not say whether your stored rainwater is affected: it depends on each order, so read it.",
+    "attribution": "<site>Water restrictions: VigiEau, French Ministry for the Ecological Transition</site>, licence: <licence>{{licence}}</licence>.",
+    "errors": {
+      "severalZones": "This town is split between several alert zones: its code is not enough."
+    }
+  },
+  "network": {
+    "status": "The service answered {{status}}.",
+    "unexpected": "{{service}} sent an unexpected answer."
   }
 }

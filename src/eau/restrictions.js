@@ -4,18 +4,19 @@
 // tels que publiés, elle ne les interprète pas. Facultatif, désactivé par défaut.
 // Accès au réseau injecté (`telecharger`, même contrat que `fetch`).
 import { getSetting, setSetting } from '../db/database.js'
+import i18n from '../i18n'
+import { labels } from '../i18n/labels'
 
 export const HOTE = 'api.vigieau.gouv.fr'
 
 export const ATTRIBUTION = {
-  texte: 'Restrictions d’eau : VigiEau, ministère de la Transition écologique',
   url: 'https://vigieau.gouv.fr',
   licence: 'Licence Ouverte 2.0',
   licenceUrl: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
 }
 
-export const NIVEAUX_GRAVITE = { vigilance: 'Vigilance', alerte: 'Alerte', alerte_renforcee: 'Alerte renforcée', crise: 'Crise' }
-export const TYPES_EAU = { AEP: 'Eau potable (réseau)', SUP: 'Eaux superficielles (rivières, plans d’eau)', SOU: 'Eaux souterraines (puits, nappes)' }
+export const NIVEAUX_GRAVITE = labels('waterLimits.levels', ['vigilance', 'alerte', 'alerte_renforcee', 'crise'])
+export const TYPES_EAU = labels('waterLimits.types', ['AEP', 'SUP', 'SOU'])
 
 const milliemes = v => String(Math.round(Number(v) * 1000) / 1000)
 
@@ -34,11 +35,11 @@ const jour = d => (d ? String(d).slice(0, 10) : null)
 export async function obtenirRestrictions({ commune, position, telecharger = url => fetch(url), maintenant = new Date() }) {
   const r = await telecharger(urlRestrictions({ commune, position }))
   if (r.status === 409) {
-    throw Object.assign(new Error('Cette commune est partagée entre plusieurs zones d’alerte : le code commune ne suffit pas.'), { plusieursZones: true })
+    throw Object.assign(new Error(i18n.t('waterLimits.errors.severalZones')), { plusieursZones: true })
   }
-  if (!r.ok) throw new Error(`Le service a répondu ${r.status}.`)
+  if (!r.ok) throw new Error(i18n.t('network.status', { status: r.status }))
   const corps = await r.json().catch(() => null)
-  if (!Array.isArray(corps)) throw new Error('VigiEau a envoyé une réponse inattendue.')
+  if (!Array.isArray(corps)) throw new Error(i18n.t('network.unexpected', { service: 'VigiEau' }))
   // VigiEau ne garantit pas l'ordre des zones : tri par type d'eau, pour un écran stable
   const ordre = Object.keys(TYPES_EAU)
   const zones = [...corps].sort((a, b) => ordre.indexOf(a.type) - ordre.indexOf(b.type)).map(z => ({

@@ -5,7 +5,7 @@ import SOURCES from './data/sources.json'
 import SOL from './data/sol.json'
 import {
   classeTexture, pourcentagesBocal, lecturePh, vitesseDrainage, lectureDrainage,
-  conseilsSol, lireDiagnostic, enregistrerDiagnostic, supprimerDiagnostic, lireDiagnostics, diagnosticPourZone,
+  METHODES, conseilsSol, lireDiagnostic, enregistrerDiagnostic, supprimerDiagnostic, lireDiagnostics, diagnosticPourZone,
 } from './sol.js'
 
 const IDS = new Set(SOURCES.sources.map(s => s.id))
@@ -17,7 +17,7 @@ describe('données du diagnostic (src/data/sol.json)', () => {
     for (const id of cites) expect(IDS.has(id), id).toBe(true)
   })
   it('chaque méthode porte des étapes et au moins une source', () => {
-    for (const m of Object.values(SOL.methodes)) {
+    for (const m of Object.values(METHODES)) {
       expect(m.etapes.length).toBeGreaterThan(0)
       expect(m.sources.length).toBeGreaterThan(0)
       for (const id of m.sources) expect(IDS.has(id), id).toBe(true)

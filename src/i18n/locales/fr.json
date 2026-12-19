@@ -15,7 +15,12 @@
     "zone": "Zone {{number}}",
     "source": "Source : {{name}}",
     "sources": "Sources : {{names}}.",
-    "separator": " ; "
+    "separator": " ; ",
+    "range": "{{min}} à {{max}}",
+    "openPlan": "Ouvrir le plan",
+    "yes": "Oui",
+    "no": "Non",
+    "removedPlant": "Plante retirée"
   },
   "input": {
     "number": "{{label}} : saisir un nombre entre {{min}} et {{max}}{{unit}}.",
@@ -737,5 +742,532 @@
     "tooOld": "Trop anciennes : conservation d’{{life}}, ces graines ont {{age}} ans.",
     "removeNamed": "Retirer {{name}}",
     "note": "Durées de conservation : {{source}} (recommandation d'un organisme de référence), pour des graines bien sèches gardées au froid dans un récipient étanche. Ailleurs, elles durent moins."
+  },
+  "creation": {
+    "title": "Créer mon potager",
+    "intro": "Les étapes suivent l’ordre de la conception permacole : observer d’abord, du général au détail (Holmgren, principe 7). Chacune se lit dans tes données : un jardin déjà installé garde ce qui est fait, et chaque étape peut se reprendre seule, dans n’importe quel ordre.",
+    "done": "Fait",
+    "toDo": "À faire",
+    "steps": {
+      "terrain": {
+        "title": "Terrain et eau",
+        "text": "Dimensions, orientation, niveaux, cuves et poulailler."
+      },
+      "observer": {
+        "title": "Observer le terrain",
+        "text": "Noter sur le plan la course du soleil, le vent dominant, le ruissellement et les creux de gel (secteurs)."
+      },
+      "zones": {
+        "title": "Placer les zones",
+        "text": "Donner à chaque planche sa zone, selon la fréquence de visite."
+      },
+      "sol": {
+        "title": "Diagnostiquer le sol",
+        "text": "Texture, pH et drainage, par des tests simples à faire soi-même."
+      },
+      "planches": {
+        "title": "Choisir et placer les planches",
+        "text": "Type, dimensions et position de chaque planche."
+      },
+      "plantes": {
+        "title": "Choisir les plantes",
+        "text": "Les cultures de chaque planche pour la saison, et le nombre de plants."
+      },
+      "courses": {
+        "title": "Liste de courses",
+        "text": "Compost, carton, paillis, bois et matériel d’arrosage."
+      }
+    },
+    "buttons": {
+      "admin": "Administration",
+      "soil": "Diagnostic du sol"
+    },
+    "levels_one": "{{count}} niveau",
+    "levels_other": "{{count}} niveaux",
+    "tanks_one": "{{count}} cuve",
+    "tanks_other": "{{count}} cuves",
+    "soilTests_one": "{{count}} diagnostic enregistré.",
+    "soilTests_other": "{{count}} diagnostics enregistrés.",
+    "beds_one": "{{count}} planche. Ajout depuis le plan : bouton « Ajouter un objet ».",
+    "beds_other": "{{count}} planches. Ajout depuis le plan : bouton « Ajouter un objet ».",
+    "notRecorded": "Pas encore noté : {{sectors}}. Ajout depuis le plan : bouton « Ajouter un objet ».",
+    "zonesLater": "Les zones se donnent aux planches : à reprendre une fois les planches placées.",
+    "noZone": "Planches sans zone :",
+    "noType": "Planches sans type :",
+    "noCrop": "Planches sans culture en {{season}} :",
+    "season": "Saison",
+    "noCrops": "Aucune culture pour {{season}}.",
+    "plantsCaption": "Nombre de plants par planche ({{season}})",
+    "bed": "Planche",
+    "plant": "Plante",
+    "plants": "Plants",
+    "calculation": "Calcul",
+    "gridBed": "Grille carrée sur toute la planche, espacement {{spacing}} cm",
+    "gridArea": "Surface de {{area}} m² ÷ espacement², espacement {{spacing}} cm",
+    "entered": "saisi : {{count}}",
+    "plantGaps": {
+      "espacement": "espacement non renseigné dans le catalogue",
+      "surface": "surface de la culture à saisir (plusieurs cultures sur la planche)",
+      "dimensions": "dimensions de la planche à renseigner"
+    },
+    "materials": "Matériaux",
+    "noMaterials": "Aucune quantité calculée : choisir le type et les dimensions des planches.",
+    "cardboard": "Carton : <strong>{{area}} m²</strong> de surface à couvrir ({{beds}}). Surface des planches seule : aucun recouvrement entre cartons n’est ajouté, faute de source.",
+    "timber": "Bois des bacs : <strong>{{area}} m²</strong> de côtés (périmètre × profondeur ; {{beds}}). Géométrie seule : épaisseur et essence à choisir.",
+    "noQuantity": "Sans quantité : {{beds}}.",
+    "noQuantityReasons": {
+      "type": "type de planche à choisir",
+      "tradition": "méthode de tradition : aucune quantité sourcée",
+      "profondeur": "profondeur du bac à renseigner",
+      "dimensions": "dimensions à renseigner"
+    },
+    "equipment": "Matériel d’arrosage",
+    "equipmentHint": "Classement selon la plage annoncée par <strong>un modèle repère</strong> de chaque type (fiche du fabricant), pas selon le modèle que tu achèteras : vérifie sa fiche. Le contrôle de ton propre matériel se fait ensuite dans Arrosage.",
+    "noBeds": "Aucune planche.",
+    "pressureUnknown": {
+      "non-raccordee": "aucune cuve raccordée : pression inconnue.",
+      "niveau-cuve-inconnu": "niveau de la cuve inconnu : pression non calculée.",
+      "niveau-planche-inconnu": "niveau de la planche inconnu : pression non calculée."
+    },
+    "pressureRange": "Pression disponible : {{empty}} bar cuve presque vide, {{full}} bar cuve pleine.",
+    "pressureEmpty": "Pression disponible : {{empty}} bar cuve presque vide (cuve pleine non calculée : hauteur de cuve inconnue).",
+    "status": {
+      "fonctionne": "le modèle repère fonctionne, même cuve presque vide",
+      "cuve-pleine": "le modèle repère ne fonctionne que cuve assez pleine",
+      "insuffisant": "le modèle repère ne fonctionne pas : pression trop faible",
+      "trop": "pression au-dessus du maximum du modèle repère",
+      "sans-plage": "pas de plage de pression relevée"
+    },
+    "typeStatus": "<strong>{{type}}</strong> : {{status}}",
+    "filter": "Filtre conseillé en amont du goutte-à-goutte et du tuyau poreux (fabricants)."
+  },
+  "soilTest": {
+    "title": "Diagnostic du sol",
+    "intro": "Trois tests simples à faire soi-même : la texture, le pH et le drainage. Leurs résultats orientent le choix des planches. Chaque méthode vient d'un organisme de référence ; une analyse de laboratoire reste plus précise.",
+    "methodsTitle": "Les tests, pas à pas",
+    "material": "<strong>Matériel :</strong> {{material}}",
+    "limit": "Limite : {{limit}}",
+    "sourcesLabel": "Sources :",
+    "notTested": "— Non testé",
+    "texture": "Texture",
+    "jar": "Bocal",
+    "ph": "pH",
+    "vinegar": "Vinaigre",
+    "drainage": "Drainage",
+    "waterTable": "Nappe",
+    "layers": "Couches",
+    "jarReading": "{{sand}} % de sable, {{silt}} % de limon, {{clay}} % d'argile ; la classe se lit dans le triangle des textures de l'USDA.",
+    "phReading": "{{ph}} : {{band}}.",
+    "phOutside": "{{ph}} : hors des bandes publiées par la RHS (3 à 8), aucune lecture proposée.",
+    "fizzes": "La terre mousse : elle contient du calcaire libre.",
+    "noFizz": "Pas de mousse : pas de calcaire libre détecté.",
+    "speed": "{{speed}} cm/h.",
+    "highWaterTable": "Haute (eau apparue dans la fosse en une nuit).",
+    "impermeableLayer": "Couche imperméable sous la terre.",
+    "confirmRemove": "Supprimer le diagnostic du {{date}} ?",
+    "editTitle": "Modifier le diagnostic",
+    "recordTitle": "Noter un diagnostic",
+    "newForm": "Nouveau diagnostic",
+    "whereWhen": "Où et quand",
+    "date": "Date",
+    "part": "Partie du terrain",
+    "wholePlot": "Terrain entier",
+    "zoneOption": "Zone {{number}} — {{frequency}}",
+    "ball": "La terre forme-t-elle une boule ?",
+    "ribbon": "Forme-t-elle un ruban ?",
+    "ribbonLength": "Longueur du ruban (cm)",
+    "feel": "Au toucher",
+    "feels": {
+      "rugueux": "Rugueuse (on sent des grains)",
+      "doux": "Douce (comme de la farine)",
+      "neutre": "Ni l'un ni l'autre"
+    },
+    "jarSand": "Bocal : sable (cm)",
+    "jarSilt": "Bocal : limon (cm)",
+    "jarClay": "Bocal : argile (cm)",
+    "phMeasured": "pH mesuré",
+    "phWith": "Mesuré avec",
+    "phMethods": {
+      "kit": "Un kit",
+      "labo": "Un laboratoire"
+    },
+    "vinegarQuestion": "La terre mousse-t-elle au vinaigre ?",
+    "drainageTest": "Test fait",
+    "drainageTests": {
+      "trou30": "Trou de 30 cm",
+      "fosse60": "Fosse de 60 cm"
+    },
+    "drop": "Baisse du niveau (cm)",
+    "hours": "En combien d'heures",
+    "waterLeft": "Reste-t-il de l'eau après 24 h ?",
+    "waterTableQuestion": "Eau apparue en une nuit (nappe haute) ?",
+    "layerQuestion": "Couche imperméable sous la terre ?",
+    "notes": "Notes",
+    "notesLine": "Notes : {{notes}}",
+    "recorded": "Diagnostics notés",
+    "empty": "Aucun diagnostic noté.",
+    "testTitle": "{{where}}, {{date}}",
+    "editNamed": "Modifier le diagnostic {{title}}",
+    "removeNamed": "Supprimer le diagnostic {{title}}",
+    "delete": "Supprimer",
+    "forBeds": "Pour les planches",
+    "dateMissing": "Saisir la date du diagnostic.",
+    "resultMissing": "Noter au moins un résultat de test.",
+    "sandLayer": "Couche de sable",
+    "siltLayer": "Couche de limon",
+    "clayLayer": "Couche d'argile",
+    "methods": {
+      "boudin": {
+        "title": "Texture : test du boudin (au toucher)",
+        "material": "Une poignée de terre, de l'eau.",
+        "steps": [
+          "Prendre environ 25 g de terre, la mouiller et la malaxer jusqu'à ce qu'elle se modèle (trop mouillée : ajouter de la terre sèche ; trop sèche : un peu d'eau).",
+          "Former une boule d'environ 3 cm. Si elle ne tient pas, le sol est sableux : le test s'arrête là.",
+          "Placer la boule entre le pouce et l'index et pousser la terre vers le haut pour former un ruban, jusqu'à ce qu'il casse sous son poids. Si aucun ruban ne se forme : sable limoneux.",
+          "Mesurer la longueur du ruban au moment où il casse.",
+          "Mouiller un peu de terre dans la paume et la frotter : rugueuse (on sent des grains), douce (comme de la farine), ou ni l'un ni l'autre."
+        ],
+        "limit": "Demande un peu d'entraînement ; ne donne pas les pourcentages de sable, limon et argile."
+      },
+      "bocal": {
+        "title": "Texture : test du bocal (facultatif)",
+        "material": "Un bocal droit et transparent, une règle, un feutre.",
+        "steps": [
+          "Tamiser la terre pour retirer cailloux, racines et débris.",
+          "Remplir le bocal de terre au quart (CSU) ou au tiers (Clemson), puis d'eau jusqu'aux trois quarts. CSU ajoute une cuillère à café de produit lave-vaisselle en poudre non moussant.",
+          "Fermer et secouer fort (CSU : 10 à 15 minutes), puis poser le bocal à plat sans le bouger.",
+          "Marquer le haut du sable après 1 minute, celui du limon après 2 heures, celui de l'argile quand l'eau est redevenue claire (48 heures selon Clemson ; 1 à 3 jours, parfois des semaines, selon CSU).",
+          "Mesurer l'épaisseur de chaque couche. Le pourcentage d'une couche est son épaisseur divisée par l'épaisseur totale ; la classe se lit ensuite dans le triangle des textures de l'USDA."
+        ],
+        "limit": "Les deux sources diffèrent sur la quantité de terre et le produit dispersant."
+      },
+      "ph": {
+        "title": "pH",
+        "material": "Un kit de mesure du pH (jardinerie) ou un laboratoire d'analyse.",
+        "steps": [
+          "Prélever la terre en suivant la notice du kit ou du laboratoire, pour avoir un échantillon représentatif. Pour un laboratoire, Québec.ca conseille 6 prélèvements entre 15 et 30 cm de profondeur, mélangés, environ 250 ml, de préférence à l'automne.",
+          "Ne pas mesurer dans les 3 mois qui suivent un apport de chaux, d'engrais ou de matière organique : le résultat serait faussé.",
+          "Le kit donne une bonne indication ; le laboratoire est plus fiable.",
+          "Verser un peu de vinaigre sur la terre : si elle mousse, elle contient du calcaire libre, que les kits ne détectent pas toujours."
+        ],
+        "limit": "Les tests maison (papier tournesol, bicarbonate et vinaigre, eau de chou rouge) indiquent seulement si le sol est acide ou alcalin, sans valeur chiffrée."
+      },
+      "trou30": {
+        "title": "Drainage : trou de 30 cm",
+        "material": "Une bêche, de l'eau, une règle, une montre.",
+        "steps": [
+          "Creuser un trou de 30 cm de profondeur et de la largeur d'une bêche ; griffer le fond et les parois pour enlever la terre lissée par l'outil.",
+          "Remplir le trou d'eau une première fois et mouiller les abords, pour saturer la terre autour.",
+          "Attendre 24 heures.",
+          "Remplir de nouveau le trou et mesurer de combien le niveau baisse, et en combien de temps."
+        ],
+        "limit": "Le rythme conseillé vaut pour beaucoup de plantations ; aucune des sources lues ne donne de seuil « trop rapide »."
+      },
+      "fosse60": {
+        "title": "Drainage : fosse de 60 cm (complément)",
+        "material": "Une bêche, une bâche pour couvrir la fosse.",
+        "steps": [
+          "Creuser une fosse à bords droits d'environ 60 cm de profondeur, la couvrir contre la pluie et la laisser une nuit.",
+          "Si de l'eau est apparue au fond, la nappe est haute.",
+          "Sinon, remplir la fosse d'eau, la couvrir et attendre 24 heures : s'il reste de l'eau, le drainage est mauvais.",
+          "Regarder les parois : les racines occupent surtout les 50 premiers centimètres. Noter une couche dure qu'elles ne traversent pas, ou une argile ou une roche imperméable sous la terre."
+        ],
+        "limit": "Plus long à creuser que le trou de 30 cm, mais montre la nappe et les couches du sol."
+      }
+    },
+    "classes": {
+      "sable": "Sableux",
+      "sable-limoneux": "Sable limoneux",
+      "limon-sableux": "Limon sableux",
+      "limon-silteux": "Limon silteux",
+      "limon": "Limon",
+      "limon-argilo-sableux": "Limon argilo-sableux",
+      "limon-argilo-silteux": "Limon argilo-silteux",
+      "limon-argileux": "Limon argileux",
+      "argile-sableuse": "Argile sableuse",
+      "argile-silteuse": "Argile silteuse",
+      "argile": "Argile"
+    },
+    "families": {
+      "limon": "Famille des limons",
+      "limon-argileux": "Famille des limons argileux",
+      "argile": "Famille des argiles"
+    },
+    "grades": {
+      "grossiere": "Texture grossière : souvent sèche et pauvre, draine très vite.",
+      "moyenne": "Texture moyenne : ne limite ni les racines ni la circulation de l'eau et de l'air.",
+      "fine": "Texture fine : fertile, mais peut former des couches imperméables."
+    },
+    "phBands": {
+      "tres-acide": {
+        "label": "Très acide",
+        "reading": "Chauler pour remonter le pH au-dessus de 5."
+      },
+      "acide": {
+        "label": "Acide",
+        "reading": "Convient aux plantes de terre de bruyère ; chauler seulement pour cultiver d'autres plantes."
+      },
+      "moderement-acide": {
+        "label": "Modérément acide",
+        "reading": "6,5 est le meilleur pH généraliste : nutriments les plus disponibles, vie du sol la plus active. En général, rien à ajouter."
+      },
+      "alcalin": {
+        "label": "Alcalin",
+        "reading": "Choisir des plantes qui tolèrent l'alcalin : phosphore, fer et manganèse sont moins disponibles (jaunissement des feuilles). La hernie du chou y est plus rare."
+      }
+    },
+    "phVegetables": "Pour un potager, un pH de 6 à 6,5 convient dans la plupart des cas.",
+    "drainageReadings": {
+      "lent": "De l'eau reste après 24 heures : le drainage est trop lent.",
+      "bon": "Entre 2,5 et 5 cm par heure : le rythme conseillé pour beaucoup de plantations.",
+      "plus-lent": "Plus lent que le rythme conseillé (2,5 à 5 cm par heure).",
+      "plus-rapide": "Plus rapide que le rythme conseillé (2,5 à 5 cm par heure). Les sources lues ne donnent pas de seuil « trop rapide »."
+    },
+    "advice": {
+      "bac-impermeable": "Terre posée sur une argile ou une roche imperméable : bêcher n'aidera pas ; des bacs surélevés peuvent être nécessaires.",
+      "bac-nappe": "Nappe haute : beaucoup de plantes poussent mieux en bacs surélevés ; sinon, un drainage est à prévoir.",
+      "drainage-lent": "Drainage lent : apporter de la matière organique, environ une brouette par mètre carré pour un effet net. Le sable et le gravier sont rarement efficaces sur une argile.",
+      "fine-mo": "Texture fine (riche en argile) : la matière organique la divise en grumeaux (cohérent avec l'apport de compost d'une planche sans travail du sol). Sable et gravier sont rarement efficaces.",
+      "grossiere-mo": "Texture grossière (sableuse) : la matière organique la lie et retient l'eau (cohérent avec l'apport de compost d'une planche sans travail du sol).",
+      "grossiere-arrosage": "Texture grossière (sableuse) : le sol sèche vite ; prévoir d'arroser et de nourrir plus souvent.",
+      "calcaire": "Sol calcaire (la terre mousse au vinaigre) : choisir des plantes qui tolèrent l'alcalin ; un tel sol ne s'acidifie pratiquement pas.",
+      "tres-acide": "pH très acide : chauler pour le remonter au-dessus de 5. La dose se lit sur l'étiquette du produit ou dans le rapport du laboratoire : aucune source lue ne la donne."
+    }
+  },
+  "equipment": {
+    "types": {
+      "goutte-a-goutte": "Goutte-à-goutte classique",
+      "goutteur-autoregulant": "Goutteurs autorégulants",
+      "tuyau-poreux": "Tuyau poreux",
+      "micro-aspersion": "Micro-aspersion",
+      "oya": "Oyas (jarres enterrées)",
+      "programmateur-electrovanne": "Programmateur à électrovanne",
+      "programmateur-bille": "Programmateur à vanne à bille",
+      "filtre": "Filtre",
+      "regulateur": "Régulateur de pression",
+      "raccord-cuve": "Raccords de cuve"
+    },
+    "notes": {
+      "goutte-a-goutte": "Le débit des goutteurs baisse avec la pression : la cuve qui se vide arrose moins.",
+      "goutteur-autoregulant": "Sous leur minimum, ils ne régulent plus : peu adaptés à la gravité.",
+      "tuyau-poreux": "Les écarts entre modèles sont grands : seule la fiche du vôtre compte.",
+      "oya": "Aucune plage de pression relevée. L'efficacité des oyas n'est pas non plus sourcée.",
+      "programmateur-electrovanne": "L'électrovanne a besoin de pression pour s'ouvrir : en gravitaire elle reste en général fermée.",
+      "filtre": "Aucune plage de pression relevée. Les fabricants le conseillent en amont du goutte-à-goutte et du tuyau poreux.",
+      "regulateur": "Aucune plage de pression relevée. Le kit gravitaire DIG GF100 ne l'utilise que sur un robinet sous pression, pas sur une cuve.",
+      "raccord-cuve": "Aucune plage de pression relevée."
+    },
+    "models": {
+      "dig-gf100": {
+        "name": "Kit gravitaire DIG GF100",
+        "stated": "2 à 15 PSI"
+      },
+      "dig-autoregulant": {
+        "name": "DIG B301 / B302 sur piquet",
+        "stated": "10 à 40 PSI (la même page écrit aussi 15 PSI)"
+      },
+      "blusoak": {
+        "name": "BluSoak (prévu pour la gravité)",
+        "stated": "2 à 8 PSI"
+      },
+      "claber-poreux": {
+        "name": "Claber 90350",
+        "stated": "0,5 à 2 bar"
+      },
+      "dig-micro-asperseur": {
+        "name": "DIG 507-1B",
+        "stated": "20 à 50 PSI"
+      },
+      "rain-amico": {
+        "name": "Rain Amico D",
+        "stated": "1 à 6 bar"
+      },
+      "rain-simplicita-zero": {
+        "name": "Rain Simplicita Zero",
+        "stated": "0 à 6 bar (un article du même fabricant écrit 8 bar)"
+      }
+    },
+    "other": "Autre",
+    "bar": "{{pressure}} bar",
+    "barFrom": "à partir de {{pressure}} bar",
+    "reference": "{{model}} : <strong>{{range}}</strong> (annoncé : {{stated}})",
+    "filter": "Filtre conseillé en amont (fabricants).",
+    "minPressure": "Pression minimale",
+    "maxPressure": "Pression maximale",
+    "minAboveMax": "La pression minimale dépasse la maximale.",
+    "inService": "En service",
+    "outOfService": "Hors service",
+    "brand": "Marque",
+    "model": "Modèle",
+    "type": "Type",
+    "toSpecify": "{{type}} (à préciser)",
+    "active": "Actif",
+    "minField": "Pression minimale (bar)",
+    "maxField": "Pression maximale (bar)",
+    "source": "Source de ces valeurs",
+    "sourceExample": "Notice, emballage, site du fabricant…",
+    "hint": "Reprenez la fiche de votre modèle. 1 bar = 14,5 PSI.",
+    "beds": "Planches arrosées avec ce matériel",
+    "noBeds": "Aucune planche.",
+    "notesExample": "Débit, raccords…",
+    "save": "Sauver",
+    "removeNamed": "Supprimer {{name}}",
+    "title": "Matériel d'arrosage",
+    "new": "Nouveau matériel",
+    "empty": "Aucun matériel déclaré. Ajoute tes programmateurs, tuyaux poreux, etc.",
+    "check": "Contrôle du matériel par planche",
+    "checkHint": "Cochez les planches arrosées dans la fiche d'un matériel pour les contrôler.",
+    "equipment": "Matériel",
+    "verdict": "Verdict",
+    "notConnected": "Planche raccordée à aucune cuve : rien à contrôler.",
+    "enough": "Pression suffisante, cuve pleine comme presque vide.",
+    "enterMinimum": "Saisissez la pression minimale de la fiche de ce matériel pour la contrôler.",
+    "tooLowFull": "Pression insuffisante même cuve pleine : {{available}} bar disponibles, {{needed}} bar demandés. Il manque au moins {{height}} m de dénivelé : surélever la cuve ou choisir un matériel prévu pour une pression plus basse.",
+    "tooLowEmpty": "Pression insuffisante quand la cuve se vide : {{available}} bar cuve presque vide, {{needed}} bar demandés. Pour tenir jusqu'au fond, surélever la cuve d'au moins {{height}} m.",
+    "enterHeight": "Renseignez la hauteur de la cuve pour juger le cas cuve pleine.",
+    "tooHigh": "Pression trop forte : {{available}} bar disponibles, {{allowed}} bar au plus pour ce matériel.",
+    "notesField": "Notes"
+  },
+  "water": {
+    "title": "Gestion de l'arrosage",
+    "storage": "Stockage total",
+    "litres": "{{litres}} L",
+    "tanks_one": "{{count}} cuve",
+    "tanks_other": "{{count}} cuves",
+    "noTank": "Aucune cuve",
+    "alerts_one": "{{count}} alerte",
+    "alerts_other": "{{count}} alertes",
+    "notConnected": "Planches non connectées : {{beds}}",
+    "allConnected": "Toutes les planches sont alimentées",
+    "diagram": "Schéma logique",
+    "noZone": "Aucune zone connectée",
+    "noTanks": "Aucune cuve configurée",
+    "pressureByBed": "Pression par planche raccordée",
+    "noConnection": "Aucune planche raccordée. Raccorde une cuve depuis l'onglet irrigation d'une planche.",
+    "bed": "Planche",
+    "tank": "Cuve",
+    "pressure": "Pression disponible",
+    "gravity": {
+      "title": "Calcul de la pression gravitaire",
+      "metre": "1 mètre de dénivelé = {{bar}} bar.",
+      "height": "Le dénivelé se mesure entre le niveau de l'eau dans la cuve et la planche arrosée.",
+      "levels": "Cuve presque vide : niveau d'eau au fond de la cuve. Cuve pleine : fond + hauteur de la cuve.",
+      "minimum": "Le minimum de pression d'un matériel dépend de sa fiche fabricant : saisissez-le pour que le contrôle le compare."
+    },
+    "stages": {
+      "initial": "Démarrage",
+      "developpement": "En croissance",
+      "pleine": "Pleine croissance",
+      "fin": "Fin de culture",
+      "terminee": "Terminée (ou pas encore en place)"
+    },
+    "gaps": {
+      "stade": "stade à préciser",
+      "surface": "surface à préciser (onglet cultures de la planche)",
+      "kc": "Kc non renseigné dans sa fiche"
+    },
+    "ok": "OK",
+    "climate": {
+      "missing": "Pas encore de climat du terrain analysé : ET0 et pluie se saisissent à la main (ou lancez l'analyse dans Climat du terrain).",
+      "month": "Mois du climat à reprendre",
+      "use": "Reprendre du climat du terrain",
+      "used": "Repris du climat du terrain : {{month}}, 1 année sur 2 ({{source}}, {{years}} ans). Vous pouvez corriger les valeurs.",
+      "usedNoEt0": "Repris du climat du terrain : {{month}}, 1 année sur 2 ({{source}}, {{years}} ans) ; ET0 non disponible avec cette source, à saisir. Vous pouvez corriger les valeurs.",
+      "sources": {
+        "open-meteo": "Open-Meteo",
+        "meteo-france": "station Météo-France"
+      }
+    },
+    "need": {
+      "title": "Besoin en eau des planches",
+      "et0": "ET0 : évapotranspiration de référence (mm par jour)",
+      "saveEt0": "Enregistrer l'ET0",
+      "hint": "Donnée météo de la saison en cours : à saisir, ou reprise du climat du terrain (médiane du mois ÷ nombre de jours). Besoin = Kc × ET0 × surface, 1 mm sur 1 m² = 1 L.",
+      "conditions": "<site>{{source}}</site> : cultures bien conduites en climat subhumide, à ajuster en climat sec ou venté.",
+      "empty": "Aucune culture en {{season}}. Ajoutez-les dans l'onglet cultures d'une planche.",
+      "cropAndStage": "Culture et stade",
+      "withoutRain": "Besoin sans pluie",
+      "stageOf": "Stade : {{plant}}, {{bed}}",
+      "stageMissing": "Stade à préciser",
+      "detail": "Kc {{kc}} · {{area}} m²",
+      "wholeBed": "(toute la planche)",
+      "perDay": "{{litres}} L par jour",
+      "notCalculated": "non calculé",
+      "partial": "(partiel)"
+    },
+    "autonomy": {
+      "title": "Autonomie sans pluie",
+      "empty": "Raccordez une cuve à une planche pour estimer son autonomie.",
+      "tanks": "Cuves",
+      "beds": "Planches arrosées",
+      "stock": "Stock plein",
+      "duration": "Autonomie",
+      "days": "{{days}} jours",
+      "unknown": "non calculée (besoin inconnu)",
+      "incomplete": "Besoin incomplet : la durée réelle est plus courte.",
+      "note": "Cuves pleines au départ, sans pluie, fuites ni pertes d'arrosage."
+    },
+    "roofs": {
+      "title": "Remplissage par les toitures",
+      "rain": "Pluie (mm)",
+      "saveRain": "Enregistrer la pluie",
+      "roof": "Toiture vers {{tank}} (m² au sol)",
+      "saveRoof": "Enregistrer la toiture de {{tank}}",
+      "volume": "Au plus <strong>{{litres}} L</strong> pour {{rain}} mm de pluie.",
+      "overflow": "Au plus <strong>{{litres}} L</strong> pour {{rain}} mm de pluie ; la cuve en contient {{capacity}}, le reste déborde.",
+      "gap": "Lacune : le coefficient de ruissellement d'une toiture n'est pas sourcé. Les pertes ne sont pas déduites, la cuve recevra moins."
+    }
+  },
+  "waterLimits": {
+    "levels": {
+      "vigilance": "Vigilance",
+      "alerte": "Alerte",
+      "alerte_renforcee": "Alerte renforcée",
+      "crise": "Crise"
+    },
+    "types": {
+      "AEP": "Eau potable (réseau)",
+      "SUP": "Eaux superficielles (rivières, plans d’eau)",
+      "SOU": "Eaux souterraines (puits, nappes)"
+    },
+    "zoneTitle": "{{type}} : {{level}}",
+    "noLevel": "niveau non indiqué",
+    "zone": "Zone <name>« {{name}} »</name>.",
+    "zoneFrom": "Zone <name>« {{name}} »</name>, arrêté valable du {{start}}.",
+    "zoneRange": "Zone <name>« {{name}} »</name>, arrêté valable du {{start}} au {{end}}.",
+    "order": "Arrêté en vigueur (PDF)",
+    "noOrder": "Arrêté non fourni par VigiEau.",
+    "frameworkOrder": "Arrêté-cadre (PDF)",
+    "measures": "Mesures publiées pour les particuliers ({{count}})",
+    "measure": "<strong>{{name}}</strong> : {{description}}",
+    "result": "{{town}} ({{department}}), consulté le {{date}}",
+    "noZones": "VigiEau ne renvoie aucune zone d'alerte pour cette demande. Vérifiez sur <site>vigieau.gouv.fr</site> ou en mairie.",
+    "unavailable": "Restrictions indisponibles : {{reason}}",
+    "title": "Restrictions d'eau de la commune",
+    "allow": "Autoriser la consultation de VigiEau (service de l'État)",
+    "offByDefault": "Désactivée par défaut. Sans elle, l'application reste complète.",
+    "sent": {
+      "title": "<strong>Ce qui part sur le réseau</strong>, seulement quand vous le demandez :",
+      "name": "Le nom de commune saisi : data.gouv.fr, <code>{{host}}</code>",
+      "code": "Le code de la commune choisie : VigiEau, <code>{{host}}</code>",
+      "browser": "Comme pour toute page web : votre adresse IP et le nom de votre navigateur"
+    },
+    "townName": "Nom de la commune",
+    "search": "Chercher la commune",
+    "show": "Voir les restrictions à {{town}}",
+    "loading": "Consultation en cours…",
+    "sendPosition": "Envoyer la position du terrain à VigiEau (précision d'environ 100 m)",
+    "noPosition": "Renseignez la position du terrain (Administration › Terrain) pour désigner la bonne zone.",
+    "noTown": "Aucune commune trouvée. Vérifiez l'orthographe, accents et traits d'union compris.",
+    "towns": "Communes trouvées",
+    "rainwater": "L'application ne dit pas si votre eau de pluie stockée est concernée : cela dépend de chaque arrêté, lisez-le.",
+    "attribution": "<site>Restrictions d’eau : VigiEau, ministère de la Transition écologique</site>, licence <licence>{{licence}}</licence>.",
+    "errors": {
+      "severalZones": "Cette commune est partagée entre plusieurs zones d’alerte : le code commune ne suffit pas."
+    }
+  },
+  "network": {
+    "status": "Le service a répondu {{status}}.",
+    "unexpected": "{{service}} a envoyé une réponse inattendue."
   }
 }

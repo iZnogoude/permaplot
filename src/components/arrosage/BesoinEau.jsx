@@ -1,6 +1,7 @@
 // Besoin en eau, autonomie des cuves et remplissage par les toitures (CDC F1.5).
 // ET0 et pluie : saisies à la main, ou reprises d'un mois du climat du terrain (F2.5, #28).
 import { useState } from 'react'
+import { useTranslation, Trans } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../AppContext'
 import { db, getSetting, setSetting } from '../../db/database'
@@ -8,23 +9,14 @@ import { besoinPlanche, autonomieCuves, remplissageToiture, STADES } from '../..
 import { sourceDe, niveauDe } from '../../catalogue/catalogue'
 import { BORNES, lireChamps, texteSaisie } from '../../saisie'
 import { derniereAnalyse, eauProposee } from '../../climat'
-import { MOIS } from '../../gel'
+import { formatNumber, formatRange, monthName } from '../../i18n/format'
 
-const nombre = (v, decimales = 0) => v.toLocaleString('fr-FR', { maximumFractionDigits: decimales })
-
-function etendue({ min, max }, unite, decimales = 0) {
-  const [a, b] = [nombre(min, decimales), nombre(max, decimales)]
-  return a === b ? `${a} ${unite}` : `${a} à ${b} ${unite}`
-}
-
-const MANQUES = {
-  stade: 'stade à préciser',
-  surface: 'surface à préciser (onglet cultures de la planche)',
-  kc: 'Kc non renseigné dans sa fiche',
-}
+const decimales = maximumFractionDigits => ({ maximumFractionDigits })
+const MOIS = Array.from({ length: 12 }, (_, i) => i + 1)
 
 /** Champ numérique enregistré à la demande, avec son message d'erreur. */
 function ChampEnregistre({ libelle, borne, valeur, onEnregistrer, nomBouton }) {
+  const { t } = useTranslation()
   const [texte, setTexte] = useState(texteSaisie(valeur))
   const [erreur, setErreur] = useState('')
 
@@ -39,36 +31,36 @@ function ChampEnregistre({ libelle, borne, valeur, onEnregistrer, nomBouton }) {
   return (
     <form className="eau-champ" onSubmit={enregistrer} noValidate>
       <label>{libelle}<input inputMode="decimal" value={texte} onChange={e => setTexte(e.target.value)} /></label>
-      <button type="submit" className="btn-secondary small" aria-label={nomBouton}>OK</button>
+      <button type="submit" className="btn-secondary small" aria-label={nomBouton}>{t('water.ok')}</button>
       {erreur && <p className="field-error" role="alert">{erreur}</p>}
     </form>
   )
 }
 
-const SOURCES_CLIMAT = { 'open-meteo': 'Open-Meteo', 'meteo-france': 'station Météo-France' }
-
 /** Reprise de l'ET0 et de la pluie d'un mois du climat du terrain : le jardinier choisit et valide. */
 function RepriseClimat({ meteo, onReprendre }) {
+  const { t } = useTranslation()
   const analyse = useLiveQuery(derniereAnalyse, [], null)
   const [mois, setMois] = useState(() => new Date().getMonth() + 1)
   if (!analyse?.eau) {
-    return <p className="muted small">Pas encore de climat du terrain analysé : ET0 et pluie se saisissent à la main (ou lancez l&apos;analyse dans Climat du terrain).</p>
+    return <p className="muted small">{t('water.climate.missing')}</p>
   }
   const o = meteo.origine
   return (
     <div className="eau-champ">
-      <label>Mois du climat à reprendre
+      <label>{t('water.climate.month')}
         <select value={mois} onChange={e => setMois(Number(e.target.value))}>
-          {MOIS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+          {MOIS.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
         </select>
       </label>
       <button type="button" className="btn-secondary small" onClick={() => onReprendre(eauProposee(analyse, mois), analyse)}>
-        Reprendre du climat du terrain
+        {t('water.climate.use')}
       </button>
       {o && (
         <p className="muted small">
-          Repris du climat du terrain : {MOIS[o.mois - 1]}, 1 année sur 2 ({SOURCES_CLIMAT[o.source] ?? o.source}, {o.saisons} ans)
-          {o.sansEt0 && ' ; ET0 non disponible avec cette source, à saisir'}. Vous pouvez corriger les valeurs.
+          {t(o.sansEt0 ? 'water.climate.usedNoEt0' : 'water.climate.used', {
+            month: monthName(o.mois), source: t(`water.climate.sources.${o.source}`, { defaultValue: o.source }), years: o.saisons,
+          })}
         </p>
       )}
     </div>
@@ -76,6 +68,7 @@ function RepriseClimat({ meteo, onReprendre }) {
 }
 
 export default function BesoinEau() {
+  const { t } = useTranslation()
   const { planches, cuves, connexions, reloadTerrain } = useApp()
   const saison = new Date().getFullYear()
   const cultures = useLiveQuery(() => db.cultures.where('saison').equals(saison).toArray(), [saison], [])
@@ -112,50 +105,51 @@ export default function BesoinEau() {
   return (
     <>
       <section className="eau-section" aria-labelledby="titre-besoin">
-        <h3 id="titre-besoin">Besoin en eau des planches</h3>
+        <h3 id="titre-besoin">{t('water.need.title')}</h3>
         <RepriseClimat meteo={meteo} onReprendre={reprendreClimat} />
-        <ChampEnregistre key={`et0-${meteo.et0MmJour}`} libelle="ET0 : évapotranspiration de référence (mm par jour)" borne={BORNES.et0MmJour}
-          valeur={meteo.et0MmJour} onEnregistrer={v => enregistrerMeteo('et0MmJour', v)} nomBouton="Enregistrer l'ET0" />
+        <ChampEnregistre key={`et0-${meteo.et0MmJour}`} libelle={t('water.need.et0')} borne={BORNES.et0MmJour}
+          valeur={meteo.et0MmJour} onEnregistrer={v => enregistrerMeteo('et0MmJour', v)} nomBouton={t('water.need.saveEt0')} />
         <p className="muted small">
-          Donnée météo de la saison en cours : à saisir, ou reprise du climat du terrain (médiane du mois ÷ nombre de jours). Besoin = Kc × ET0 × surface, 1 mm sur 1 m² = 1 L.{' '}
+          {t('water.need.hint')}{' '}
           <span className={`niveau-badge niveau-${fao.niveau}`} title={niveau.sens}>{niveau.libelle}</span>{' '}
-          <a href={fao.url} target="_blank" rel="noreferrer">{fao.court}</a> : cultures bien conduites en climat
-          subhumide, à ajuster en climat sec ou venté.
+          <Trans i18nKey="water.need.conditions" values={{ source: fao.court }}
+            components={{ site: <a href={fao.url} target="_blank" rel="noreferrer" /> }} />
         </p>
         {avecCultures.length === 0
-          ? <p className="panel-empty">Aucune culture en {saison}. Ajoutez-les dans l&apos;onglet cultures d&apos;une planche.</p>
+          ? <p className="panel-empty">{t('water.need.empty', { season: saison })}</p>
           : (
             <table className="admin-table">
-              <thead><tr><th>Planche</th><th>Culture et stade</th><th>Besoin sans pluie</th></tr></thead>
+              <thead><tr><th>{t('water.bed')}</th><th>{t('water.need.cropAndStage')}</th><th>{t('water.need.withoutRain')}</th></tr></thead>
               <tbody>
                 {avecCultures.map(({ planche, cultures: siennes, besoin }) => (
                   <tr key={planche.id}>
                     <td>{planche.nom}</td>
                     <td>
                       {siennes.map(c => {
-                        const nom = plantes.find(p => p.id === c.planteId)?.nom ?? 'Plante retirée'
+                        const nom = plantes.find(p => p.id === c.planteId)?.nom ?? t('common.removedPlant')
                         const detail = besoin.details.find(d => d.culture.id === c.id)
                         const manque = besoin.manques.find(m => m.culture.id === c.id)
                         return (
                           <div key={c.id} className="eau-culture">
                             <label>{nom}
                               <select value={c.stade ?? ''} onChange={e => choisirStade(c.id, e.target.value)}
-                                aria-label={`Stade : ${nom}, ${planche.nom}`}>
-                                <option value="">Stade à préciser</option>
+                                aria-label={t('water.need.stageOf', { plant: nom, bed: planche.nom })}>
+                                <option value="">{t('water.need.stageMissing')}</option>
                                 {Object.entries(STADES).map(([cle, libelle]) => <option key={cle} value={cle}>{libelle}</option>)}
                               </select>
                             </label>
                             <span className="muted small">
-                              {detail && `Kc ${etendue(detail.kc, '', 2).trim()} · ${nombre(detail.surfaceM2, 2)} m²${detail.touteLaPlanche ? ' (toute la planche)' : ''}`}
-                              {manque && MANQUES[manque.raison]}
+                              {detail && t('water.need.detail', { kc: formatRange(detail.kc, decimales(2)), area: formatNumber(detail.surfaceM2, decimales(2)) })}
+                              {detail?.touteLaPlanche && ` ${t('water.need.wholeBed')}`}
+                              {manque && t(`water.gaps.${manque.raison}`)}
                             </span>
                           </div>
                         )
                       })}
                     </td>
                     <td>
-                      {besoin.litresJour ? etendue(besoin.litresJour, 'L par jour', 1) : 'non calculé'}
-                      {besoin.litresJour && besoin.manques.length > 0 && <small className="warn-text"> (partiel)</small>}
+                      {besoin.litresJour ? t('water.need.perDay', { litres: formatRange(besoin.litresJour, decimales(1)) }) : t('water.need.notCalculated')}
+                      {besoin.litresJour && besoin.manques.length > 0 && <small className="warn-text"> {t('water.need.partial')}</small>}
                     </td>
                   </tr>
                 ))}
@@ -165,54 +159,53 @@ export default function BesoinEau() {
       </section>
 
       <section className="eau-section" aria-labelledby="titre-autonomie">
-        <h3 id="titre-autonomie">Autonomie sans pluie</h3>
+        <h3 id="titre-autonomie">{t('water.autonomy.title')}</h3>
         {reseaux.length === 0
-          ? <p className="panel-empty">Raccordez une cuve à une planche pour estimer son autonomie.</p>
+          ? <p className="panel-empty">{t('water.autonomy.empty')}</p>
           : (
             <table className="admin-table">
-              <thead><tr><th>Cuves</th><th>Planches arrosées</th><th>Stock plein</th><th>Autonomie</th></tr></thead>
+              <thead><tr>{['tanks', 'beds', 'stock', 'duration'].map(c => <th key={c}>{t(`water.autonomy.${c}`)}</th>)}</tr></thead>
               <tbody>
                 {reseaux.map(r => (
                   <tr key={r.cuves.map(c => c.id).join('-')}>
                     <td>{r.cuves.map(c => c.nom).join(', ')}</td>
                     <td>{r.planches.map(p => p.nom).join(', ')}</td>
-                    <td>{nombre(r.stockL)} L</td>
+                    <td>{t('water.litres', { litres: formatNumber(r.stockL, decimales(0)) })}</td>
                     <td>
-                      {r.jours ? etendue(r.jours, 'jours') : 'non calculée (besoin inconnu)'}
-                      {r.jours && r.incomplet && <p className="warn-text small">Besoin incomplet : la durée réelle est plus courte.</p>}
+                      {r.jours ? t('water.autonomy.days', { days: formatRange(r.jours, decimales(0)) }) : t('water.autonomy.unknown')}
+                      {r.jours && r.incomplet && <p className="warn-text small">{t('water.autonomy.incomplete')}</p>}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           )}
-        <p className="muted small">Cuves pleines au départ, sans pluie, fuites ni pertes d&apos;arrosage.</p>
+        <p className="muted small">{t('water.autonomy.note')}</p>
       </section>
 
       <section className="eau-section" aria-labelledby="titre-toitures">
-        <h3 id="titre-toitures">Remplissage par les toitures</h3>
-        <ChampEnregistre key={`pluie-${meteo.pluieMm}`} libelle="Pluie (mm)" borne={BORNES.pluieMm} valeur={meteo.pluieMm}
-          onEnregistrer={v => enregistrerMeteo('pluieMm', v)} nomBouton="Enregistrer la pluie" />
-        {cuves.length === 0 && <p className="panel-empty">Aucune cuve configurée</p>}
+        <h3 id="titre-toitures">{t('water.roofs.title')}</h3>
+        <ChampEnregistre key={`pluie-${meteo.pluieMm}`} libelle={t('water.roofs.rain')} borne={BORNES.pluieMm} valeur={meteo.pluieMm}
+          onEnregistrer={v => enregistrerMeteo('pluieMm', v)} nomBouton={t('water.roofs.saveRain')} />
+        {cuves.length === 0 && <p className="panel-empty">{t('water.noTanks')}</p>}
         {cuves.map(c => {
           const litres = remplissageToiture(c.surfaceToitureM2, meteo.pluieMm)
           return (
             <div key={c.id} className="eau-toiture">
-              <ChampEnregistre key={`toit-${c.surfaceToitureM2}`} libelle={`Toiture vers ${c.nom} (m² au sol)`} borne={BORNES.surfaceToitureM2}
+              <ChampEnregistre key={`toit-${c.surfaceToitureM2}`} libelle={t('water.roofs.roof', { tank: c.nom })} borne={BORNES.surfaceToitureM2}
                 valeur={c.surfaceToitureM2} onEnregistrer={v => enregistrerToiture(c.id, v)}
-                nomBouton={`Enregistrer la toiture de ${c.nom}`} />
+                nomBouton={t('water.roofs.saveRoof', { tank: c.nom })} />
               {litres !== null && (
                 <p>
-                  Au plus <strong>{nombre(litres)} L</strong> pour {nombre(meteo.pluieMm, 1)} mm de pluie
-                  {litres > c.capaciteL && ` ; la cuve en contient ${nombre(c.capaciteL)}, le reste déborde`}.
+                  <Trans i18nKey={litres > c.capaciteL ? 'water.roofs.overflow' : 'water.roofs.volume'} components={{ strong: <strong /> }}
+                    values={{ litres: formatNumber(litres, decimales(0)), rain: formatNumber(meteo.pluieMm, decimales(1)), capacity: formatNumber(c.capaciteL ?? 0, decimales(0)) }} />
                 </p>
               )}
             </div>
           )
         })}
         <p className="warn-text small">
-          Lacune : le coefficient de ruissellement d&apos;une toiture n&apos;est pas sourcé. Les pertes ne sont pas
-          déduites, la cuve recevra moins.
+          {t('water.roofs.gap')}
         </p>
       </section>
     </>
