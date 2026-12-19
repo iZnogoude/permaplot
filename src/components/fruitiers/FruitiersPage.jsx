@@ -1,11 +1,14 @@
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useApp } from '../../AppContext'
 import { GROUPES, fruitiersLivres, ficheDeLEssence } from '../../catalogue/fruitiers'
+import { compareText } from '../../i18n/format'
+import { fruitSheet } from '../../i18n/sheets'
 import FicheFruitier from './FicheFruitier'
 
 // ─── Page Fruitiers et vivaces (CDC F2.9, #36) ────────────────────────────────
 
-const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr')
+const parNom = (a, b) => compareText(a.nom, b.nom)
 
 function Groupe({ titre, fiches }) {
   const id = useId()
@@ -18,19 +21,17 @@ function Groupe({ titre, fiches }) {
 }
 
 function VosArbres({ arbres, fiches }) {
+  const { t } = useTranslation()
   const id = useId()
   if (!arbres?.length) return null
   return (
     <section className="groupe-sante" aria-labelledby={id}>
-      <h3 id={id}>Vos arbres du plan</h3>
+      <h3 id={id}>{t('fruits.yourTrees')}</h3>
       <ul className="small">
         {arbres.map(a => {
           const fiche = ficheDeLEssence(a.essence, fiches)
-          return (
-            <li key={a.id}>
-              {a.essence || 'Arbre sans essence'} : {fiche ? `fiche ${fiche.nom} ci-dessous` : 'aucune fiche'}
-            </li>
-          )
+          const tree = a.essence || t('fruits.noSpecies')
+          return <li key={a.id}>{fiche ? t('fruits.treeSheet', { tree, sheet: fiche.nom }) : t('fruits.treeNoSheet', { tree })}</li>
         })}
       </ul>
     </section>
@@ -39,15 +40,12 @@ function VosArbres({ arbres, fiches }) {
 
 export default function FruitiersPage() {
   const { arbres } = useApp()
-  const { fiches } = fruitiersLivres()
+  const { t } = useTranslation()
+  const fiches = fruitiersLivres().fiches.map(fruitSheet)
   return (
     <div className="page-calendrier page-sante">
-      <h2>Fruitiers et vivaces</h2>
-      <p className="muted small">
-        Taille, espacement et récolte des arbres fruitiers, petits fruits et aromatiques vivaces.
-        Chaque valeur porte son niveau de preuve et renvoie à la page lue. Les sources sont
-        britanniques ou belges : dans le sud de la France, les récoltes viennent plus tôt.
-      </p>
+      <h2>{t('fruits.title')}</h2>
+      <p className="muted small">{t('fruits.intro')}</p>
       <VosArbres arbres={arbres} fiches={fiches} />
       {Object.entries(GROUPES).map(([groupe, titre]) => (
         <Groupe key={groupe} titre={titre} fiches={fiches.filter(f => f.groupe === groupe).sort(parNom)} />

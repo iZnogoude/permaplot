@@ -5,13 +5,16 @@ import { screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import PLANTS from '../data/plantes.json'
 import COMPANIONS from '../data/associations.json'
 import PESTS from '../data/ravageurs.json'
+import FRUITS from '../data/fruitiers.json'
 import { db, setSetting } from '../db/database'
 import { doublures } from '../a11y/axe'
 import { formulation } from '../catalogue/associations'
+import { ficheDeLEssence, formaterPlage } from '../catalogue/fruitiers'
 import { changeLanguage, DEFAULT_LANGUAGE } from './index'
 import plantsEn from './sheets/plants.en.json'
 import companionsEn from './sheets/companions.en.json'
 import pestsEn from './sheets/pests.en.json'
+import fruitsEn from './sheets/fruits.en.json'
 import { plantName, familyName, storedFamily } from './sheets'
 import { frenchLeft, openPage } from './frenchLeft'
 
@@ -80,6 +83,45 @@ describe('pests, diseases and beneficial animals', () => {
     await u.selectOptions(screen.getByLabelText('For the plant'), 'Borage')
     await screen.findByText(/^No sheet mentions this plant/)
   })
+})
+
+describe('fruit trees, soft fruit and perennial herbs', () => {
+  it('every sheet has the same texts as in French, with the same figures', () => {
+    expect(Object.keys(fruitsEn.sheets)).toEqual(FRUITS.fiches.map(f => f.cle))
+    for (const f of FRUITS.fiches) {
+      const own = fruitsEn.sheets[f.cle]
+      expect(own.nom && own.mots.length, f.cle).toBeTruthy()
+      for (const k of ['espacement', 'taille', 'recolte', 'aSavoir', 'lacunes']) {
+        expect((own[k] ?? []).map(numbers), `${f.cle} ${k}`).toEqual((f[k] ?? []).map(v => numbers(v.texte ?? v)))
+      }
+      for (const p of f.porteGreffes ?? []) expect(fruitsEn.vigour[p.vigueur], p.nom).toBeTruthy()
+    }
+  })
+
+  it('finds the sheet of a tree by its English or French name, in both languages', async () => {
+    const key = species => ficheDeLEssence(species)?.cle ?? null
+    for (const language of ['en', 'fr']) {
+      await changeLanguage(language)
+      for (const f of FRUITS.fiches) expect(key(fruitsEn.sheets[f.cle].nom), f.cle).toBe(f.cle)
+      expect(['Apple tree Cox', 'cherries', 'Red currant', 'Apple mint', 'Pommier'].map(key)).toEqual(['pommier', 'cerisier', 'groseillier', 'menthe', 'pommier'])
+      expect(['Oak', 'Cherry laurel', 'Strawberry tree', 'Pineapple', 'Bay willow'].map(key)).toEqual([null, null, null, null, null])
+    }
+  })
+
+  it('page: every sheet, with rootstocks and the trees on the plan', async () => {
+    for (const t of db.tables) await t.clear()
+    await setSetting('terrain', { nom: 'Test', longueur: 20, largeur: 10, nord: 0 })
+    await setSetting('wizardDone', true)
+    await db.arbres.bulkAdd([{ essence: 'Pear tree', x: 0, y: 0 }, { essence: 'Oak', x: 0, y: 0 }, { essence: '', x: 0, y: 0 }])
+    const { body, check } = await openPage('Fruit trees and perennials')
+    await screen.findByText('Pear tree: see the Pear sheet below')
+    expect(body.textContent).toMatch(/Oak: no sheet.*Tree with no species: no sheet/)
+    expect(body.querySelectorAll('.fiche-sante')).toHaveLength(FRUITS.fiches.length)
+    expect(screen.getByRole('table', { name: 'Rootstocks for Pear', hidden: true }).textContent).toMatch(/Quince Cdwarfing2\.5 to 3 m3 m4 years/)
+    expect(screen.getAllByText('Differing opinion').length).toBeGreaterThan(0)
+    expect(formaterPlage({ min: 4.5, max: null })).toBe('more than 4.5 m')
+    await check()
+  }, 20000)
 })
 
 describe('at display time', () => {

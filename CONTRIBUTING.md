@@ -70,12 +70,13 @@ app so that it works offline.
 
 The **sheets** are translated apart from the interface, in `src/i18n/sheets/`, by the `cle` of
 each entry: plant names and notes (`plants.en.json`), companion planting (`companions.en.json`),
-pests, diseases and beneficial animals (`pests.en.json`). `src/data` and the database keep the
-French text, shown when a translation is missing. When you add or change an entry in `src/data`,
-update its English text too: `npm test` checks that every text is there, with the same figures.
+pests, diseases and beneficial animals (`pests.en.json`), fruit trees and perennials
+(`fruits.en.json`, with the words that link a tree on the plan to its sheet). `src/data` and the
+database keep the French text, shown when a translation is missing. When you add or change an
+entry in `src/data`, update its English text too: `npm test` checks that every text is there,
+with the same figures.
 
-The fruit tree page, the fruit tree and green manure sheets and the descriptions of the sources
-are still in French only. They are marked with `lang="fr"` for screen readers until they are done.
+The green manure sheets and the descriptions of the sources are still in French only. They are marked with `lang="fr"` for screen readers until they are done.
 
 ## Set up the project
 

@@ -1,0 +1,538 @@
+{
+  "sheets": {
+    "pommier": {
+      "nom": "Apple",
+      "mots": [
+        "apple",
+        "apple tree"
+      ],
+      "espacement": [
+        "Without a known rootstock, by form: bush 2 to 4 m, half-standard 5 to 7 m, standard 10 m.",
+        "Trained form (wall, fence): plant about 30 cm from the foot of the wall."
+      ],
+      "taille": [
+        "Free-standing tree (bush, standard): in winter.",
+        "Trained form (cordon, espalier, fan): in late summer.",
+        "Prune in dry weather; avoid pruning in the winter after a heavy crop (biennial bearing)."
+      ],
+      "recolte": [
+        "Pick when the fruit has swollen, colours up and tastes sweet: it comes away with a gentle twist, stalk included.",
+        "October to November."
+      ],
+      "aSavoir": [
+        "Pollination: another variety flowering at the same time nearby, or a self-fertile variety.",
+        "Full sun, sheltered site without late frosts; fertile soil that does not stay waterlogged."
+      ],
+      "lacunes": [
+        "Harvest months missing from the RHS page: the only source is Brussels Environment (Belgian climate, later than the south of France)."
+      ]
+    },
+    "poirier": {
+      "nom": "Pear",
+      "mots": [
+        "pear",
+        "pear tree"
+      ],
+      "espacement": [
+        "Quince C or Eline: 2.5 to 3.5 m; Quince A: 3.5 to 5.5 m (wider than the \"Rootstocks\" page, also from the RHS: keep to the wide range).",
+        "Espalier or fan: at least 3.6 m; cordons: about 75 cm.",
+        "Without a known rootstock, by form: bush 2 to 4 m, half-standard 5 to 7 m, standard 10 m."
+      ],
+      "taille": [
+        "Free-standing tree: in winter; trained form: in late summer.",
+        "Prune in dry weather; avoid pruning in the winter after a heavy crop (biennial bearing)."
+      ],
+      "recolte": [
+        "Pick just before full ripeness, still firm; finishes ripening in storage (a week for early varieties, months for late ones).",
+        "August to October."
+      ],
+      "aSavoir": [
+        "Most need another pear variety in flower at the same time, unless the variety is self-fertile or partly self-fertile.",
+        "Sunny, sheltered, without late frosts."
+      ],
+      "lacunes": [
+        "Harvest months missing from the RHS page: the only source is Brussels Environment (Belgian climate, later than the south of France)."
+      ]
+    },
+    "prunier": {
+      "nom": "Plum",
+      "mots": [
+        "plum",
+        "plum tree"
+      ],
+      "espacement": [
+        "Without a known rootstock, by form: bush 2 to 4 m, half-standard 5 to 7 m, standard 10 m.",
+        "Against a wall: 25 to 35 cm from the wall."
+      ],
+      "taille": [
+        "Never while dormant, nor in mid or late autumn: risk of silver leaf and bacterial canker.",
+        "Young tree: early spring, after bud burst; mature tree: in summer; fan: early summer and just after the harvest.",
+        "In dry weather, with at least two dry days forecast.",
+        "Stone fruit trees: preferably during the harvest; pruning in winter leaves them more exposed to pests and diseases.",
+        "Different opinion: prune in winter or as soon as the harvest is over, ideally from September to November."
+      ],
+      "recolte": [
+        "Summer and early autumn; ripe when well coloured and gives under gentle pressure; pick over several times.",
+        "July to September."
+      ],
+      "aSavoir": [
+        "Many varieties are self-fertile; the others need a variety that flowers at the same time.",
+        "Fertile soil, ideally slightly acid (pH 6 to 6.5), that does not dry out without being waterlogged."
+      ]
+    },
+    "cerisier": {
+      "nom": "Cherry",
+      "mots": [
+        "cherry",
+        "cherries",
+        "cherry tree",
+        "sweet cherry",
+        "sour cherry",
+        "morello"
+      ],
+      "espacement": [
+        "Without a known rootstock, by form: bush 2 to 4 m, half-standard 5 to 7 m, standard 10 m.",
+        "Against a wall: 25 to 35 cm from the wall."
+      ],
+      "taille": [
+        "Just after the harvest, usually in late July or August: lower risk of silver leaf and canker.",
+        "Young tree: formative pruning in early spring. In dry weather.",
+        "Stone fruit trees: preferably during the harvest; pruning in winter leaves them more exposed to pests and diseases.",
+        "Different opinion: prune in winter or as soon as the harvest is over, ideally from September to November."
+      ],
+      "recolte": [
+        "From early summer, depending on the variety; does not ripen after picking: pick when fully ripe, holding the stalk.",
+        "June to July."
+      ],
+      "aSavoir": [
+        "Sour cherries are self-fertile; so are many modern sweet cherries, the others need a pollinator.",
+        "Deep, fertile, well-drained soil, ideal pH 6.5 to 6.7; sour cherries tolerate partial shade."
+      ],
+      "lacunes": [
+        "Harvest months missing from the RHS page: the only source is Brussels Environment (Belgian climate, later than the south of France)."
+      ]
+    },
+    "pecher": {
+      "nom": "Peach and nectarine",
+      "mots": [
+        "peach",
+        "peaches",
+        "nectarine"
+      ],
+      "espacement": [
+        "Fan: 3.5 to 5 m wide, about 2 m high; 20 to 30 cm from a wall."
+      ],
+      "taille": [
+        "In spring or summer only (silver leaf, bacterial canker), in dry weather.",
+        "Young tree: at bud burst, early spring; mature fan: spring and after the harvest; free-standing tree: in summer after the harvest.",
+        "Stone fruit trees: preferably during the harvest; pruning in winter leaves them more exposed to pests and diseases.",
+        "Different opinion: prune in winter or as soon as the harvest is over, ideally from September to November."
+      ],
+      "recolte": [
+        "July to September depending on the variety; ripe when well coloured, when the flesh gives near the stalk and it comes away easily."
+      ],
+      "aSavoir": [
+        "Self-fertile; hand pollination recommended.",
+        "Flowers sensitive to frost: fleece or hessian at night, removed during the day.",
+        "South- or south-west-facing wall; deep, fertile, well-drained soil.",
+        "Nectarine: same rules (self-fertile, pruning in spring or summer, harvest usually from July to September)."
+      ],
+      "lacunes": [
+        "Spacing between trees missing from the RHS pages, apart from rootstocks."
+      ]
+    },
+    "abricotier": {
+      "nom": "Apricot",
+      "mots": [
+        "apricot"
+      ],
+      "espacement": [
+        "Fan: about 1.8 to 2 m high and 3.5 to 5 m wide (the page also gives 4 m); about 30 cm from a wall."
+      ],
+      "taille": [
+        "In spring or summer only (silver leaf, bacterial canker), in dry weather. Mature tree: after the harvest; young tree: early spring.",
+        "Stone fruit trees: preferably during the harvest; pruning in winter leaves them more exposed to pests and diseases.",
+        "Different opinion: prune in winter or as soon as the harvest is over, ideally from September to November."
+      ],
+      "recolte": [
+        "Late July to August; soft, well-coloured fruit that comes away easily.",
+        "July to August."
+      ],
+      "aSavoir": [
+        "Self-fertile; hand pollination recommended.",
+        "Flowers sensitive to frost: fleece at night; avoid sites with hard frosts.",
+        "South-, south-west- or west-facing wall; deep, fertile soil, moist but well drained."
+      ],
+      "lacunes": [
+        "Spacing between trees missing from the RHS pages, apart from rootstocks."
+      ]
+    },
+    "figuier": {
+      "nom": "Fig",
+      "mots": [
+        "fig"
+      ],
+      "espacement": [
+        "Fan: about 3.5 m wide and 1.8 m high; at least 20 cm from the wall."
+      ],
+      "taille": [
+        "Twice a year: in spring and in early summer; pinch out the tips in summer. Irritant sap: wear gloves."
+      ],
+      "recolte": [
+        "Usually one harvest in late summer, two in a warm position or under glass; ripe when the skin is soft and the fig hangs down.",
+        "July to August (\"Italian fig tree\")."
+      ],
+      "aSavoir": [
+        "No pollination needed.",
+        "Restrict the roots so that it fruits: pit about 60 cm square lined with slabs.",
+        "Protect the small figs in winter (straw, fleece); spring is the ideal planting time."
+      ],
+      "lacunes": [
+        "Spacing between trees and rootstock missing from the RHS page."
+      ]
+    },
+    "cognassier": {
+      "nom": "Quince",
+      "mots": [
+        "quince"
+      ],
+      "espacement": [
+        "Mature: 3 to 4.5 m high and wide depending on the rootstock (Quince A semi-dwarfing, C and Eline dwarfing)."
+      ],
+      "taille": [
+        "Mature tree: light pruning in winter, while dormant, if needed. Fruits at the tips of the shoots: do not cut last year's tips; remove suckers."
+      ],
+      "recolte": [
+        "October to November, before the first frost, when the fruit turns from light yellow to golden and is fragrant; leave to ripen for 6 to 8 weeks, keeps for 2 to 3 months."
+      ],
+      "aSavoir": [
+        "Self-fertile: a single tree is enough; starts to crop at about 5 to 6 years.",
+        "Flowers late in spring: vulnerable to late frosts."
+      ],
+      "lacunes": [
+        "Spacing between trees missing from the RHS page."
+      ]
+    },
+    "framboisier": {
+      "nom": "Raspberry",
+      "mots": [
+        "raspberry",
+        "raspberries"
+      ],
+      "espacement": [
+        "40 to 60 cm between plants, 1.5 to 2 m between rows, depending on the variety.",
+        "50 cm within the row, trained on two wires (60 and 150 cm above the ground)."
+      ],
+      "taille": [
+        "Summer varieties: cut the canes that have fruited to ground level, just after the harvest. Autumn varieties: cut everything to ground level in February."
+      ],
+      "recolte": [
+        "Summer varieties: from June, until September for late ones. Autumn varieties: from August, often until October.",
+        "Summer: late June to early August; autumn: late August to mid-October."
+      ],
+      "aSavoir": [
+        "Slightly acid soil, pH 6 to 6.7; crops well for up to 10 years.",
+        "Planting from November to March when there is no frost, late autumn being ideal."
+      ]
+    },
+    "cassissier": {
+      "nom": "Blackcurrant",
+      "mots": [
+        "blackcurrant",
+        "black currant"
+      ],
+      "espacement": [
+        "1.5 to 1.8 m, more for vigorous varieties."
+      ],
+      "taille": [
+        "Every winter; from 4 years old, cut up to a third of the oldest stems at the base (fruits on young wood). When planting, cut all the stems back to 1 to 2 buds."
+      ],
+      "recolte": [
+        "From midsummer, depending on the variety.",
+        "July to August."
+      ],
+      "aSavoir": [
+        "Planting from late October to March, unless the soil is frozen or waterlogged."
+      ]
+    },
+    "groseillier": {
+      "nom": "Redcurrant and whitecurrant",
+      "mots": [
+        "redcurrant",
+        "red currant",
+        "whitecurrant",
+        "white currant"
+      ],
+      "espacement": [
+        "Bush 1.2 to 1.5 m; cordon 30 to 40 cm; fan 1.5 m."
+      ],
+      "taille": [
+        "Bush: late winter or early spring, as an open goblet of about ten branches; cordon and fan: in summer too.",
+        "February to early March when there is no frost; remove main branches over 4 years old; keep the bush at 1.25 to 1.40 m."
+      ],
+      "recolte": [
+        "From July, depending on the variety.",
+        "Mid-June to September, depending on the variety."
+      ],
+      "aSavoir": [
+        "Planting from November to March; avoid sites with late frosts.",
+        "A mature bush gives 3 to 5 kg of currants."
+      ]
+    },
+    "groseillier-maquereau": {
+      "nom": "Gooseberry",
+      "mots": [
+        "gooseberry",
+        "gooseberries"
+      ],
+      "espacement": [
+        "Bush or standard 1.2 to 1.5 m; cordon 30 to 38 cm; fan 1 to 1.5 m."
+      ],
+      "taille": [
+        "Twice a year, in summer and in winter."
+      ],
+      "recolte": [
+        "June: pick every other fruit while green, for cooking; July to August: the rest, ripe. Late June to early August depending on the variety."
+      ],
+      "aSavoir": [
+        "At least 10 to 15 years of good crops once established."
+      ]
+    },
+    "ronce": {
+      "nom": "Blackberry (and hybrid berries)",
+      "mots": [
+        "blackberry",
+        "blackberries",
+        "bramble"
+      ],
+      "espacement": [
+        "Moderately vigorous varieties 2.5 to 3.5 m; very vigorous ones up to 4 m. Wires every 45 cm, the first 45 cm above the ground.",
+        "Vigorous varieties: 3 to 5 m within the row; less vigorous ones: 2 to 3 m."
+      ],
+      "taille": [
+        "Every year after the harvest: cut the canes that have fruited at the base (the fruit grows on last year's canes)."
+      ],
+      "recolte": [
+        "From midsummer to early autumn, depending on the variety.",
+        "August to September."
+      ],
+      "aSavoir": [
+        "Bare-root planting from mid-autumn to early spring."
+      ]
+    },
+    "myrtillier": {
+      "nom": "Blueberry",
+      "mots": [
+        "blueberry",
+        "blueberries"
+      ],
+      "espacement": [
+        "1 to 2 m depending on the mature size of the variety."
+      ],
+      "taille": [
+        "Little in the first two years; then from November to March, ideally late February to early March; keep about a third old, a third medium and a third young stems."
+      ],
+      "recolte": [
+        "From midsummer to early autumn, depending on the variety.",
+        "July to October."
+      ],
+      "aSavoir": [
+        "Acid soil (ericaceous), ideal pH 4.5 to 5.5; in a pot, peat-free ericaceous compost."
+      ]
+    },
+    "fraisier": {
+      "nom": "Strawberry",
+      "mots": [
+        "strawberry",
+        "strawberries"
+      ],
+      "espacement": [
+        "35 to 40 cm, rows about 75 cm apart; in a pot, about 20 cm."
+      ],
+      "taille": [
+        "Summer-fruiting varieties: after the harvest, cut the old leaves to about 10 cm above the crown. Perpetual varieties: only dead or diseased leaves at the end of the season."
+      ],
+      "recolte": [
+        "Summer-fruiting: early June to early August; perpetual: from early summer to early autumn.",
+        "Summer-fruiting varieties: a very heavy crop for about 4 weeks."
+      ],
+      "aSavoir": [
+        "Replant every 3 to 4 years: the bed crops well for up to 4 years.",
+        "Planting recommended in August to September (also in spring)."
+      ]
+    },
+    "thym": {
+      "nom": "Thyme",
+      "mots": [
+        "thyme"
+      ],
+      "espacement": [
+        "20 to 30 cm depending on the variety."
+      ],
+      "taille": [
+        "Lightly in mid to late spring and/or after flowering; not into old wood. Creeping thyme: very lightly after flowering."
+      ],
+      "recolte": [
+        "All year round (evergreen); best flavour in spring and summer."
+      ],
+      "aSavoir": [
+        "Replace old plants after a few years.",
+        "Planting from mid-spring to early summer; in rainy climates, cover with a cloche in winter."
+      ]
+    },
+    "romarin": {
+      "nom": "Rosemary",
+      "mots": [
+        "rosemary"
+      ],
+      "espacement": [
+        "At least 45 cm."
+      ],
+      "taille": [
+        "Lightly every year after flowering; not into old wood."
+      ],
+      "recolte": [
+        "All year round; best flavour in late spring and summer."
+      ],
+      "aSavoir": [
+        "Replace every 7 to 8 years.",
+        "Once established, withstands about -8 °C; fleece in severe cold.",
+        "High-risk host of the bacterium Xylella fastidiosa: the RHS recommends plants grown in the United Kingdom."
+      ]
+    },
+    "sauge": {
+      "nom": "Sage",
+      "mots": [
+        "sage"
+      ],
+      "espacement": [
+        "At least 30 cm; 30 to 90 cm high and wide depending on the variety."
+      ],
+      "taille": [
+        "Lightly every year in mid to late spring; cut faded flower stems in late summer; not into bare wood."
+      ],
+      "recolte": [
+        "All year round; best flavour in spring and summer."
+      ],
+      "aSavoir": [
+        "Becomes woody after 6 to 7 years: plan cuttings to replace it."
+      ]
+    },
+    "ciboulette": {
+      "nom": "Chives",
+      "mots": [
+        "chives",
+        "chive"
+      ],
+      "espacement": [
+        "Clumps at least 15 cm apart; seedlings thinned to 15 to 20 cm."
+      ],
+      "taille": [
+        "After flowering, cut the flower stems at the base, or cut the clump back to about 5 cm for new leaves."
+      ],
+      "recolte": [
+        "From late spring until it dies back in autumn; edible flowers."
+      ],
+      "aSavoir": [
+        "Divide every 3 to 4 years; self-seeds easily."
+      ]
+    },
+    "menthe": {
+      "nom": "Mint",
+      "mots": [
+        "mint",
+        "apple mint"
+      ],
+      "taille": [
+        "After flowering, cut back to about 5 cm; old stems: from late autumn to spring."
+      ],
+      "recolte": [
+        "From late spring to autumn: young tips, often."
+      ],
+      "aSavoir": [
+        "Invasive (rhizomes): in a pot, or in a buried bottomless container.",
+        "Divide or repot every few years."
+      ],
+      "lacunes": [
+        "Spacing missing from the RHS page."
+      ]
+    },
+    "origan": {
+      "nom": "Oregano",
+      "mots": [
+        "oregano"
+      ],
+      "espacement": [
+        "At least 20 to 30 cm."
+      ],
+      "taille": [
+        "In late spring; cut the flower stems once faded."
+      ],
+      "recolte": [
+        "From late spring to autumn."
+      ],
+      "aSavoir": [
+        "Origanum vulgare and its varieties are hardy; other species are less so.",
+        "Divide in spring or after flowering."
+      ]
+    },
+    "laurier-sauce": {
+      "nom": "Bay laurel",
+      "mots": [
+        "bay laurel",
+        "bay tree",
+        "sweet bay"
+      ],
+      "taille": [
+        "Hard pruning in mid to late spring; topiary in summer; remove frosted wood in spring."
+      ],
+      "recolte": [
+        "All year round (evergreen)."
+      ],
+      "aSavoir": [
+        "In the ground, can exceed 10 m if not pruned.",
+        "Hardy, but shelter pots in severe cold."
+      ],
+      "lacunes": [
+        "Spacing missing from the RHS page."
+      ]
+    },
+    "rhubarbe": {
+      "nom": "Rhubarb",
+      "mots": [
+        "rhubarb"
+      ],
+      "espacement": [
+        "75 to 90 cm; forms a clump 1.5 m wide or more."
+      ],
+      "taille": [
+        "Remove flower stems as soon as they appear; in autumn, let the leaves dry, then remove them."
+      ],
+      "recolte": [
+        "From April to May to late June to early July; at most a third of the stems; nothing the first year, a little the second."
+      ],
+      "aSavoir": [
+        "Divide about every 5 years; hardy, with no winter protection needed."
+      ]
+    }
+  },
+  "homonyms": [
+    "cherry laurel",
+    "cherry plum",
+    "plum yew",
+    "strawberry tree",
+    "strawberry guava"
+  ],
+  "rootstocks": {
+    "Cognassier C": "Quince C",
+    "Cognassier A": "Quince A"
+  },
+  "vigour": {
+    "extrêmement nanisant": "extremely dwarfing",
+    "nanisant": "dwarfing",
+    "semi-nanisant": "semi-dwarfing",
+    "semi-vigoureux": "semi-vigorous",
+    "vigoureux": "vigorous",
+    "très vigoureux": "very vigorous"
+  }
+}
