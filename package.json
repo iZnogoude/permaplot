@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "lint": "eslint . --max-warnings 22",
     "verifier:confidentialite": "node scripts/verifier-confidentialite.mjs",
-    "verifier:licences": "node scripts/licences.mjs"
+    "verifier:licences": "node scripts/licences.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",

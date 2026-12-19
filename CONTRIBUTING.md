@@ -104,6 +104,13 @@ npm run lint        # ESLint (React, hooks)
   there are more: **don't raise the limit**, and lower it (`--max-warnings` in
   `package.json`) when you fix some.
 
+## README screenshots
+
+When a change is visible on the plan, the calendar or the watering screen, take the
+screenshots again: `npm run build`, then `npm run screenshots` (needs Google Chrome or
+Chromium; set `CHROME` to its path if it is not found). The script uses an example garden in
+a temporary browser profile and writes to `docs/screenshots/`.
+
 ## Project rules
 
 - **Accessibility** (requirements §5): everything outside the drawn plan works from the
