@@ -12,8 +12,10 @@ export const LANGUAGES = [
   { code: 'en', label: 'English (beta)', locale: 'en-GB' },
 ]
 
-// French stays the default, whatever the browser's language, until every screen is translated.
+// French is the reference: a text missing from another language is shown in French.
 export const DEFAULT_LANGUAGE = 'fr'
+// For a browser set to none of the languages above.
+export const INTERNATIONAL_LANGUAGE = 'en'
 export const STORAGE_KEY = 'permaplot.language'
 
 const isSupported = code => LANGUAGES.some(l => l.code === code)
@@ -23,11 +25,19 @@ const isSupported = code => LANGUAGES.some(l => l.code === code)
 export function storedLanguage() {
   try {
     const code = globalThis.localStorage?.getItem(STORAGE_KEY)
-    return isSupported(code) ? code : DEFAULT_LANGUAGE
+    return isSupported(code) ? code : null
   } catch {
-    return DEFAULT_LANGUAGE
+    return null
   }
 }
+
+/** First language of the browser that the app has ("fr-CA" gives "fr"), in the user's order. */
+export function browserLanguage(languages = globalThis.navigator?.languages ?? []) {
+  return languages.map(tag => tag.toLowerCase().split('-')[0]).find(isSupported) ?? INTERNATIONAL_LANGUAGE
+}
+
+/** Language at start-up: the one chosen on this device, otherwise the browser's. */
+export const startLanguage = () => storedLanguage() ?? browserLanguage()
 
 export async function changeLanguage(code) {
   if (!isSupported(code)) return
@@ -43,7 +53,7 @@ i18n.on('languageChanged', code => {
 
 i18n.use(initReactI18next).init({
   resources: { fr: { translation: fr }, en: { translation: en } },
-  lng: storedLanguage(),
+  lng: startLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   initAsync: false, // translations are already here: ready before the first render
   interpolation: { escapeValue: false }, // React already escapes

@@ -18,7 +18,8 @@ des cuves d'eau de pluie.
   niveau de preuve (prouvé, reconnu, tradition, mythe).
 - **Libre** : licence [AGPL-3.0](LICENSE). Les contributions sont bienvenues.
 
-> **L'application existe en français et en anglais** (*English (beta)* dans le menu des langues).
+> **L'application existe en français et en anglais** et s'ouvre dans la
+> langue du navigateur (en anglais si ce n'est ni l'une ni l'autre). Le menu des langues permet d'en changer.
 > Les textes anglais restent à relire : les corrections sont bienvenues.
 
 > **État : en développement actif.** Votre potager vit dans votre navigateur : vider ses
