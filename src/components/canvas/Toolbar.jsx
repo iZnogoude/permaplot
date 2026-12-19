@@ -1,15 +1,48 @@
-import React, { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useApp } from '../../AppContext'
 import {
   Sprout, Map, Droplets, Settings, ZoomIn, ZoomOut,
-  Maximize2, Eye, EyeOff, Plus, Layers, Trees, Pipette,
-  LayoutGrid, Bird, Waves, Filter, ChevronDown, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen, Sun, Apple
+  Maximize2, Eye, EyeOff, Plus, Layers, Trees,
+  LayoutGrid, Bird, Waves, Filter, CalendarDays, ShoppingBasket, Wind, Bean, Bug, Info, Repeat, Shovel, Thermometer, ListChecks, CloudSun, CloudRain, NotebookPen, Sun, Apple
 } from 'lucide-react'
 import { db } from '../../db/database'
 import { positionAuCentre } from '../../plan/vue'
 import { TYPES_SECTEUR, RAYON_DEFAUT_M } from '../../zones'
+import LanguageSelector from '../../i18n/LanguageSelector'
+
+// Names are in src/i18n/locales, under `toolbar.pages` and `toolbar.layers`
+const PAGES = [
+  { key: 'canvas', icon: Map },
+  { key: 'jardin', icon: NotebookPen },
+  { key: 'creation', icon: ListChecks },
+  { key: 'calendrier', icon: CalendarDays },
+  { key: 'recoltes', icon: ShoppingBasket },
+  { key: 'rotation', icon: Repeat },
+  { key: 'sol', icon: Shovel },
+  { key: 'climat', icon: CloudSun },
+  { key: 'meteo', icon: CloudRain },
+  { key: 'chaleur', icon: Thermometer },
+  { key: 'semences', icon: Bean },
+  { key: 'ravageurs', icon: Bug },
+  { key: 'fruitiers', icon: Apple },
+  { key: 'arrosage', icon: Droplets },
+  { key: 'admin', icon: Settings },
+  { key: 'apropos', icon: Info },
+]
+
+const FILTERS = [
+  { key: 'planches', icon: LayoutGrid },
+  { key: 'arbres', icon: Trees },
+  { key: 'cuves', icon: Waves },
+  { key: 'poulailler', icon: Bird },
+  { key: 'niveaux', icon: Layers },
+  { key: 'secteurs', icon: Wind },
+  { key: 'ombres', icon: Sun },
+]
 
 export default function Toolbar() {
+  const { t } = useTranslation()
   const {
     page, setPage,
     transform, vueRef,
@@ -47,7 +80,7 @@ export default function Toolbar() {
   async function addPlanche() {
     const largeurCm = 120, longueurCm = 300
     await db.planches.add({
-      nom: 'Planche', largeurCm, longueurCm,
+      nom: t('toolbar.newObject.bed'), largeurCm, longueurCm,
       ...centrePour(largeurCm, longueurCm), connexion: 'nonconn'
     })
     await reloadTerrain()
@@ -59,7 +92,7 @@ export default function Toolbar() {
     // x, y = centre de l'arbre
     const c = vueRef.current?.centre()
     await db.arbres.add({
-      essence: 'Chêne', hauteurCm: 800, rayonCouronneM,
+      essence: t('toolbar.newObject.tree'), hauteurCm: 800, rayonCouronneM,
       ...(c ? { x: Math.round(c.x), y: Math.round(c.y) } : { x: 200, y: 200 })
     })
     await reloadTerrain()
@@ -69,7 +102,7 @@ export default function Toolbar() {
   async function addNiveau() {
     const w = 500, h = 300
     await db.niveaux.add({
-      nom: 'Nouveau niveau', altitudeCm: 0,
+      nom: t('toolbar.newObject.level'), altitudeCm: 0,
       ...centrePour(w, h), w, h
     })
     await reloadTerrain()
@@ -87,169 +120,27 @@ export default function Toolbar() {
     setShowAdd(false)
   }
 
-  const FILTERS = [
-    { key: 'planches',   label: 'Planches',    icon: LayoutGrid },
-    { key: 'arbres',     label: 'Arbres',       icon: Trees },
-    { key: 'cuves',      label: 'Cuves',        icon: Waves },
-    { key: 'poulailler', label: 'Poulailler',   icon: Bird },
-    { key: 'niveaux',    label: 'Niveaux',      icon: Layers },
-    { key: 'secteurs',   label: 'Secteurs',     icon: Wind },
-    { key: 'ombres',     label: 'Ombres portées', icon: Sun },
-  ]
-
   return (
-    <div className="toolbar" role="toolbar" aria-label="Barre d'outils" ref={barreRef}>
+    <div className="toolbar" role="toolbar" aria-label={t('toolbar.label')} ref={barreRef}>
       {/* ── Logo + nav pages ── */}
       <div className="toolbar-brand">
         <Sprout size={22} className="brand-icon" />
-        <span className="brand-name">Potager</span>
+        <span className="brand-name">Permaplot</span>
       </div>
 
-      <nav className="toolbar-nav" aria-label="Pages">
-        <button
-          className={`nav-btn ${page === 'canvas' ? 'active' : ''}`}
-          onClick={() => setPage('canvas')}
-          title="Plan"
-          aria-label="Plan"
-          aria-current={page === 'canvas' ? 'page' : undefined}
-        >
-          <Map size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'jardin' ? 'active' : ''}`}
-          onClick={() => setPage('jardin')}
-          title="Au jardin"
-          aria-label="Au jardin"
-          aria-current={page === 'jardin' ? 'page' : undefined}
-        >
-          <NotebookPen size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'creation' ? 'active' : ''}`}
-          onClick={() => setPage('creation')}
-          title="Créer mon potager"
-          aria-label="Créer mon potager"
-          aria-current={page === 'creation' ? 'page' : undefined}
-        >
-          <ListChecks size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'calendrier' ? 'active' : ''}`}
-          onClick={() => setPage('calendrier')}
-          title="Calendrier"
-          aria-label="Calendrier"
-          aria-current={page === 'calendrier' ? 'page' : undefined}
-        >
-          <CalendarDays size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'recoltes' ? 'active' : ''}`}
-          onClick={() => setPage('recoltes')}
-          title="Récoltes"
-          aria-label="Récoltes"
-          aria-current={page === 'recoltes' ? 'page' : undefined}
-        >
-          <ShoppingBasket size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'rotation' ? 'active' : ''}`}
-          onClick={() => setPage('rotation')}
-          title="Plan de rotation"
-          aria-label="Plan de rotation"
-          aria-current={page === 'rotation' ? 'page' : undefined}
-        >
-          <Repeat size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'sol' ? 'active' : ''}`}
-          onClick={() => setPage('sol')}
-          title="Diagnostic du sol"
-          aria-label="Diagnostic du sol"
-          aria-current={page === 'sol' ? 'page' : undefined}
-        >
-          <Shovel size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'climat' ? 'active' : ''}`}
-          onClick={() => setPage('climat')}
-          title="Climat du terrain"
-          aria-label="Climat du terrain"
-          aria-current={page === 'climat' ? 'page' : undefined}
-        >
-          <CloudSun size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'meteo' ? 'active' : ''}`}
-          onClick={() => setPage('meteo')}
-          title="Météo à venir"
-          aria-label="Météo à venir"
-          aria-current={page === 'meteo' ? 'page' : undefined}
-        >
-          <CloudRain size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'chaleur' ? 'active' : ''}`}
-          onClick={() => setPage('chaleur')}
-          title="Chaleur et sécheresse"
-          aria-label="Chaleur et sécheresse"
-          aria-current={page === 'chaleur' ? 'page' : undefined}
-        >
-          <Thermometer size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'semences' ? 'active' : ''}`}
-          onClick={() => setPage('semences')}
-          title="Grainothèque"
-          aria-label="Grainothèque"
-          aria-current={page === 'semences' ? 'page' : undefined}
-        >
-          <Bean size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'ravageurs' ? 'active' : ''}`}
-          onClick={() => setPage('ravageurs')}
-          title="Ravageurs et auxiliaires"
-          aria-label="Ravageurs et auxiliaires"
-          aria-current={page === 'ravageurs' ? 'page' : undefined}
-        >
-          <Bug size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'fruitiers' ? 'active' : ''}`}
-          onClick={() => setPage('fruitiers')}
-          title="Fruitiers et vivaces"
-          aria-label="Fruitiers et vivaces"
-          aria-current={page === 'fruitiers' ? 'page' : undefined}
-        >
-          <Apple size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'arrosage' ? 'active' : ''}`}
-          onClick={() => setPage('arrosage')}
-          title="Arrosage"
-          aria-label="Arrosage"
-          aria-current={page === 'arrosage' ? 'page' : undefined}
-        >
-          <Droplets size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'admin' ? 'active' : ''}`}
-          onClick={() => setPage('admin')}
-          title="Administration"
-          aria-label="Administration"
-          aria-current={page === 'admin' ? 'page' : undefined}
-        >
-          <Settings size={18} />
-        </button>
-        <button
-          className={`nav-btn ${page === 'apropos' ? 'active' : ''}`}
-          onClick={() => setPage('apropos')}
-          title="À propos"
-          aria-label="À propos"
-          aria-current={page === 'apropos' ? 'page' : undefined}
-        >
-          <Info size={18} />
-        </button>
+      <nav className="toolbar-nav" aria-label={t('toolbar.pagesLabel')}>
+        {PAGES.map(({ key, icon: Icon }) => (
+          <button
+            key={key}
+            className={`nav-btn ${page === key ? 'active' : ''}`}
+            onClick={() => setPage(key)}
+            title={t(`toolbar.pages.${key}`)}
+            aria-label={t(`toolbar.pages.${key}`)}
+            aria-current={page === key ? 'page' : undefined}
+          >
+            <Icon size={18} />
+          </button>
+        ))}
       </nav>
 
       <div className="toolbar-sep" />
@@ -262,19 +153,19 @@ export default function Toolbar() {
             <button
               className={`tool-btn ${showAdd ? 'active' : ''}`}
               onClick={() => { setShowAdd(p => !p); setShowFilters(false) }}
-              title="Ajouter un objet"
-              aria-label="Ajouter un objet"
+              title={t('toolbar.add')}
+              aria-label={t('toolbar.add')}
               aria-haspopup="true" aria-expanded={showAdd} data-menu="ajout"
             >
               <Plus size={18} />
             </button>
             {showAdd && (
               <div className="toolbar-dropdown">
-                <button onClick={addPlanche}><LayoutGrid size={14}/> Planche</button>
-                <button onClick={addArbre}><Trees size={14}/> Arbre</button>
-                <button onClick={addNiveau}><Layers size={14}/> Niveau</button>
-                {TYPES_SECTEUR.map(t => (
-                  <button key={t.cle} onClick={() => addSecteur(t.cle)}><Wind size={14}/> Secteur : {t.libelle.toLowerCase()}</button>
+                <button onClick={addPlanche}><LayoutGrid size={14}/> {t('toolbar.objects.planche')}</button>
+                <button onClick={addArbre}><Trees size={14}/> {t('toolbar.objects.arbre')}</button>
+                <button onClick={addNiveau}><Layers size={14}/> {t('toolbar.objects.niveau')}</button>
+                {TYPES_SECTEUR.map(({ cle }) => (
+                  <button key={cle} onClick={() => addSecteur(cle)}><Wind size={14}/> {t(`toolbar.sectors.${cle}`)}</button>
                 ))}
               </div>
             )}
@@ -285,8 +176,8 @@ export default function Toolbar() {
             <button
               className={`tool-btn ${showFilters ? 'active' : ''}`}
               onClick={() => { setShowFilters(p => !p); setShowAdd(false) }}
-              title="Filtres d'affichage"
-              aria-label="Filtres d'affichage"
+              title={t('toolbar.filters')}
+              aria-label={t('toolbar.filters')}
               aria-haspopup="true" aria-expanded={showFilters} data-menu="filtres"
             >
               <Filter size={18} />
@@ -304,7 +195,7 @@ export default function Toolbar() {
                       aria-pressed={on}
                     >
                       <Icon size={14}/>
-                      {f.label}
+                      {t(`toolbar.layers.${f.key}`)}
                       {on ? <Eye size={12}/> : <EyeOff size={12}/>}
                     </button>
                   )
@@ -316,9 +207,9 @@ export default function Toolbar() {
           <div className="toolbar-sep" />
 
           {/* Zoom */}
-          <button className="tool-btn" onClick={() => zoom(1.2)} title="Zoom +" aria-label="Zoom avant"><ZoomIn size={18}/></button>
-          <button className="tool-btn" onClick={() => zoom(0.8)} title="Zoom -" aria-label="Zoom arrière"><ZoomOut size={18}/></button>
-          <button className="tool-btn" onClick={recentrer} title="Recentrer sur le terrain (Ctrl+0)" aria-label="Recentrer sur le terrain"><Maximize2 size={16}/></button>
+          <button className="tool-btn" onClick={() => zoom(1.2)} title={t('toolbar.zoomIn')} aria-label={t('toolbar.zoomIn')}><ZoomIn size={18}/></button>
+          <button className="tool-btn" onClick={() => zoom(0.8)} title={t('toolbar.zoomOut')} aria-label={t('toolbar.zoomOut')}><ZoomOut size={18}/></button>
+          <button className="tool-btn" onClick={recentrer} title={t('toolbar.recentreShortcut')} aria-label={t('toolbar.recentre')}><Maximize2 size={16}/></button>
         </>
       )}
 
@@ -326,8 +217,10 @@ export default function Toolbar() {
 
       {/* ── Zoom display ── */}
       {page === 'canvas' && (
-        <div className="zoom-display" role="status" aria-label="Niveau de zoom">{transform ? `${Math.round(transform.scale * 100)}%` : ''}</div>
+        <div className="zoom-display" role="status" aria-label={t('toolbar.zoomLevel')}>{transform ? `${Math.round(transform.scale * 100)}%` : ''}</div>
       )}
+
+      <LanguageSelector />
     </div>
   )
 }

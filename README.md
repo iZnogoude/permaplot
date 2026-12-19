@@ -16,9 +16,9 @@ watering from rainwater tanks.
   (proven, recognised, tradition, myth).
 - **Free software**: [AGPL-3.0](LICENSE). Contributions are welcome.
 
-> **The interface is in French only for now**, and still shows the project's former name,
-> "Potager Manager" (*potager* is French for kitchen garden). Making the app multilingual,
-> starting with English, is the next milestone.
+> **The interface is being translated into English.** It opens in French: choose *English
+> (beta)* in the language menu. The setup steps and the toolbar are done; the other screens
+> are still in French.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
 > browser's data erases it. Export a backup regularly (*Administration › Sauvegarde*).
@@ -67,6 +67,7 @@ src/
 ├── components/              # React screens, one folder per screen
 ├── catalogue/               # Loading and checking the gardening data
 ├── data/                    # Gardening data and its sources (JSON)
+├── i18n/                    # Interface languages and translation files
 ├── db/                      # Database schema, migrations, backups (Dexie / IndexedDB)
 ├── climat/, meteo/, eau/    # Optional network features
 └── styles/                  # CSS

@@ -9,7 +9,7 @@ export const ATTRIBUTION = {
   url: 'https://open-meteo.com/',
   licence: 'CC BY 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  modifications: 'Indicateurs calculés par Potager Manager à partir des données quotidiennes (températures, pluie, évapotranspiration, température du sol).',
+  modifications: 'Indicateurs calculés par Permaplot à partir des données quotidiennes (températures, pluie, évapotranspiration, température du sol).',
 }
 
 // Variables quotidiennes demandées → champ de la série commune aux sources.

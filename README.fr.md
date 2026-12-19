@@ -16,9 +16,9 @@ des cuves d'eau de pluie.
   niveau de preuve (prouvé, reconnu, tradition, mythe).
 - **Libre** : licence [AGPL-3.0](LICENSE). Les contributions sont bienvenues.
 
-> **L'interface est en français seulement pour l'instant**, et affiche encore l'ancien nom
-> du projet, « Potager Manager ». La prochaine étape est de la rendre multilingue, en
-> commençant par l'anglais.
+> **L'interface est en cours de traduction en anglais** (*English (beta)* dans le menu des
+> langues) : l'assistant de démarrage et la barre d'outils sont faits, les autres écrans
+> sont encore en français.
 
 > **État : en développement actif.** Votre potager vit dans votre navigateur : vider ses
 > données l'efface. Exportez régulièrement une sauvegarde (*Administration › Sauvegarde*).

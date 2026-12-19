@@ -614,6 +614,11 @@ Schéma 8 (#35) : table `semences` (`planteId`, `variete`, `provenance`, `annee`
   (remplace « documentation en français », décision du 06/12/2026). README, guide de
   contribution et modèles GitHub en anglais d'abord ; nouveau code en anglais ; interface
   multilingue ensuite. Tables, champs et clés de données restent en français.
+- 19/12/2026 : interface multilingue avec `react-i18next`, textes livrés avec l'application
+  (`src/i18n/locales/`, aucune requête). Français par défaut pour tous et anglais « beta »
+  au choix tant que tous les écrans ne sont pas traduits ; ensuite seulement, détection de la
+  langue du navigateur. Le choix est gardé sur l'appareil, hors des sauvegardes.
+  L'application s'affiche sous le nom « Permaplot ».
 
 ### Questions ouvertes
 - Poulailler : reste-t-il dans le périmètre à long terme, ou devient-il un module

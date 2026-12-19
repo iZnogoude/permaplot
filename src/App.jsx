@@ -38,7 +38,8 @@ function AppInner() {
   return (
     <div className="app-layout">
       <Toolbar />
-      <div className="app-body">
+      {/* These screens are still in French only: tell screen readers (remove once translated) */}
+      <div className="app-body" lang="fr">
         {page === 'canvas' && (
           <>
             <GardenCanvas />

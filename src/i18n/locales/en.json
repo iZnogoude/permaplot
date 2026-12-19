@@ -1,0 +1,214 @@
+{
+  "language": {
+    "label": "Language / Langue"
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "notProvided": "Not provided"
+  },
+  "input": {
+    "number": "{{label}}: enter a number between {{min}} and {{max}}{{unit}}.",
+    "integer": "{{label}}: enter a whole number between {{min}} and {{max}}{{unit}}.",
+    "latitudeAndLongitude": "Location: enter both latitude and longitude, or neither."
+  },
+  "limits": {
+    "longueurTerrainM": "Plot length",
+    "largeurTerrainM": "Plot width",
+    "nordDeg": "North angle",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "altitudeGpsM": "Plot altitude",
+    "altitudeNiveauCm": "Level altitude",
+    "dimensionNiveauCm": "Level size",
+    "capaciteCuveL": "Tank capacity",
+    "hauteurCuveCm": "Tank height",
+    "hauteurSupportCm": "Stand height",
+    "dimensionPlancheCm": "Bed size",
+    "profondeurBacCm": "Raised bed depth",
+    "rayonSecteurM": "Sector size",
+    "pressionBar": "Pressure",
+    "et0MmJour": "ET0",
+    "pluieMm": "Rain",
+    "surfaceToitureM2": "Roof area",
+    "quantiteSemence": "Seed quantity",
+    "hauteurArbreCm": "Tree height",
+    "rayonCouronneM": "Crown radius",
+    "capacitePoules": "Coop capacity",
+    "surfaceInterieureM2": "Indoor area",
+    "surfaceParcoursM2": "Run area",
+    "semainesGelee": "Weeks from the last frost",
+    "semainesSemisAbri": "Weeks under cover",
+    "temperatureSolC": "Soil temperature",
+    "espacementPlanteCm": "Plant spacing",
+    "profondeurSemisCm": "Sowing depth",
+    "dureeLeveeJours": "Days to emergence",
+    "dureeRecolteJours": "Days to harvest",
+    "coefficientCultural": "Crop coefficient (Kc)",
+    "saison": "Season (year)",
+    "quantitePlants": "Quantity",
+    "surfaceCultureM2": "Cropped area",
+    "voisinageCm": "Neighbour distance",
+    "decalageJours": "Shift",
+    "quantiteRecolte": "Quantity harvested",
+    "phSol": "Soil pH",
+    "rubanSolCm": "Ribbon length",
+    "coucheBocalCm": "Layer thickness",
+    "baisseDrainageCm": "Drop in water level",
+    "dureeDrainageH": "Measurement time"
+  },
+  "units": {
+    "mm par jour": "mm per day",
+    "poules": "hens",
+    "semaines": "weeks",
+    "jours": "days",
+    "plants": "plants"
+  },
+  "wizard": {
+    "about": "About and licences",
+    "backToWizard": "Back to setup",
+    "steps": {
+      "welcome": "Welcome",
+      "terrain": "Plot",
+      "gps": "Location",
+      "niveaux": "Levels",
+      "cuves": "IBC tanks",
+      "poulailler": "Chicken coop",
+      "recap": "Summary"
+    },
+    "welcome": {
+      "intro": "Let's set up your growing space together.",
+      "duration": "This takes about 3 minutes, and you can change everything later in Administration.",
+      "start": "Get started"
+    },
+    "plot": {
+      "title": "Plot size",
+      "name": "Plot name",
+      "namePlaceholder": "E.g. Willow Farm",
+      "nameMissing": "Plot name: enter a name.",
+      "length": "Length (m)",
+      "width": "Width (m)",
+      "north": "North angle (°) — 0 = top of the plan = north"
+    },
+    "gps": {
+      "title": "GPS location",
+      "hint": "Used for sunlight calculations and weather alerts.",
+      "detect": "Detect my location",
+      "detecting": "Detecting…",
+      "unavailable": "Geolocation is not available",
+      "failed": "Could not detect your location",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "altitude": "Altitude (m)"
+    },
+    "levels": {
+      "title": "Levels / Terraces",
+      "hint": "Set the different ground heights (terraces, mounds…). Altitude 0 is the lowest point.",
+      "defaultName": "Level {{number}}",
+      "firstName": "Level 1 (bottom)",
+      "nameMissing": "Level {{number}}: enter a name.",
+      "altitudeOf": "Altitude of level {{number}}",
+      "nameLabel": "Name of level {{number}}",
+      "altitudeLabel": "Altitude of level {{number}} (cm)",
+      "remove": "Remove level {{number}}",
+      "add": "Add a level"
+    },
+    "tanks": {
+      "title": "IBC tanks",
+      "hint": "Add your water storage tanks. The available pressure is then calculated for each connected bed, from the height difference between the tank and the bed.",
+      "capacityOf": "Capacity of {{name}}",
+      "standHeightOf": "Stand height of {{name}}",
+      "heightOf": "Height of {{name}}",
+      "nameLabel": "Name of tank {{number}}",
+      "namePlaceholder": "Tank name",
+      "remove": "Remove tank {{number}}",
+      "capacity": "Capacity (L)",
+      "level": "Level",
+      "standHeight": "Stand height (cm)",
+      "height": "Tank height (cm)",
+      "heightPlaceholder": "see manufacturer's data",
+      "add": "Add a tank",
+      "pressure": "1 metre of height between the tank and the bed = <strong>{{pressure}} bar</strong>. The tank height is used to work out the pressure when the tank is full; you can enter it later."
+    },
+    "coop": {
+      "title": "Chicken coop",
+      "has": "I have (or plan to have) a chicken coop",
+      "capacity": "Maximum capacity (hens)",
+      "indoorArea": "Indoor area (m²)",
+      "runArea": "Run area (m²)",
+      "hint": "You can add your hens and their breeds later in Administration."
+    },
+    "recap": {
+      "title": "All set!",
+      "size": "{{length}} m × {{width}} m · North {{north}}°",
+      "gps": "GPS",
+      "levels_one": "{{count}} level",
+      "levels_other": "{{count}} levels",
+      "level": "{{name}} ({{altitude}} cm)",
+      "tanks_one": "{{count}} IBC tank",
+      "tanks_other": "{{count}} IBC tanks",
+      "totalCapacity": "{{litres}} L in total",
+      "coop": "Chicken coop planned",
+      "noCoop": "No chicken coop",
+      "coopCapacity_one": "Room for {{count}} hen · {{area}} m² indoors",
+      "coopCapacity_other": "Room for {{count}} hens · {{area}} m² indoors",
+      "editHint": "Click a card to change it. You can change everything later in Administration.",
+      "nextHint": "The \"Create my garden\" page then guides you through the rest: observe the site, place zones and beds, test the soil, choose plants, and get a shopping list.",
+      "finish": "Start my garden"
+    }
+  },
+  "toolbar": {
+    "label": "Toolbar",
+    "pagesLabel": "Pages",
+    "pages": {
+      "canvas": "Plan",
+      "jardin": "In the garden",
+      "creation": "Create my garden",
+      "calendrier": "Calendar",
+      "recoltes": "Harvests",
+      "rotation": "Rotation plan",
+      "sol": "Soil test",
+      "climat": "Local climate",
+      "meteo": "Weather forecast",
+      "chaleur": "Heat and drought",
+      "semences": "Seed inventory",
+      "ravageurs": "Pests and beneficial insects",
+      "fruitiers": "Fruit trees and perennials",
+      "arrosage": "Watering",
+      "admin": "Administration",
+      "apropos": "About"
+    },
+    "add": "Add an object",
+    "objects": {
+      "planche": "Bed",
+      "arbre": "Tree",
+      "niveau": "Level"
+    },
+    "sectors": {
+      "vent": "Sector: prevailing wind",
+      "soleil": "Sector: sun path",
+      "ruissellement": "Sector: water run-off",
+      "gel": "Sector: frost pocket"
+    },
+    "newObject": {
+      "bed": "Bed",
+      "tree": "Oak",
+      "level": "New level"
+    },
+    "filters": "Display filters",
+    "layers": {
+      "planches": "Beds",
+      "arbres": "Trees",
+      "cuves": "Tanks",
+      "poulailler": "Chicken coop",
+      "niveaux": "Levels",
+      "secteurs": "Sectors",
+      "ombres": "Shadows"
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "recentre": "Centre on the plot",
+    "recentreShortcut": "Centre on the plot (Ctrl+0)",
+    "zoomLevel": "Zoom level"
+  }
+}

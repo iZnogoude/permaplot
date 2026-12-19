@@ -62,14 +62,14 @@ export function tablesDuSchema(version, schemas = SCHEMAS) {
 /** Vérifie la structure d'un fichier ; lève une ErreurSauvegarde sinon. */
 export function validerSauvegarde(fichier, schemas = SCHEMAS) {
   if (!estObjet(fichier) || fichier.application !== APPLICATION) {
-    throw new ErreurSauvegarde("Ce fichier n'est pas une sauvegarde de Potager Manager.")
+    throw new ErreurSauvegarde("Ce fichier n'est pas une sauvegarde de Permaplot.")
   }
   const versionSchema = schemas.at(-1).version
   if (!estEntierPositif(fichier.format)) throw new ErreurSauvegarde('Sauvegarde abîmée : numéro de format invalide.')
   if (!estEntierPositif(fichier.schema)) throw new ErreurSauvegarde('Sauvegarde abîmée : numéro de schéma invalide.')
   if (fichier.format > FORMAT || fichier.schema > versionSchema) {
     throw new ErreurSauvegarde(
-      'Cette sauvegarde a été créée par une version plus récente de Potager Manager. '
+      'Cette sauvegarde a été créée par une version plus récente de Permaplot. '
       + "Mettez l'application à jour pour l'importer.",
     )
   }

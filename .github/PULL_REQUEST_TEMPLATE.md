@@ -11,4 +11,4 @@
 - [ ] `npm run lint`, `npm test` and `npm run build` pass
 - [ ] No data leaves the browser without the user's action
 - [ ] If the data schema changes: new Dexie version with its migration
-- [ ] New code and documentation in English; interface text in French for now
+- [ ] New code and documentation in English; interface text in every language file, or in French on screens not yet translated
