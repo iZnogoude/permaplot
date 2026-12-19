@@ -21,7 +21,10 @@
     "yes": "Oui",
     "no": "Non",
     "removedPlant": "Plante retirée",
-    "credit": "<site>{{name}}</site>, licence <licence>{{licence}}</licence>."
+    "credit": "<site>{{name}}</site>, licence <licence>{{licence}}</licence>.",
+    "add": "Ajouter",
+    "actions": "Actions",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   },
   "input": {
     "number": "{{label}} : saisir un nombre entre {{min}} et {{max}}{{unit}}.",
@@ -506,7 +509,25 @@
       "allelopathie": "allélopathie",
       "odeur": "odeur",
       "nematodes": "action sur les nématodes du sol"
-    }
+    },
+    "title": "Associations de plantes",
+    "intro": "Bonnes et mauvaises associations, plantes compagnes et répulsives, avec leur niveau de preuve et leur source. Les études passent en premier. La plupart des tableaux « bons et mauvais voisins » qui circulent (dont celui de Gertrud Franck, 1980) relèvent de la tradition : observations de jardiniers, non démontrées par des essais.",
+    "filter": "Filtrer par plante",
+    "all": "Toutes les plantes",
+    "none": "Aucune association pour cette plante.",
+    "with": "avec",
+    "deletedPlant": "plante supprimée",
+    "finding": "Ce que montre la source : <text>{{text}}</text>",
+    "myth": "Mythe : <text>{{text}}</text>",
+    "relations": {
+      "favorable": "Favorable",
+      "defavorable": "Défavorable",
+      "culture-prealable": "Culture préalable"
+    },
+    "count_one": "{{count}} association",
+    "count_other": "{{count}} associations",
+    "countFor_one": "{{count}} association pour {{plant}}",
+    "countFor_other": "{{count}} associations pour {{plant}}"
   },
   "rotation": {
     "tooSoon": "<strong>Retour trop tôt</strong> : {{what}} déjà sur cette planche en {{year}} ({{plants}}).",
@@ -1605,5 +1626,357 @@
       "Aucune source française de premier rang trouvée ; les sources sont britanniques et américaines.",
       "Seuil de canicule de votre département (Météo-France) : viendra avec la météo à venir."
     ]
+  },
+  "admin": {
+    "tabs": {
+      "terrain": "Terrain",
+      "niveaux": "Niveaux",
+      "cuves": "Cuves",
+      "poulailler": "Poulailler",
+      "plantes": "Plantes",
+      "associations": "Associations",
+      "races": "Races",
+      "sauvegarde": "Sauvegarde"
+    },
+    "plot": {
+      "title": "Paramètres du terrain",
+      "name": "Nom du jardin",
+      "nameMissing": "Nom du jardin : saisir un nom.",
+      "location": "Géolocalisation",
+      "map": "Carte (facultative)",
+      "showMap": "Afficher la carte OpenStreetMap pour placer le terrain (télécharge ses tuiles depuis un serveur en ligne)",
+      "mapSent": "Tant que la carte est affichée, votre navigateur télécharge ses tuiles depuis <host>{{host}}</host> (OpenStreetMap) : cela révèle la zone regardée, votre adresse IP et le nom de votre navigateur.",
+      "mapNotSent": "Le nom du jardin, le plan et les cultures ne partent pas. Décochez pour fermer la carte ; le reste de l'application fonctionne sans elle et sans réseau.",
+      "mapLoading": "Chargement de la carte…",
+      "mapHint": "Cliquez sur la carte ou déplacez le repère pour remplir latitude et longitude, puis enregistrez. Le haut du plan regarde actuellement vers le cap {{bearing}}° ; réglez l'angle Nord ci-dessous pour l'aligner sur votre terrain.",
+      "orientation": "Orientation",
+      "north": "Angle Nord (°)",
+      "saved": "Sauvegardé",
+      "runSetup": "Relancer le wizard"
+    },
+    "levels": {
+      "altitude": "Altitude (cm)",
+      "nameOf": "Nom du niveau {{name}}",
+      "altitudeOf": "Altitude (cm) du niveau {{name}}",
+      "remove": "Supprimer le niveau {{name}}"
+    },
+    "tanks": {
+      "stand": "Support (cm)",
+      "bottom": "Fond (cm)",
+      "nameOf": "Nom de la cuve {{name}}",
+      "capacityOf": "Capacité (L) de la cuve {{name}}",
+      "levelOf": "Niveau de la cuve {{name}}",
+      "standHeightOf": "Hauteur du support (cm) de la cuve {{name}}",
+      "heightOf": "Hauteur (cm) de la cuve {{name}}",
+      "bottomHint": "Altitude du fond de la cuve : niveau + support",
+      "noLevel": "niveau non assigné",
+      "remove": "Supprimer la cuve {{name}}"
+    },
+    "coop": {
+      "none": "Pas de poulailler configuré. Relancer le wizard pour en ajouter un.",
+      "eggs": "Ponte totale estimée : <strong>~{{eggs}} œufs/jour</strong>",
+      "places": "{{taken}}/{{capacity}} places",
+      "occupants": "Occupants",
+      "add": "Ajouter une poule",
+      "name": "Nom (optionnel)",
+      "breed": "Race",
+      "laying": "Ponte/jour",
+      "nameOf": "Nom de la poule {{number}}",
+      "example": "Ex: Kiki",
+      "breedOf": "Race de la poule {{number}}",
+      "remove": "Supprimer la poule {{name}}"
+    },
+    "breeds": {
+      "title": "Races de poules",
+      "new": "Nouvelle race",
+      "laying": "Ponte/j",
+      "hardiness": "Rusticité",
+      "suitedTo": "Adaptation",
+      "nameOf": "Nom de la race {{name}}",
+      "layingOf": "Ponte par jour de la race {{name}}",
+      "hardinessOf": "Rusticité de la race {{name}}",
+      "suitedToOf": "Adaptation de la race {{name}}",
+      "remove": "Supprimer la race {{name}}"
+    },
+    "neighbours": {
+      "title": "Planches voisines",
+      "intro": "Deux planches sont voisines quand leurs bords, sur le plan, sont à cette distance au plus. Les alertes d'association les prennent alors en compte. À régler selon votre jardin : ce n'est pas une portée d'effet démontrée entre les plantes.",
+      "distance": "Distance de voisinage (cm)",
+      "saved": "Distance enregistrée.",
+      "save": "Enregistrer la distance"
+    },
+    "rotation": {
+      "title": "Rotation des cultures",
+      "intro": "Une famille de légumes ne devrait pas revenir sur la même planche avant la fin du cycle. La {{source}} propose des cycles de 3 ou 4 ans.",
+      "cycle": "Cycle de rotation"
+    }
+  },
+  "plants": {
+    "fields": {
+      "nomScientifique": "Nom scientifique",
+      "famille": "Famille botanique",
+      "groupeRotation": "Groupe de rotation",
+      "frileuse": "Craint le gel",
+      "rusticite": "Rusticité",
+      "germination": "Germination (température du sol)",
+      "semisAbri": "Semis sous abri",
+      "miseEnPlace": "Mise en place",
+      "espacementCm": "Espacement",
+      "profondeurCm": "Profondeur de semis",
+      "leveeJours": "Levée",
+      "recolteJours": "Durée jusqu'à la récolte",
+      "kc": "Coefficients culturaux (Kc)"
+    },
+    "values": {
+      "atLeast": "au moins {{value}}",
+      "or": " ; ou ",
+      "beforePlantingOut": "{{duration}} avant la mise en place",
+      "soilAt": "quand le sol atteint {{temperature}} °C",
+      "sol-degele": "dès que le sol est dégelé",
+      "min": "min. {{value}} °C",
+      "max": "max. {{value}} °C",
+      "optimum": "optimum {{value}}",
+      "range": "(plage {{range}})",
+      "kcStart": "initial {{value}}",
+      "kcMid": "pleine croissance {{value}}",
+      "kcEnd": "fin {{value}}",
+      "since": {
+        "semis": "{{duration}} après le semis",
+        "repiquage": "{{duration}} après le repiquage",
+        "plantation": "{{duration}} après la plantation"
+      },
+      "tender": "oui, craint le gel",
+      "notTender": "non"
+    },
+    "frost": {
+      "after": "après la dernière gelée",
+      "orMore": "{{weeks}} ou plus après la dernière gelée",
+      "onDate": "à la date de dernière gelée",
+      "before": "{{weeks}} avant la dernière gelée",
+      "afterBy": "{{weeks}} après la dernière gelée",
+      "across": "de {{before}} avant à {{after}} après la dernière gelée"
+    },
+    "weeks_one": "{{number}} semaine",
+    "weeks_other": "{{number}} semaines",
+    "hardiness": {
+      "rustique": "rustique",
+      "semi-rustique": "semi-rustique",
+      "frileuse": "frileuse",
+      "tres-frileuse": "très frileuse"
+    },
+    "yours": "Votre saisie",
+    "origin": {
+      "catalogue": "Catalogue",
+      "corrected": "Catalogue, corrigée",
+      "yours": "Votre plante"
+    },
+    "removed": "{{origin}} · retirée",
+    "notApplicable": "Sans objet (pas de repiquage)",
+    "notInSources": "Non renseigné (absent des sources lues)",
+    "oldData": "Ancienne donnée",
+    "backToList": "Retour à la liste",
+    "columns": {
+      "field": "Donnée",
+      "value": "Valeur",
+      "source": "Source",
+      "evidence": "Niveau de preuve",
+      "family": "Famille",
+      "origin": "Origine"
+    },
+    "notes": "Notes : {{notes}}",
+    "oldTitle": "Anciennes données (non sourcées)",
+    "oldHint": "Valeurs d'une version précédente de l'application, sans source. Gardées telles quelles.",
+    "oldValue": "<field>{{field}}</field> : {{value}}",
+    "correct": "Corriger la fiche",
+    "restore": "Rétablir la fiche du catalogue",
+    "putBack": "Remettre dans le catalogue",
+    "remove": "Retirer du catalogue",
+    "delete": "Supprimer la plante",
+    "inJournal": "Cette plante figure dans le journal d'une planche : retirez-la plutôt de la liste.",
+    "inCrops": "Cette plante est cultivée dans une planche : retirez d'abord ces cultures.",
+    "confirmation": "Confirmation",
+    "removeHint": "La plante n'apparaîtra plus dans les listes. Vous pourrez la remettre depuis « Afficher les plantes retirées ».",
+    "deleteHint": "La plante sera supprimée définitivement de ce navigateur.",
+    "confirmRemove": "Confirmer le retrait",
+    "confirmDelete": "Confirmer la suppression",
+    "title": "Plantes",
+    "add": "Ajouter une plante",
+    "intro": "Chaque valeur du catalogue porte sa source et son niveau de preuve (onglet « Sources et crédits »). Ouvrez une fiche pour la consulter ou la corriger.",
+    "search": "Chercher une plante",
+    "showRemoved": "Afficher les plantes retirées",
+    "open": "Voir la fiche {{name}}",
+    "noMatch": "Aucune plante ne correspond.",
+    "form": {
+      "editTitle": "Corriger la fiche « {{name}} »",
+      "newTitle": "Nouvelle plante",
+      "hint": "Chaque valeur que vous changez sera marquée « votre saisie, non sourcé » ; les autres gardent leur source. Vous pourrez rétablir la fiche du catalogue à tout moment.",
+      "germinationMin": "Germination : température minimale (°C)",
+      "germinationBest": "Germination : température optimale (°C)",
+      "semisAbri": {
+        "name": "Semis sous abri",
+        "min": "Semis sous abri, nombre de semaines minimal",
+        "max": "Semis sous abri, nombre de semaines maximal"
+      },
+      "espacementCm": {
+        "name": "Espacement",
+        "min": "Espacement minimal (cm)",
+        "max": "Espacement maximal (cm)"
+      },
+      "profondeurCm": {
+        "name": "Profondeur",
+        "min": "Profondeur minimale (cm)",
+        "max": "Profondeur maximale (cm)"
+      },
+      "leveeJours": {
+        "name": "Levée",
+        "min": "Levée minimale (jours)",
+        "max": "Levée maximale (jours)"
+      },
+      "recolteJours": {
+        "name": "Récolte",
+        "min": "Récolte minimale (jours)",
+        "max": "Récolte maximale (jours)"
+      },
+      "outdoors": "Mise en place, par rapport à la dernière gelée (semaines : négatif = avant, positif = après)",
+      "method": "Façon {{number}}",
+      "timing": "Repère {{number}}",
+      "timings": {
+        "semaines": "Semaines / dernière gelée",
+        "sol": "Température du sol",
+        "sol-degele": "Sol dégelé"
+      },
+      "start": "Début {{number}} (semaines)",
+      "end": "Fin {{number}} (vide = ou plus)",
+      "soilMin": "Sol minimal {{number}} (°C)",
+      "removeMethod": "Supprimer la façon {{number}}",
+      "addMethod": "Ajouter une façon de mettre en place",
+      "since": "Récolte comptée depuis",
+      "sinceOptions": {
+        "semis": "le semis",
+        "repiquage": "le repiquage",
+        "plantation": "la plantation"
+      },
+      "kcStart": "Kc initial",
+      "kcMid": "Kc pleine croissance",
+      "kcEnd": "Kc de fin",
+      "kcEndMin": "Kc de fin minimal",
+      "kcEndMax": "Kc de fin maximal",
+      "notes": "Notes",
+      "errors": {
+        "name": "Nom : saisir le nom de la plante.",
+        "order": "{{label}} : le minimum doit être inférieur ou égal au maximum.",
+        "germination": "Germination : saisir au moins la température minimale.",
+        "weeks": "Mise en place {{number}} : saisir le nombre de semaines.",
+        "startEnd": "Mise en place {{number}} : le début doit précéder la fin."
+      }
+    }
+  },
+  "backup": {
+    "title": "Sauvegarde",
+    "intro": "Vos données restent dans ce navigateur. Les effacer, ou changer de navigateur ou d'appareil, les fait disparaître : exportez-les régulièrement dans un fichier.",
+    "export": "Exporter",
+    "download": "Télécharger une sauvegarde",
+    "import": "Importer",
+    "choose": "Choisir un fichier…",
+    "file": "Fichier de sauvegarde",
+    "exportedOn": "— exporté le {{date}}",
+    "question": "Que faire de ce fichier ?",
+    "merge": "<strong>Fusionner</strong> : ajouter son contenu à mon potager. Mes réglages et mon poulailler sont gardés ; une plante ou une race déjà présente (même nom) n'est pas recopiée. Fusionner deux fois le même fichier crée des doublons.",
+    "replace": "<strong>Remplacer</strong> : effacer toutes mes données et mettre celles du fichier à la place.",
+    "mergeButton": "Fusionner avec mon potager",
+    "replaceButton": "Remplacer mes données…",
+    "warning": "Toutes les données actuelles de ce navigateur seront effacées et remplacées par celles du fichier. Cette action est irréversible.",
+    "downloadFirst": "Télécharger d'abord mes données actuelles",
+    "confirm": "Oui, remplacer mes données",
+    "merged": "Fusion terminée : {{added}}.",
+    "mergedSkipped": "Fusion terminée : {{added}}, {{skipped}}.",
+    "empty": "aucune donnée de jardin",
+    "errors": {
+      "export": "Export impossible : {{reason}}",
+      "read": "Lecture impossible : {{reason}}",
+      "import": "Import impossible, vos données n'ont pas été modifiées : {{reason}}",
+      "json": "Ce fichier n'est pas un fichier JSON lisible.",
+      "notOurs": "Ce fichier n'est pas une sauvegarde de Permaplot.",
+      "format": "Sauvegarde abîmée : numéro de format invalide.",
+      "schema": "Sauvegarde abîmée : numéro de schéma invalide.",
+      "newer": "Cette sauvegarde a été créée par une version plus récente de Permaplot. Mettez l'application à jour pour l'importer.",
+      "noTables": "Sauvegarde abîmée : liste des tables absente.",
+      "unknownTable": "Sauvegarde abîmée : table inconnue « {{table}} ».",
+      "table": "Sauvegarde abîmée : table « {{table}} » mal formée.",
+      "row": "Sauvegarde abîmée : table « {{table}} » : ligne {{row}} mal formée.",
+      "rowId": "Sauvegarde abîmée : table « {{table}} » : ligne {{row}} sans identifiant valide.",
+      "duplicate": "Sauvegarde abîmée : table « {{table}} » : identifiant {{id}} en double.",
+      "mode": "Mode d'import inconnu : {{mode}}."
+    },
+    "replaced_one": "Données remplacées : {{count}} ligne importée.",
+    "replaced_other": "Données remplacées : {{count}} lignes importées.",
+    "added_one": "{{count}} élément ajouté",
+    "added_other": "{{count}} éléments ajoutés",
+    "skipped_one": "{{count}} ignoré (déjà présent ou sans lien valide)",
+    "skipped_other": "{{count}} ignorés (déjà présents ou sans lien valide)",
+    "contents": {
+      "niveaux_one": "{{count}} niveau",
+      "niveaux_other": "{{count}} niveaux",
+      "planches_one": "{{count}} planche",
+      "planches_other": "{{count}} planches",
+      "cuves_one": "{{count}} cuve",
+      "cuves_other": "{{count}} cuves",
+      "arbres_one": "{{count}} arbre",
+      "arbres_other": "{{count}} arbres",
+      "secteurs_one": "{{count}} secteur",
+      "secteurs_other": "{{count}} secteurs",
+      "sol_one": "{{count}} diagnostic du sol",
+      "sol_other": "{{count}} diagnostics du sol",
+      "poulailler_one": "{{count}} poulailler",
+      "poulailler_other": "{{count}} poulaillers",
+      "materielArrosage_one": "{{count}} matériel d'arrosage",
+      "materielArrosage_other": "{{count}} matériels d'arrosage",
+      "plantes_one": "{{count}} plante",
+      "plantes_other": "{{count}} plantes",
+      "races_one": "{{count}} race de poule",
+      "races_other": "{{count}} races de poules",
+      "associations_one": "{{count}} association",
+      "associations_other": "{{count}} associations",
+      "cultures_one": "{{count}} culture",
+      "cultures_other": "{{count}} cultures",
+      "journal_one": "{{count}} entrée de journal",
+      "journal_other": "{{count}} entrées de journal",
+      "semences_one": "{{count}} lot de semences",
+      "semences_other": "{{count}} lots de semences"
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "licence": "Logiciel libre sous licence GNU AGPL-3.0 : vous pouvez l'utiliser, l'étudier, le modifier et le partager. Toute version modifiée, même hébergée en ligne, doit publier son code. Il est fourni sans aucune garantie.",
+    "code": "Code source :",
+    "fullLicence": "Texte complet de la licence AGPL-3.0",
+    "libraries": "Bibliothèques et polices livrées",
+    "dataLicence": "Licence des données de jardinage",
+    "dataLicencePending": "À décider : la licence du catalogue, des associations et des fiches n’est pas encore tranchée.",
+    "sources": "Sources et crédits",
+    "sourcesIntro": "Chaque donnée de jardinage de l'application porte sa source et un niveau de preuve. Une valeur absente des sources n'est jamais devinée : la fiche affiche « non renseigné ». Pour corriger une donnée, ouvrez une demande sur le dépôt du projet (fichiers <plants>src/data/plantes.json</plants> et <sources>src/data/sources.json</sources>).",
+    "evidence": "Niveaux de preuve",
+    "gardeningSources": "Sources des données de jardinage",
+    "usedFor": "Utilisée pour : <text>{{text}}</text>",
+    "rights": "Droits : <text>{{text}}</text>",
+    "readOn": "— consultée le {{date}}",
+    "online": "Données en ligne (fonctions facultatives)",
+    "onlineIntro": "Ces services ne sont appelés que si vous activez la fonction correspondante. Leurs données exigent un crédit, affiché aussi près des résultats.",
+    "licenceOf": "— licence",
+    "services": {
+      "carte-osm": "Carte (OpenStreetMap)",
+      "climat-open-meteo": "Climat du terrain (Open-Meteo, historique)",
+      "meteo-open-meteo": "Météo à venir (Open-Meteo, prévisions)",
+      "climat-meteo-france": "Climat du terrain (station Météo-France)",
+      "projections-climadiag": "Projections de jours très chauds (Climadiag)",
+      "restrictions-eau": "Restrictions d'eau (VigiEau)"
+    },
+    "refused_one": "{{count}} fiche du catalogue refusée au chargement (valeur sans source) :",
+    "refused_other": "{{count}} fiches du catalogue refusées au chargement (valeur sans source) :",
+    "waterCredit": "Restrictions d’eau : VigiEau, ministère de la Transition écologique"
+  },
+  "map": {
+    "label": "Carte OpenStreetMap du terrain : cliquer pour placer le terrain",
+    "caption": "Trait rouge : direction du haut du plan. <site>{{name}}</site>, données sous licence <licence>{{licence}}</licence>."
   }
 }

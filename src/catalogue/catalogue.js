@@ -25,7 +25,7 @@ export const SOURCE_JARDINIER = 'jardinier'
 
 const SOURCE_JARDINIER_FICHE = {
   id: SOURCE_JARDINIER,
-  titre: 'Votre saisie',
+  get titre() { return i18n.t('plants.yours') },
   niveau: 'non-source',
 }
 // Niveaux de preuve : libellé et sens dans la langue de l'interface (`evidence` des locales)
