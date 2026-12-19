@@ -7,12 +7,12 @@ import {
   obtenirRestrictions, enregistrerRestrictions, lireRestrictions, lireEauActive, activerEau,
   HOTE, ATTRIBUTION, NIVEAUX_GRAVITE, TYPES_EAU,
 } from '../../eau/restrictions'
+import ExternalLink from '../ExternalLink'
 import { formatDay, formatDateTime } from '../../i18n/format'
 
 // ─── Restrictions d'eau de la commune, d'après VigiEau (F2.8, #31) ────────────
 
 const departement = code => code.slice(0, /^9[78]/.test(code) ? 3 : 2)
-const Lien = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 
 // Noms de zone et mesures : textes officiels, en français
 function Zone({ zone }) {
@@ -27,8 +27,8 @@ function Zone({ zone }) {
           values={{ name: zone.nom, start: arrete?.debut && formatDay(arrete.debut), end: arrete?.fin && formatDay(arrete.fin) }} />
       </p>
       <p>
-        {arrete?.url ? <Lien href={arrete.url}>{t('waterLimits.order')}</Lien> : t('waterLimits.noOrder')}
-        {arrete?.cadre && <>{' · '}<Lien href={arrete.cadre}>{t('waterLimits.frameworkOrder')}</Lien></>}
+        {arrete?.url ? <ExternalLink href={arrete.url}>{t('waterLimits.order')}</ExternalLink> : t('waterLimits.noOrder')}
+        {arrete?.cadre && <>{' · '}<ExternalLink href={arrete.cadre}>{t('waterLimits.frameworkOrder')}</ExternalLink></>}
       </p>
       {zone.usages.length > 0 && (
         <details>
@@ -49,7 +49,7 @@ function Resultats({ restrictions }) {
     <>
       <h4>{t('waterLimits.result', { town: commune.nom, department: departement(commune.code), date: formatDateTime(obtenuLe) })}</h4>
       {zones.length === 0
-        ? <p className="small"><Trans i18nKey="waterLimits.noZones" components={{ site: <Lien href={ATTRIBUTION.url} /> }} /></p>
+        ? <p className="small"><Trans i18nKey="waterLimits.noZones" components={{ site: <ExternalLink href={ATTRIBUTION.url} /> }} /></p>
         : <ul className="liste-sources">{zones.map((z, i) => <Zone key={i} zone={z} />)}</ul>}
     </>
   )
@@ -113,12 +113,12 @@ export default function RestrictionsEau({ telecharger }) {
         <ul>
           <li><Trans i18nKey="waterLimits.sent.name" values={{ host: HOTE_PROJECTIONS }} components={{ code: <code /> }} /></li>
           <li><Trans i18nKey="waterLimits.sent.code" values={{ host: HOTE }} components={{ code: <code /> }} /></li>
-          <li>{t('waterLimits.sent.browser')}</li>
+          <li>{t('network.browser')}</li>
         </ul>
       </div>
       <form onSubmit={chercher} className="admin-actions">
-        <label className="small">{t('waterLimits.townName')}{' '}<input type="text" value={nom} onChange={e => setNom(e.target.value)} /></label>
-        <button type="submit" className="btn-secondary small" disabled={!libre || nom.trim().length < LETTRES_MIN_COMMUNE}>{t('waterLimits.search')}</button>
+        <label className="small">{t('network.town.name')}{' '}<input type="text" value={nom} onChange={e => setNom(e.target.value)} /></label>
+        <button type="submit" className="btn-secondary small" disabled={!libre || nom.trim().length < LETTRES_MIN_COMMUNE}>{t('network.town.search')}</button>
         {connue && (
           <button type="button" className="btn-primary small" disabled={!libre} onClick={() => consulter(connue)}>
             {t('waterLimits.show', { town: connue.nom })}
@@ -136,9 +136,9 @@ export default function RestrictionsEau({ telecharger }) {
           </p>
         )
         : <p className="small">{t('waterLimits.noPosition')}</p>)}
-      {communes?.length === 0 && <p className="small" role="status">{t('waterLimits.noTown')}</p>}
+      {communes?.length === 0 && <p className="small" role="status">{t('network.town.none')}</p>}
       {communes?.length > 0 && (
-        <ul className="admin-actions" aria-label={t('waterLimits.towns')}>
+        <ul className="admin-actions" aria-label={t('network.town.list')}>
           {communes.map(c => (
             <li key={c.code}>
               <button type="button" className="btn-secondary small" disabled={!libre} onClick={() => consulter(c)}>{c.nom} ({departement(c.code)})</button>
@@ -152,7 +152,7 @@ export default function RestrictionsEau({ telecharger }) {
       </p>
       <p className="small muted">
         <Trans i18nKey="waterLimits.attribution" values={{ licence: ATTRIBUTION.licence }}
-          components={{ site: <Lien href={ATTRIBUTION.url} />, licence: <Lien href={ATTRIBUTION.licenceUrl} /> }} />
+          components={{ site: <ExternalLink href={ATTRIBUTION.url} />, licence: <ExternalLink href={ATTRIBUTION.licenceUrl} /> }} />
       </p>
     </section>
   )

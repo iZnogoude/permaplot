@@ -172,6 +172,9 @@ organisation), *tradition* (not demonstrated) or *mythe* (contradicted).
   names (by their `cle`), the `page` read at the source, and a level of evidence for each
   method. A remedy the source calls undemonstrated is a `tradition`. No mineral pesticides
   (copper, sulphur). A beneficial insect lists the pests it fights (`contre`).
+- **Heat and drought advice**: themes, evidence levels and sources are in
+  `src/data/chaleur.json`; the texts are in the `heat` group of the language files, under the
+  same keys (`cle`).
 - **Watering equipment**: types are in `src/data/materiel.json`. A range is the figure for
   one specific model, in bar, with its `source` (level "fabricant", manufacturer). Names,
   reference models and notes are in the `equipment` group of the language files; a type

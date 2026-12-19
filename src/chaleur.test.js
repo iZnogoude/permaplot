@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import {
-  chargerChaleur, CONSEILS_CHALEUR, THEMES_CHALEUR, LACUNES_CHALEUR, SEUIL_OMBRAGE,
+  chargerChaleur, CONSEILS_CHALEUR, THEMES_CHALEUR, lacunesChaleur, SEUIL_OMBRAGE,
   toleranceDe, conseilsChaleur,
 } from './chaleur.js'
 import { sourceDe } from './catalogue/catalogue.js'
 
-const c = (o = {}) => ({ cle: 'x', theme: 'arrosage', texte: 'Arroser le matin.', niveau: 'reconnu', sources: ['rhs-arrosage'], ...o })
+const c = (o = {}) => ({ cle: 'au-pied', theme: 'arrosage', niveau: 'reconnu', sources: ['rhs-arrosage'], ...o })
 
 describe('conseils chaleur et sécheresse (F1.13, #25)', () => {
   it('livre des conseils pour chaque thème, aucun refusé, chacun avec niveau et sources connues', () => {
@@ -31,13 +31,13 @@ describe('conseils chaleur et sécheresse (F1.13, #25)', () => {
     expect(raisons({ sources: ['inconnue'] })).toContain('source inconnue')
     expect(raisons({ theme: 'lune' })).toContain('thème')
     expect(raisons({ niveau: 'certain' })).toContain('niveau')
-    expect(raisons({ texte: ' ' })).toContain('texte')
+    expect(raisons({ cle: 'sans-texte' })).toContain('texte')
     expect(chargerChaleur({ conseils: [c()] }).conseils).toHaveLength(1)
   })
 
   it('ne garde une tolérance par plante que si chaque valeur est sourcée', () => {
     const r = chargerChaleur({ conseils: [], tolerance: [
-      { plante: 'tomate', valeurs: [{ texte: 'Nouaison réduite.', niveau: 'prouve', source: 'inconnue' }] },
+      { plante: 'tomate', valeurs: [{ cle: 'nouaison-30', niveau: 'prouve', source: 'inconnue' }] },
     ] })
     expect(r.tolerance).toEqual([])
     expect(r.refuses[0].raisons.join()).toContain('source inconnue')
@@ -50,7 +50,7 @@ describe('conseils chaleur et sécheresse (F1.13, #25)', () => {
     expect(toleranceDe('poivron').seuilC).toBeUndefined()
     expect(toleranceDe('poivron').valeurs.length).toBeGreaterThan(0)
     expect(toleranceDe('laitue')).toBeNull()
-    expect(LACUNES_CHALEUR.length).toBeGreaterThan(0)
+    expect(lacunesChaleur().length).toBeGreaterThan(0)
   })
 })
 

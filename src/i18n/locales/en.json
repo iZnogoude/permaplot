@@ -20,7 +20,8 @@
     "openPlan": "Open the plan",
     "yes": "Yes",
     "no": "No",
-    "removedPlant": "Removed plant"
+    "removedPlant": "Removed plant",
+    "credit": "<site>{{name}}</site>, licence: <licence>{{licence}}</licence>."
   },
   "input": {
     "number": "{{label}}: enter a number between {{min}} and {{max}}{{unit}}.",
@@ -652,7 +653,36 @@
     "reminder": "Your last frost date: {{date}} ({{risk}}).",
     "missing": "Last frost date not set: sowing dates cannot be calculated.",
     "enter": "Enter my frost date",
-    "firstOfMonth": "1 {{month}}"
+    "firstOfMonth": "1 {{month}}",
+    "title": "Frost dates",
+    "intro": "The sowing calendar depends on these dates. Enter the ones you see in your own garden, or those of the nearest weather station. The app does not guess them. \"1 year in 5\" means that one year in 5, there is still frost after this date.",
+    "fields": {
+      "mediane": "Last frost, 1 year in 2",
+      "quintile": "Last frost, 1 year in 5",
+      "premiere": "First autumn frost"
+    },
+    "names": {
+      "mediane": "Last frost (1 year in 2)",
+      "quintile": "Last frost (1 year in 5)",
+      "premiere": "First autumn frost"
+    },
+    "day": "Day",
+    "month": "Month",
+    "dayOf": "{{field}}: day",
+    "monthOf": "{{field}}: month",
+    "accepted": "Accepted risk",
+    "keep": {
+      "mediane": "Use the \"1 year in 2\" date",
+      "quintile": "Use the \"1 year in 5\" date (advised for tender plants)"
+    },
+    "save": "Save frost dates",
+    "saved": "Saved. Last frost date used: {{date}}.",
+    "errors": {
+      "incomplete": "{{field}}: choose the day and the month.",
+      "notYearly": "{{field}}: this date does not exist every year.",
+      "missing": "Enter the last frost date for the risk you chose ({{risk}}).",
+      "order": "The \"1 year in 5\" date falls later than the \"1 year in 2\" date: check both dates."
+    }
   },
   "calendar": {
     "title": "Calendar",
@@ -1249,17 +1279,12 @@
     "sent": {
       "title": "<strong>What is sent over the network</strong>, only when you ask for it:",
       "name": "The town name you enter: data.gouv.fr, <code>{{host}}</code>",
-      "code": "The code of the town you choose: VigiEau, <code>{{host}}</code>",
-      "browser": "As for any web page: your IP address and the name of your browser"
+      "code": "The code of the town you choose: VigiEau, <code>{{host}}</code>"
     },
-    "townName": "Town name",
-    "search": "Find the town",
     "show": "Show restrictions in {{town}}",
     "loading": "Request in progress…",
     "sendPosition": "Send the plot location to VigiEau (accurate to about 100 m)",
     "noPosition": "Enter the plot location (Administration › Terrain) to identify the right zone.",
-    "noTown": "No town found. Check the spelling, including accents and hyphens.",
-    "towns": "Towns found",
     "rainwater": "The app does not say whether your stored rainwater is affected: it depends on each order, so read it.",
     "attribution": "<site>Water restrictions: VigiEau, French Ministry for the Ecological Transition</site>, licence: <licence>{{licence}}</licence>.",
     "errors": {
@@ -1268,6 +1293,317 @@
   },
   "network": {
     "status": "The service answered {{status}}.",
-    "unexpected": "{{service}} sent an unexpected answer."
+    "unexpected": "{{service}} sent an unexpected answer.",
+    "refused": "{{service}} refused the request: {{reason}}.",
+    "noReason": "no reason given",
+    "noPosition": "Enter the plot location first (latitude and longitude).",
+    "browser": "As for any web page: your IP address and the name of your browser",
+    "nothingElse": "Nothing else: not the garden name, the plan or the crops.",
+    "recipient": "Recipient: {{service}}, <code>{{host}}</code>",
+    "town": {
+      "name": "Town name",
+      "search": "Find the town",
+      "none": "No town found. Check the spelling, including accents and hyphens.",
+      "list": "Towns found"
+    }
+  },
+  "climate": {
+    "title": "Local climate",
+    "intro": "Frost, rain, evapotranspiration, soil temperature and hot days, estimated from 30 years of weather records for your area: the ERA5 reanalysis (Copernicus) served by Open-Meteo, or measurements from the nearest Météo-France weather station (France only). The sowing calendar depends on the last frost date: the app suggests one, and you keep it or correct it.",
+    "online": "Online analysis (optional)",
+    "allow": "Allow a connection to an online weather service to analyse the local climate",
+    "offByDefault": "Off by default. The app is complete without it: you can enter the frost dates by hand.",
+    "source": "Data source",
+    "openMeteo": "Open-Meteo (reanalysis, grid of about 10 km): default",
+    "meteoFrance": "Nearest Météo-France weather station (measurements, France only)",
+    "department": "Department of the station",
+    "choose": "Choose",
+    "period": "Period analysed",
+    "years": {
+      "30": "30 years (climate normals, advised)",
+      "20": "20 years (recent trend)",
+      "10": "10 years (recent trend)"
+    },
+    "shortPeriod": "Over {{years}} years you see the recent trend, but a single unusual season weighs heavily on the result; and Météo-France does not calculate a \"1 year in 2\" frost date from fewer than {{min}} years with frost. The 30-year period (the length of climate normals) remains the reference.",
+    "run": "Run the analysis",
+    "runAgain": "Run the analysis again",
+    "running": "Analysis in progress…",
+    "downloading": "Downloading and reading {{years}} years of weather data…",
+    "failed": "Analysis failed: {{reason}}",
+    "none": "No analysis saved.",
+    "seasons": "{{start}} to {{end}} ({{seasons}} seasons, July to June)",
+    "sent": {
+      "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Terrain to run the analysis.",
+      "noDepartment": "Choose the department in which to look for the station.",
+      "titleFiles": "<strong>What is sent over the network when you run the analysis</strong> (the file list, then the files of the department):",
+      "title": "<strong>What is sent over the network when you run the analysis</strong> (a single request):",
+      "meteoFrance": "Météo-France (files published on data.gouv.fr)",
+      "department": "The department number: {{department}}. No coordinates: the nearest station is chosen on your device.",
+      "files": "Download of the department's files covering the period (several megabytes)",
+      "position": "Location: latitude {{lat}}, longitude {{lon}}, rounded to 0.1° (about 10 km; the data is no finer than that)",
+      "period": "Period: {{period}}"
+    },
+    "credit": {
+      "open-meteo": "Weather data: Open-Meteo.com, ERA5 reanalysis / Copernicus",
+      "meteo-france": "Weather data: Météo-France, daily basic climatological data (data.gouv.fr)"
+    },
+    "changes": {
+      "open-meteo": "Indicators calculated by Permaplot from the daily data (temperatures, rain, evapotranspiration, soil temperature).",
+      "meteo-france": "Indicators calculated by Permaplot from daily temperatures and rain."
+    },
+    "altitude": {
+      "unknown": "plot altitude not set (Administration › Terrain)",
+      "same": "same altitude as the plot",
+      "higher": "{{metres}} m higher than the plot",
+      "lower": "{{metres}} m lower than the plot"
+    },
+    "station": "<strong>Météo-France weather station: {{name}}</strong> ({{number}}), {{distance}} km from the plot, altitude {{altitude}}: {{gap}}.",
+    "metres": "{{metres}} m",
+    "notPublished": "not published",
+    "stationsLeftOut": "Closer stations left out because their records are incomplete over the period: {{names}}.",
+    "stationCaution": "<strong>A regional estimate, not the truth about your garden.</strong> A station far from the plot or at another altitude can have a very different climate: it is usually colder higher up, and a station in town gets less frost than a garden in the country. Correct the dates if you see something else.",
+    "gridCaution": "<strong>A regional estimate, not the truth about your garden.</strong> These figures come from a grid of about 10 km that smooths out extremes: it often misses the latest frosts. In town, the last frost comes earlier in spring; in a hollow or at the bottom of a valley, it is the opposite. Correct the dates if you see something else.",
+    "results": "Results: regional estimate",
+    "frost": {
+      "title": "Frost",
+      "caption": "Frost dates (frost: minimum temperature of 0 °C or below)",
+      "columns": {
+        "frost": "Frost",
+        "median": "1 year in 2",
+        "quintile": "1 year in 5",
+        "extreme": "Extreme seen",
+        "years": "Years with frost"
+      },
+      "last": "Last spring frost",
+      "first": "First autumn frost",
+      "stillAfter": "still frost after {{date}}",
+      "alreadyBefore": "frost already before {{date}}",
+      "outOf": "{{years}} of {{total}}",
+      "tooFew": "No \"1 year in 2\" or \"1 year in 5\" date with 15 years of frost or fewer: too few years for an estimate (Météo-France rule).",
+      "season": "Frost-free season: {{length}}",
+      "seasonLength": "{{days}} days without frost between the last and the first frost, 1 year in 2 (over {{years}} years)",
+      "perYear": "Days with frost per year: {{days}}",
+      "average": "{{days}} on average"
+    },
+    "notCalculable": "cannot be calculated",
+    "summary": {
+      "period": "Period: {{period}}.",
+      "periodIncomplete": "Period: {{period}}. Incomplete seasons left out: {{incomplete}}.",
+      "grid": "Open-Meteo grid point: latitude {{lat}}, longitude {{lon}}, altitude {{altitude}} m.",
+      "date": "Calculated on {{date}}."
+    },
+    "old": "Rain, evapotranspiration, soil, hot days and trend: run the analysis again to calculate them.",
+    "water": {
+      "title": "Rain and evapotranspiration",
+      "caption": "Rain and reference evapotranspiration (ET0) per month, in mm: 1 year in 2 (median)",
+      "month": "Month",
+      "rain": "Rain",
+      "et0": "ET0",
+      "difference": "Rain − ET0",
+      "noEt0": "The Météo-France files do not give evapotranspiration: only rain is available from this source.",
+      "reading": "A negative difference is the shortfall that watering has to cover that month (for a crop whose Kc is 1); a positive one is what is left to fill the tanks. ET0 follows the FAO-56 method.",
+      "use": "You can use these rain and ET0 figures in Watering › Water needs. A month with a missing day is left out."
+    },
+    "soil": {
+      "notAvailable": "Soil temperature: not available from the Météo-France source (it is not in its files).",
+      "title": "Soil temperature and germination",
+      "empty": "No plant in the catalogue has a germination temperature.",
+      "caption": "Soil temperature: average date when it is warm enough for each plant to germinate",
+      "plant": "Plant",
+      "from": "Germinates from",
+      "best": "Best range from",
+      "reached": "{{temperature}} °C: {{date}}",
+      "years": "{{date}} ({{years}} of {{total}} years)",
+      "already_one": "already reached on 1 January in {{count}} year",
+      "already_other": "already reached on 1 January in {{count}} years",
+      "never_one": "not reached by 30 June in {{count}} year",
+      "never_other": "not reached by 30 June in {{count}} years",
+      "note": "Soil from 0 to 7 cm deep, daily average, from the reanalysis: first day after 1 January when the average of the last 7 days reaches the temperature, averaged over the years. Germination temperatures come from each plant sheet (Administration › Plantes). A thermometer in your own bed is still the best judge."
+    },
+    "hot": {
+      "unknown": "Hot days: cannot be calculated (maximum temperatures are incomplete).",
+      "title": "Hot days",
+      "average": "On average {{days30}} days a year at 30 °C or more, including {{days35}} at 35 °C or more (maximum temperature in the shade, over {{years}} years)."
+    },
+    "trend": {
+      "title": "Trend",
+      "caption": "Trend: the first {{years}} years compared with the last {{years}}",
+      "indicator": "Indicator",
+      "seasons": "Seasons {{range}}",
+      "gap": "Change",
+      "last": "Last spring frost (average date)",
+      "first": "First autumn frost (average date)",
+      "frostDays": "Days with frost per year",
+      "days30": "Days at 30 °C or more per year",
+      "days35": "Days at 35 °C or more per year",
+      "same": "same date",
+      "earlier_one": "{{count}} day earlier",
+      "earlier_other": "{{count}} days earlier",
+      "later_one": "{{count}} day later",
+      "later_other": "{{count}} days later",
+      "note": "Average dates over the years with frost ({{first}} and {{last}} years): a \"1 year in 2\" date needs more than 15 years with frost. A change over a few years can come from a handful of unusual seasons."
+    },
+    "use": {
+      "title": "Frost date of the plot",
+      "proposal": "Suggestion: last frost on {{median}} (1 year in 2) and {{quintile}} (1 year in 5), first autumn frost on {{first}}. The risk you already chose is kept ({{risk}}).",
+      "current": "Current dates: last frost {{median}} (1 year in 2), {{quintile}} (1 year in 5), first frost {{first}}.",
+      "accept": "Use these dates",
+      "correct": "Correct the frost dates",
+      "done": "Frost dates of the plot saved. Last frost date used: {{date}} ({{risk}}).",
+      "none": "No date to suggest: there is no \"1 year in 2\" date for the last spring frost."
+    },
+    "errors": {
+      "department": "Choose the department of the station.",
+      "noStation": "no station in department {{department}} has complete records over the period.",
+      "unexpected": "Open-Meteo sent an unexpected answer.",
+      "noFile": "No daily data file is published for department {{department}}.",
+      "yearMissing": "Météo-France has not yet published the year {{year}} for this department.",
+      "townLetters": "Enter at least {{letters}} letters of the town name.",
+      "noProjection": "No projection is published for this town."
+    }
+  },
+  "projections": {
+    "title": "Projections: very hot days to come (France)",
+    "sentTitle": "<strong>What is sent over the network</strong> (once allowed above):",
+    "sentName": "The town name you enter, then the code of the town you choose. No coordinates.",
+    "loading": "Asking data.gouv.fr…",
+    "unavailable": "Projections not available: {{reason}}",
+    "limit": "At most 20 towns are shown: type more of the name.",
+    "over33": "Projections: days per year above 33 °C in {{town}} ({{department}})",
+    "from32": "Projections: days per year at 32 °C or more in {{town}} ({{department}})",
+    "from35": "Projections: days per year at 35 °C or more in {{town}} ({{department}})",
+    "period": "Period",
+    "low": "Low end of the range",
+    "median": "Median",
+    "high": "High end of the range",
+    "reference": "Reference (1976-2005)",
+    "referenceRecent": "Reference (recent climate)",
+    "horizon": "Around {{year}}",
+    "note": "These are projections, not observations: they follow the French reference warming pathway for adaptation (TRACC). The publisher marks this indicator as \"under review\". Do not compare it directly with the hot days in the records above: the source and the period differ. Obtained on {{date}}.",
+    "credit": "Projections: Météo-France, Climadiag Commune (dataset on the yearly number of very hot days, data.gouv.fr)"
+  },
+  "weather": {
+    "title": "Weather forecast",
+    "intro": "Alerts for the next {{days}} days. They appear on this page only: the app does not send notifications.",
+    "online": "Online forecast (optional)",
+    "allow": "Allow the online forecast and alerts",
+    "offByDefault": "Off by default. The app is complete without them.",
+    "sentTitle": "<strong>What is sent over the network</strong>, each time this page is opened while the box is ticked:",
+    "sentPosition": "Location: latitude {{lat}}, longitude {{lon}}, rounded to 0.1° (about 10 km)",
+    "noPosition": "Plot location not set: enter its latitude and longitude in Administration › Terrain.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "unavailable": "Forecast not available: {{reason}}",
+    "alertsTitle": "Alerts",
+    "obtained": "Forecast obtained on {{date}}.",
+    "outdated": "This forecast is out of date: refresh it.",
+    "noAlert": "No alert for the days in the forecast.",
+    "alerts": {
+      "gel": "Frost: {{day}}, {{value}} °C",
+      "chaleur": "Heat: {{day}}, {{value}} °C",
+      "pluie": "Heavy rain: {{day}}, {{value}} mm"
+    },
+    "threshold": "{{plant}}: threshold of {{temperature}} °C reached",
+    "advice": "See the heat and drought advice",
+    "days": "Days ahead",
+    "day": "Day",
+    "min": "Minimum (°C)",
+    "max": "Maximum (°C)",
+    "rain": "Rain (mm)",
+    "credit": "Forecast: Open-Meteo.com",
+    "thresholds": "Thresholds: frost, minimum temperature of {{frost}} °C or below, as for the local climate; heat, maximum temperature of {{heat}} °C or more, the point from which vegetables need shade (UC Master Gardeners; this is not the official definition of a heatwave); rain, {{rain}} mm or more in a day, the threshold for \"heavy rain\" in mainland France (Météo-France, Climadiag). A forecast can be wrong, and a hollow freezes before the 10 km grid does."
+  },
+  "heat": {
+    "title": "Heat and drought",
+    "intro": "How to protect your garden in very hot weather, each tip with its evidence level and its sources. The heat alerts on the \"Weather forecast\" page lead here.",
+    "themes": {
+      "arrosage": "Watering",
+      "ombrage": "Shade",
+      "paillage": "Mulching",
+      "gestes": "Other tips"
+    },
+    "sources": "Sources:",
+    "noData": "Gap: no sourced data.",
+    "threshold": "Threshold: {{temperature}} °C",
+    "noThreshold": "Gap: no sourced figure for a threshold.",
+    "toleranceTitle": "Heat tolerance by plant",
+    "toleranceHint": "No threshold is shown without a source: a plant with no data is a gap.",
+    "noPlants": "No plants in the catalogue.",
+    "plant": "Plant",
+    "tolerance": "Tolerance",
+    "gapsTitle": "What is still missing",
+    "advice": {
+      "arroser-matin": {
+        "text": "Water early in the morning: it is the best time, when evaporation is lowest. Evening is still possible, but leaves that stay wet all night encourage pests and diseases."
+      },
+      "pas-midi": {
+        "text": "Avoid watering in the heat of the day: much of the water evaporates before it reaches the roots."
+      },
+      "au-pied": {
+        "text": "Water at the base of the plants, not on the leaves: less evaporation and less disease."
+      },
+      "a-fond": {
+        "text": "Water thoroughly and less often: wet the soil to a depth of about 15 cm (the root zone), then let the surface dry before watering again."
+      },
+      "fanee": {
+        "text": "Water a wilted plant as soon as possible, without waiting for the next morning."
+      },
+      "priorites": {
+        "text": "If water is short, keep it for vegetables, soft fruit and recent plantings. Pots dry out fastest. Use stored rainwater first and mains water as a last resort; the RHS keeps grey water for ornamental plants."
+      },
+      "gouttes-brulure": {
+        "text": "\"Water drops in the sun burn leaves\": false on a smooth leaf. Burning only happens on a hairy leaf that holds the drops above its surface. The real reason to avoid watering at midday is evaporation.",
+        "note": "Study read through its abstract and the commentary published in the same journal."
+      },
+      "voile-30-40": {
+        "text": "Put a 30 to 40% shade cloth above the vegetables. A denser cloth (up to 90%) lets through too little light for the plants.",
+        "note": "Outreach article from a university programme; no measured benefit (°C, fruit protected) could be read."
+      },
+      "voile-pose": {
+        "text": "Stretch the cloth over hoops or a frame, above the plants and without touching them (air must circulate), and fix it firmly against the wind. Shade at least the west side of the plants."
+      },
+      "voile-quand": {
+        "text": "Provide shade when it stays at 32 °C or more, or when that is forecast. Above a sustained 32 °C, most plants grow more slowly; above 40 °C, signs of stress multiply."
+      },
+      "pots-ombre": {
+        "text": "Move pots into the shade or onto grass, away from hard, hot surfaces, and group them: water that drains out is not lost and the air stays cooler."
+      },
+      "paillis": {
+        "text": "An organic mulch (at least 5 cm, ideally 7.5 cm) reduces evaporation and limits swings in soil temperature."
+      },
+      "paillis-sol-humide": {
+        "text": "Mulch moist soil, just after watering. Never mulch dry soil: the mulch would slow the rain from soaking in when it returns."
+      },
+      "pas-engrais-taille": {
+        "text": "No fertiliser and no hard pruning during the heat: they trigger young growth that needs even more water."
+      },
+      "reporter-plantations": {
+        "text": "Put off sowing and planting out until milder temperatures return: soil that is too hot can kill young plants, and salads start badly in a drought."
+      },
+      "recolter-tot": {
+        "text": "Harvest early in the morning. When a heatwave is forecast, harvest cool-season vegetables first (lettuce, spinach, coriander, broccoli), as they bolt quickly."
+      },
+      "feuillage": {
+        "text": "Keep enough leaves on the plants to shade the fruit and prevent sunscald. A tomato grown on two or more stems protects its fruit better than one pruned to a single stem."
+      }
+    },
+    "effects": {
+      "nouaison-30": "Around 30 °C, fruit set drops in most varieties.",
+      "pollen-viabilite": "30 and 34 °C for 1 to 4 days reduce pollen viability.",
+      "pollen-nombre": "32 °C by day and 26 °C by night reduce the number and the viability of pollen grains.",
+      "bouton-floral": "The flower bud is sensitive 7 to 15 days before it opens: past heat can make flowers drop one to two weeks later.",
+      "nouaison-limites": "No fruit set at 38 °C; nights of at least 10 to 13 °C are needed for fruit to set.",
+      "chute-fleurs": "Flowers and fruit drop if the heat lasts; no figure for a threshold."
+    },
+    "toleranceNotes": {
+      "tomate": "Measured in greenhouses and growth chambers; the threshold varies with the variety."
+    },
+    "gaps": [
+      "Heat thresholds in figures for vegetables other than tomato (pepper, beans, squashes, salads…).",
+      "Measured benefit of a shade cloth (°C, sunscald avoided): field studies not read (paywalled).",
+      "Measured effect of mulch on soil temperature and evaporation: reviews not read (paywalled).",
+      "No first-rank French source found; the sources are British and American.",
+      "Official heatwave threshold of your French department (Météo-France): will come with the weather forecast."
+    ]
   }
 }

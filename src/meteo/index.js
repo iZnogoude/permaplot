@@ -6,13 +6,13 @@
 import { getSetting, setSetting } from '../db/database.js'
 import { arrondirPosition } from '../climat'
 import SEUILS from '../data/meteo.json'
+import i18n from '../i18n'
 
 export { SEUILS }
 export const HOTE = 'api.open-meteo.com'
 export const JOURS = 7
 
 export const ATTRIBUTION = {
-  texte: 'Prévisions : Open-Meteo.com',
   url: 'https://open-meteo.com/',
   licence: 'CC BY 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
@@ -31,15 +31,15 @@ export function urlPrevisions({ lat, lon }) {
 /** → { jours: [{ date, tmin, tmax, pluie }], obtenuLe } */
 export async function obtenirPrevisions({ position, telecharger = url => fetch(url), maintenant = new Date() }) {
   const arrondie = arrondirPosition(position)
-  if (!arrondie) throw new Error("Renseigner d'abord la position du terrain (latitude et longitude).")
+  if (!arrondie) throw new Error(i18n.t('network.noPosition'))
   const r = await telecharger(urlPrevisions(arrondie))
   const corps = await r.json().catch(() => null)
-  if (corps?.error) throw new Error(`Open-Meteo a refusé la demande : ${corps.reason ?? 'raison non donnée'}.`)
-  if (!r.ok) throw new Error(`Le service a répondu ${r.status}.`)
+  if (corps?.error) throw new Error(i18n.t('network.refused', { service: 'Open-Meteo', reason: corps.reason ?? i18n.t('network.noReason') }))
+  if (!r.ok) throw new Error(i18n.t('network.status', { status: r.status }))
   const temps = corps?.daily?.time
   const series = Object.entries(VARIABLES).map(([nom, champ]) => [champ, corps?.daily?.[nom]])
   if (!Array.isArray(temps) || !temps.length || series.some(([, v]) => !Array.isArray(v) || v.length !== temps.length)) {
-    throw new Error('Open-Meteo a envoyé une réponse inattendue.')
+    throw new Error(i18n.t('network.unexpected', { service: 'Open-Meteo' }))
   }
   return {
     position: arrondie,

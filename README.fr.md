@@ -20,8 +20,9 @@ des cuves d'eau de pluie.
 
 > **L'interface est en cours de traduction en anglais** (*English (beta)* dans le menu des
 > langues) : l'assistant de démarrage, le plan, les écrans de tous les jours (au jardin,
-> calendrier, récoltes, rotation, grainothèque), la création du potager, le diagnostic du sol et
-> l'arrosage sont faits ; les autres écrans et les noms de plantes sont encore en français.
+> calendrier, récoltes, rotation, grainothèque), la création du potager, le diagnostic du sol,
+> l'arrosage, le climat, la météo et la chaleur sont faits ; les autres écrans et les noms de
+> plantes sont encore en français.
 
 > **État : en développement actif.** Votre potager vit dans votre navigateur : vider ses
 > données l'efface. Exportez régulièrement une sauvegarde (*Administration › Sauvegarde*).

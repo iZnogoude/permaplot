@@ -9,11 +9,6 @@ import i18n from './i18n'
 import { formatDate } from './i18n/format'
 import { labels } from './i18n/labels'
 
-export const MOIS = [
-  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
-]
-
 export const RISQUES = labels('frost.risks', ['mediane', 'quintile'])
 
 // Le 29 février est écarté : la date doit exister chaque année
@@ -22,13 +17,14 @@ const JOURS_DU_MOIS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const deux = n => String(n).padStart(2, '0')
 
 // { jour, mois } (textes) → { ok, valeur: 'MM-JJ'|null } ou { ok: false, message }
-function lireJourMois({ jour, mois }, libelle) {
+function lireJourMois({ jour, mois }, champ) {
+  const refus = cle => ({ ok: false, message: i18n.t(`frost.errors.${cle}`, { field: i18n.t(`frost.names.${champ}`) }) })
   if (jour === '' && mois === '') return { ok: true, valeur: null }
   const j = Number(jour)
   const m = Number(mois)
-  if (jour === '' || mois === '') return { ok: false, message: `${libelle} : choisir le jour et le mois.` }
+  if (jour === '' || mois === '') return refus('incomplete')
   if (!Number.isInteger(j) || !Number.isInteger(m) || m < 1 || m > 12 || j < 1 || j > JOURS_DU_MOIS[m - 1]) {
-    return { ok: false, message: `${libelle} : cette date n'existe pas chaque année.` }
+    return refus('notYearly')
   }
   return { ok: true, valeur: `${deux(m)}-${deux(j)}` }
 }
@@ -36,25 +32,18 @@ function lireJourMois({ jour, mois }, libelle) {
 /** Contrôle la saisie : { mediane, quintile, premiere: {jour, mois}, risque }. */
 export function lireGel(saisie) {
   const lues = {}
-  for (const [champ, libelle] of [
-    ['mediane', 'Dernière gelée (1 année sur 2)'],
-    ['quintile', 'Dernière gelée (1 année sur 5)'],
-    ['premiere', "Première gelée d'automne"],
-  ]) {
-    const r = lireJourMois(saisie[champ], libelle)
+  for (const champ of ['mediane', 'quintile', 'premiere']) {
+    const r = lireJourMois(saisie[champ], champ)
     if (!r.ok) return r
     lues[champ] = r.valeur
   }
   const { mediane, quintile, premiere } = lues
   const { risque } = saisie
   if (!lues[risque]) {
-    return { ok: false, message: `Saisir la date de dernière gelée du risque choisi (${RISQUES[risque]}).` }
+    return { ok: false, message: i18n.t('frost.errors.missing', { risk: RISQUES[risque] }) }
   }
   if (mediane && quintile && quintile < mediane) {
-    return {
-      ok: false,
-      message: 'La date « 1 année sur 5 » tombe plus tard que la date « 1 année sur 2 » : vérifier les deux dates.',
-    }
+    return { ok: false, message: i18n.t('frost.errors.order') }
   }
   return { ok: true, valeur: { derniere: { mediane, quintile }, premiere, risque } }
 }

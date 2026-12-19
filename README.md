@@ -20,8 +20,8 @@ watering from rainwater tanks.
 
 > **The interface is being translated into English.** It opens in French: choose *English
 > (beta)* in the language menu. The setup steps, the plan, the everyday screens (in the garden,
-> calendar, harvests, rotation, seeds), garden creation, the soil test and watering are done; the
-> other screens and the plant names are still in French.
+> calendar, harvests, rotation, seeds), garden creation, the soil test, watering, climate, weather
+> and heat are done; the other screens and the plant names are still in French.
 
 > **Status: under active development.** Your garden lives in your browser: clearing the
 > browser's data erases it. Export a backup regularly (*Administration › Sauvegarde*).
