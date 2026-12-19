@@ -68,6 +68,10 @@ Puis ouvrir l'adresse affichée (par défaut `http://localhost:5173/permaplot/`)
 
 Construire la version de production : `npm run build` (résultat dans `dist/`).
 
+## Versions
+
+Ce qui a changé, version par version : [CHANGELOG.md](CHANGELOG.md) (en anglais).
+
 ## Contribuer
 
 Jardinier, développeur ou les deux : commencez par le

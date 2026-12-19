@@ -101,6 +101,15 @@ npm run dev
    `npm run verifier:confidentialite` (privacy) and `npm run verifier:licences` (licences)
    checks. A pull request that fails any of them must not be merged.
 
+## Versions
+
+Versions are numbered 0.X.Y: X for an important step, Y for every other pull request. Each merged
+pull request is one version, listed in [CHANGELOG.md](CHANGELOG.md).
+
+The maintainer chooses the number just before merging, so you don't have to: they add the line to
+the changelog, run `npm version --no-git-tag-version 0.X.Y`, then tag the merge commit `v0.X.Y`.
+`npm test` checks that the changelog and `package.json` agree. The About page shows this number.
+
 ## Tests and lint
 
 ```bash

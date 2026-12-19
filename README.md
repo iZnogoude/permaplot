@@ -83,6 +83,10 @@ src/
 File names and identifiers are in French for historical reasons. The
 [contributing guide](CONTRIBUTING.md#language) has a short glossary.
 
+## Versions
+
+What changed, version by version: [CHANGELOG.md](CHANGELOG.md).
+
 ## Contributing
 
 Gardener, developer or both: start with the [contributing guide](CONTRIBUTING.md). Bugs and
