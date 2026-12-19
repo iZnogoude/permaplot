@@ -1,28 +1,28 @@
 // Chaleur et sécheresse (CDC F1.13, #25) : conseils de protection pendant les fortes
 // chaleurs (arrosage, ombrage, paillage, gestes), chacun avec son niveau de preuve et ses
-// sources, et tolérance à la chaleur par plante. Toutes les valeurs viennent de
-// src/data/chaleur.json. Une plante absente de `tolerance`, ou sans `seuilC`, est une
-// lacune : aucun seuil n'est deviné.
+// sources, et tolérance à la chaleur par plante. Les chiffres, clés et sources viennent de
+// src/data/chaleur.json, les textes du groupe `heat` de src/i18n/locales. Une plante
+// absente de `tolerance`, ou sans `seuilC`, est une lacune : aucun seuil n'est deviné.
 //
 // `conseilsChaleur` est le point d'accroche des alertes canicule de la météo à venir
 // (F2.3) : elle reçoit la température maximale prévue et les plantes cultivées.
 import DONNEES from './data/chaleur.json'
 import SOURCES from './data/sources.json'
+import i18n from './i18n'
 
-export const THEMES_CHALEUR = [
-  { cle: 'arrosage', titre: 'Arrosage' },
-  { cle: 'ombrage', titre: 'Ombrage' },
-  { cle: 'paillage', titre: 'Paillage' },
-  { cle: 'gestes', titre: 'Autres gestes' },
-]
+export const THEMES_CHALEUR = ['arrosage', 'ombrage', 'paillage', 'gestes'].map(cle => ({
+  cle,
+  get titre() { return i18n.t(`heat.themes.${cle}`) },
+}))
 
 const THEMES = new Set(THEMES_CHALEUR.map(t => t.cle))
 const texte = t => typeof t === 'string' && t.trim() !== ''
+const traduit = cle => (i18n.exists(cle) ? i18n.t(cle) : null)
 
 function validerConseil(c, ids, niveaux) {
   const raisons = []
   if (!texte(c?.cle)) raisons.push('identifiant (cle) manquant')
-  if (!texte(c?.texte)) raisons.push('texte manquant')
+  if (!i18n.exists(`heat.advice.${c?.cle}.text`)) raisons.push('texte manquant')
   if (!THEMES.has(c?.theme)) raisons.push(`thème inconnu « ${c?.theme} »`)
   if (!niveaux.has(c?.niveau)) raisons.push(`niveau inconnu « ${c?.niveau} »`)
   if (!Array.isArray(c?.sources) || c.sources.length === 0) raisons.push('conseil sans source')
@@ -35,7 +35,7 @@ function validerTolerance(t, ids, niveaux) {
   if (!texte(t?.plante)) raisons.push('plante manquante')
   if (!Array.isArray(t?.valeurs) || t.valeurs.length === 0) raisons.push('aucune valeur')
   for (const v of t?.valeurs ?? []) {
-    if (!texte(v?.texte)) raisons.push('valeur sans texte')
+    if (!i18n.exists(`heat.effects.${v?.cle}`)) raisons.push('valeur sans texte')
     if (!niveaux.has(v?.niveau)) raisons.push(`niveau inconnu « ${v?.niveau} »`)
     if (!ids.has(v?.source)) raisons.push(`source inconnue « ${v?.source} »`)
   }
@@ -45,6 +45,18 @@ function validerTolerance(t, ids, niveaux) {
   }
   return raisons
 }
+
+// Les textes sont lus dans la langue du moment, à l'affichage
+const conseil = c => ({
+  ...c,
+  get texte() { return i18n.t(`heat.advice.${c.cle}.text`) },
+  get nuance() { return traduit(`heat.advice.${c.cle}.note`) },
+})
+const toleranceLue = t => ({
+  ...t,
+  valeurs: t.valeurs.map(v => ({ ...v, get texte() { return i18n.t(`heat.effects.${v.cle}`) } })),
+  get nuance() { return traduit(`heat.toleranceNotes.${t.plante}`) },
+})
 
 /** Lit le jeu livré : { conseils, tolerance acceptés, refuses: [{ cle, raisons }] }. */
 export function chargerChaleur(donnees = DONNEES, sources = SOURCES) {
@@ -56,12 +68,12 @@ export function chargerChaleur(donnees = DONNEES, sources = SOURCES) {
   for (const c of donnees.conseils ?? []) {
     const raisons = validerConseil(c, ids, niveaux)
     if (raisons.length) refuses.push({ cle: c?.cle ?? null, raisons })
-    else conseils.push(c)
+    else conseils.push(conseil(c))
   }
   for (const t of donnees.tolerance ?? []) {
     const raisons = validerTolerance(t, ids, niveaux)
     if (raisons.length) refuses.push({ cle: t?.plante ?? null, raisons })
-    else tolerance.push(t)
+    else tolerance.push(toleranceLue(t))
   }
   return { conseils, tolerance, refuses }
 }
@@ -69,7 +81,7 @@ export function chargerChaleur(donnees = DONNEES, sources = SOURCES) {
 const charge = chargerChaleur()
 export const CONSEILS_CHALEUR = charge.conseils
 export const TOLERANCE_CHALEUR = charge.tolerance
-export const LACUNES_CHALEUR = DONNEES.lacunes
+export const lacunesChaleur = () => i18n.t('heat.gaps', { returnObjects: true })
 export const SEUIL_OMBRAGE = DONNEES.seuilOmbrage
 
 /** Tolérance sourcée d'une plante du catalogue, ou null (lacune). */

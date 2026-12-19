@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
-import { THEMES_CHALEUR, CONSEILS_CHALEUR, LACUNES_CHALEUR, toleranceDe } from '../../chaleur'
+import { THEMES_CHALEUR, CONSEILS_CHALEUR, lacunesChaleur, toleranceDe } from '../../chaleur'
 import { sourceDe, NIVEAUX } from '../../catalogue/catalogue'
+import { compareText, formatTyped } from '../../i18n/format'
 
 // ─── Chaleur et sécheresse : conseils sourcés et tolérance par plante (F1.13, #25) ───
 
@@ -19,63 +21,63 @@ function Sources({ ids }) {
 }
 
 function Conseil({ c }) {
+  const { t } = useTranslation()
   return (
     <li>
       <Niveau niveau={c.niveau} /> {c.texte}
       {c.nuance && <span className="muted"> {c.nuance}</span>}
-      <br /><span className="small">Sources : <Sources ids={c.sources} /></span>
+      <br /><span className="small">{t('heat.sources')} <Sources ids={c.sources} /></span>
     </li>
   )
 }
 
-function Tolerance({ t }) {
-  if (!t) return <td><span className="muted">Lacune : aucune donnée sourcée.</span></td>
+function Tolerance({ donnees }) {
+  const { t } = useTranslation()
+  if (!donnees) return <td><span className="muted">{t('heat.noData')}</span></td>
   return (
     <td>
-      {t.seuilC
-        ? <p className="small"><strong>Seuil : {t.seuilC.valeur} °C</strong> <Sources ids={[t.seuilC.source]} /></p>
-        : <p className="small muted">Lacune : aucun seuil chiffré sourcé.</p>}
+      {donnees.seuilC
+        ? <p className="small"><strong>{t('heat.threshold', { temperature: formatTyped(donnees.seuilC.valeur) })}</strong> <Sources ids={[donnees.seuilC.source]} /></p>
+        : <p className="small muted">{t('heat.noThreshold')}</p>}
       <ul className="small">
-        {t.valeurs.map(v => <li key={v.texte}><Niveau niveau={v.niveau} /> {v.texte} <Sources ids={[v.source]} /></li>)}
+        {donnees.valeurs.map(v => <li key={v.cle}><Niveau niveau={v.niveau} /> {v.texte} <Sources ids={[v.source]} /></li>)}
       </ul>
-      {t.nuance && <p className="small muted">{t.nuance}</p>}
+      {donnees.nuance && <p className="small muted">{donnees.nuance}</p>}
     </td>
   )
 }
 
 export default function ChaleurPage() {
+  const { t } = useTranslation()
   const plantes = useLiveQuery(() => db.plantes.toArray(), [], [])
-  const visibles = plantes.filter(p => !p.retiree).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  const visibles = plantes.filter(p => !p.retiree).sort((a, b) => compareText(a.nom, b.nom))
   return (
     <div className="calendrier-page page-chaleur">
-      <h2>Chaleur et sécheresse</h2>
-      <p className="muted small">
-        Gestes de protection pendant les fortes chaleurs, chacun avec son niveau de preuve et ses
-        sources. Les alertes de chaleur de la page « Météo à venir » renvoient ici.
-      </p>
+      <h2>{t('heat.title')}</h2>
+      <p className="muted small">{t('heat.intro')}</p>
 
-      {THEMES_CHALEUR.map(t => (
-        <section key={t.cle} aria-labelledby={`chaleur-${t.cle}`}>
-          <h3 id={`chaleur-${t.cle}`}>{t.titre}</h3>
+      {THEMES_CHALEUR.map(theme => (
+        <section key={theme.cle} aria-labelledby={`chaleur-${theme.cle}`}>
+          <h3 id={`chaleur-${theme.cle}`}>{theme.titre}</h3>
           <ul className="conseils-chaleur">
-            {CONSEILS_CHALEUR.filter(c => c.theme === t.cle).map(c => <Conseil key={c.cle} c={c} />)}
+            {CONSEILS_CHALEUR.filter(c => c.theme === theme.cle).map(c => <Conseil key={c.cle} c={c} />)}
           </ul>
         </section>
       ))}
 
       <section aria-labelledby="chaleur-tolerance">
-        <h3 id="chaleur-tolerance">Tolérance à la chaleur par plante</h3>
-        <p className="muted small">Aucun seuil n&apos;est affiché sans source : une plante sans donnée est une lacune.</p>
+        <h3 id="chaleur-tolerance">{t('heat.toleranceTitle')}</h3>
+        <p className="muted small">{t('heat.toleranceHint')}</p>
         {visibles.length === 0
-          ? <p className="panel-empty">Aucune plante dans le catalogue.</p>
+          ? <p className="panel-empty">{t('heat.noPlants')}</p>
           : (
-            <table className="table-chaleur" aria-label="Tolérance à la chaleur par plante">
-              <thead><tr><th scope="col">Plante</th><th scope="col">Tolérance</th></tr></thead>
+            <table className="table-chaleur" aria-label={t('heat.toleranceTitle')}>
+              <thead><tr><th scope="col">{t('heat.plant')}</th><th scope="col">{t('heat.tolerance')}</th></tr></thead>
               <tbody>
                 {visibles.map(p => (
                   <tr key={p.id}>
                     <th scope="row">{p.nom}</th>
-                    <Tolerance t={p.cle && p.origine !== 'jardinier' ? toleranceDe(p.cle) : null} />
+                    <Tolerance donnees={p.cle && p.origine !== 'jardinier' ? toleranceDe(p.cle) : null} />
                   </tr>
                 ))}
               </tbody>
@@ -84,8 +86,8 @@ export default function ChaleurPage() {
       </section>
 
       <section aria-labelledby="chaleur-lacunes">
-        <h3 id="chaleur-lacunes">Ce qui manque encore</h3>
-        <ul className="small">{LACUNES_CHALEUR.map(l => <li key={l}>{l}</li>)}</ul>
+        <h3 id="chaleur-lacunes">{t('heat.gapsTitle')}</h3>
+        <ul className="small">{lacunesChaleur().map(l => <li key={l}>{l}</li>)}</ul>
       </section>
     </div>
   )

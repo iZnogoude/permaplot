@@ -13,7 +13,6 @@ const RESSOURCE = 'cb689d5a-2cb5-4bf7-9585-825f77534da8'
 const ANNEE_REFERENCE = 2005
 
 export const ATTRIBUTION = {
-  texte: 'Projections : Météo-France, Climadiag Commune (jeu « Nombre annuel de jours très chauds », data.gouv.fr)',
   url: 'https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds',
   licence: 'Licence Ouverte 2.0',
   licenceUrl: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
@@ -42,6 +41,6 @@ export function lireProjectionsCommune(reponse) {
     const l = parAnnee.get(annee)
     return { annee, basse: nombre(l.scenario_bas), mediane: nombre(l.valeur), haute: nombre(l.scenario_haut) }
   })
-  if (!horizons.length) throw new Error('Pas de projection publiée pour cette commune.')
+  if (!horizons.length) throw new Error(i18n.t('climate.errors.noProjection'))
   return { reference: nombre(parAnnee.get(ANNEE_REFERENCE)?.valeur), horizons }
 }

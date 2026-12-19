@@ -5,16 +5,15 @@
 // sous abri (°C), RR = hauteur de pluie du jour (mm) ; codes qualité QTN, QTX, QRR : 9 filtrée,
 // 0 protégée, 1 validée, 2 douteuse en cours de vérification. Ni ET0 ni température du sol.
 // Une valeur douteuse compte ici comme manquante. Module interne : passer par index.js.
+import i18n from '../i18n'
 
 export const HOTE = 'meteofrance.s3.sbg.io.cloud.ovh.net'
 const PREFIXE = 'data/synchro_ftp/BASE/QUOT/'
 
 export const ATTRIBUTION = {
-  texte: 'Données météo : Météo-France, données climatologiques de base quotidiennes (data.gouv.fr)',
   url: 'https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes',
   licence: 'Licence Ouverte 2.0',
   licenceUrl: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
-  modifications: 'Indicateurs calculés par Permaplot à partir des températures et de la pluie quotidiennes.',
 }
 
 /** Listage des fichiers d'un département (seule information envoyée : son numéro). */
@@ -33,11 +32,11 @@ export function fichiersDeLaPeriode(xml, departement, periode) {
     .map(m => ({ cle: m[1], m: m[1].match(motif) }))
     .filter(f => f.m)
     .map(({ cle, m }) => ({ cle, de: m[3] ? 0 : Number(m[1]), a: Number(m[3] ?? m[2]) }))
-  if (!fichiers.length) throw new Error(`Aucun fichier de données quotidiennes publié pour le département ${departement}.`)
+  if (!fichiers.length) throw new Error(i18n.t('climate.errors.noFile', { department: departement }))
   const debut = annee(periode.debut)
   const fin = annee(periode.fin)
   for (let a = debut; a <= fin; a++) {
-    if (!fichiers.some(f => f.de <= a && a <= f.a)) throw new Error(`Météo-France ne publie pas encore l'année ${a} pour ce département.`)
+    if (!fichiers.some(f => f.de <= a && a <= f.a)) throw new Error(i18n.t('climate.errors.yearMissing', { year: a }))
   }
   return fichiers
     .filter(f => f.de <= fin && f.a >= debut)

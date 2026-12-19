@@ -20,6 +20,14 @@ export const formatDateTime = date => new Date(date).toLocaleString(locale())
 
 export const monthName = month => formatDate(new Date(2001, month - 1, 15), { month: 'long' })
 
+/** "7 December 2026", from a stored day or a date and time */
+export function formatLongDate(iso) {
+  const date = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso)
+  return date.getDate() === 1
+    ? i18n.t('frost.firstOfMonth', { month: formatDate(date, { month: 'long', year: 'numeric' }) })
+    : formatDate(date, { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 /** A stored day ('YYYY-MM-DD'), with no time zone shift. */
 export const formatDay = iso => formatDate(`${iso}T12:00:00`)
 

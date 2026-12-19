@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { useTranslation, Trans } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
   chercherCommunes, obtenirProjections, enregistrerProjections, lireProjections,
   ATTRIBUTION_PROJECTIONS as A, HOTE_PROJECTIONS, LETTRES_MIN_COMMUNE,
 } from '../../climat'
+import { formatDate, formatTyped } from '../../i18n/format'
+import Credit from '../Credit'
 
 // ─── Projections de jours très chauds, à part de l'historique (F2.5, #29) ─────
 
@@ -11,57 +14,48 @@ import {
 const departement = code => code.slice(0, /^9[78]/.test(code) ? 3 : 2)
 
 // Seuils du « jour très chaud » selon le territoire (fiche du jeu, lue le 2026-12-11).
-function seuil(code) {
+function cleSeuil(code) {
   const d = departement(code)
-  if (['971', '972', '977', '978'].includes(d)) return 'à plus de 33 °C'
-  return d === '987' || d === '988' ? 'à 32 °C ou plus' : 'à 35 °C ou plus'
+  if (['971', '972', '977', '978'].includes(d)) return 'over33'
+  return d === '987' || d === '988' ? 'from32' : 'from35'
 }
 
-const jours = v => (v === null ? '—' : String(v).replace('.', ','))
+const jours = v => (v === null ? '—' : formatTyped(v))
 
 function Resultats({ projections }) {
+  const { t } = useTranslation()
   const { commune, reference, horizons, obtenuLe } = projections
   const hexagone = !/^9[78]/.test(commune.code)
   return (
     <>
       <table className="table-creation table-climat">
-        <caption>Projections : jours {seuil(commune.code)} par an à {commune.nom} ({departement(commune.code)})</caption>
+        <caption>{t(`projections.${cleSeuil(commune.code)}`, { town: commune.nom, department: departement(commune.code) })}</caption>
         <thead>
           <tr>
-            <th scope="col">Période</th>
-            <th scope="col">Fourchette basse</th>
-            <th scope="col">Médiane</th>
-            <th scope="col">Fourchette haute</th>
+            {['period', 'low', 'median', 'high'].map(c => <th key={c} scope="col">{t(`projections.${c}`)}</th>)}
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Référence{hexagone ? ' (1976-2005)' : ' (climat récent)'}</th>
+            <th scope="row">{t(hexagone ? 'projections.reference' : 'projections.referenceRecent')}</th>
             <td>—</td><td>{jours(reference)}</td><td>—</td>
           </tr>
           {horizons.map(h => (
             <tr key={h.annee}>
-              <th scope="row">Horizon {h.annee}</th>
+              <th scope="row">{t('projections.horizon', { year: h.annee })}</th>
               <td>{jours(h.basse)}</td><td>{jours(h.mediane)}</td><td>{jours(h.haute)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="small muted">
-        Ce sont des projections, pas des observations : horizons de la trajectoire de réchauffement de référence
-        pour l&apos;adaptation (TRACC). Le producteur signale cet indicateur « en cours de revue ». Ne le comparez
-        pas directement aux jours chauds de l&apos;historique ci-dessus : la source et la période diffèrent.
-        Obtenu le {new Date(obtenuLe).toLocaleDateString('fr-FR')}.
-      </p>
-      <p className="small muted">
-        <a href={A.url} target="_blank" rel="noopener noreferrer">{A.texte}</a>, licence{' '}
-        <a href={A.licenceUrl} target="_blank" rel="noopener noreferrer">{A.licence}</a>.
-      </p>
+      <p className="small muted">{t('projections.note', { date: formatDate(obtenuLe) })}</p>
+      <p className="small muted"><Credit name={t('projections.credit')} {...A} /></p>
     </>
   )
 }
 
 export default function Projections({ active, telecharger }) {
+  const { t } = useTranslation()
   const gardees = useLiveQuery(lireProjections, [], null)
   const [nom, setNom] = useState('')
   const [communes, setCommunes] = useState(null)
@@ -74,7 +68,7 @@ export default function Projections({ active, telecharger }) {
     try {
       await action()
     } catch (e) {
-      setErreur(`Projections indisponibles : ${e.message}`)
+      setErreur(t('projections.unavailable', { reason: e.message }))
     } finally {
       setEnCours(false)
     }
@@ -93,27 +87,27 @@ export default function Projections({ active, telecharger }) {
 
   return (
     <section aria-labelledby="climat-projections">
-      <h3 id="climat-projections">Projections : jours très chauds à venir</h3>
+      <h3 id="climat-projections">{t('projections.title')}</h3>
       <div className="info-badge small">
-        <p><strong>Ce qui part sur le réseau</strong> (après l&apos;autorisation ci-dessus) :</p>
+        <p><Trans i18nKey="projections.sentTitle" components={{ strong: <strong /> }} /></p>
         <ul>
-          <li>Destinataire : data.gouv.fr, <code>{HOTE_PROJECTIONS}</code></li>
-          <li>Le nom de commune saisi, puis le code de la commune choisie. Aucune coordonnée.</li>
-          <li>Comme pour toute page web : votre adresse IP et le nom de votre navigateur</li>
+          <li><Trans i18nKey="network.recipient" values={{ service: 'data.gouv.fr', host: HOTE_PROJECTIONS }} components={{ code: <code /> }} /></li>
+          <li>{t('projections.sentName')}</li>
+          <li>{t('network.browser')}</li>
         </ul>
       </div>
       <form onSubmit={chercher} className="admin-actions">
         <label className="small">
-          Nom de la commune{' '}
+          {t('network.town.name')}{' '}
           <input type="text" value={nom} onChange={e => setNom(e.target.value)} />
         </label>
-        <button type="submit" className="btn-secondary small" disabled={!possible}>Chercher la commune</button>
+        <button type="submit" className="btn-secondary small" disabled={!possible}>{t('network.town.search')}</button>
       </form>
-      {enCours && <p className="small" role="status">Interrogation de data.gouv.fr…</p>}
+      {enCours && <p className="small" role="status">{t('projections.loading')}</p>}
       {erreur && <p className="field-error" role="alert">{erreur}</p>}
-      {communes?.length === 0 && <p className="small" role="status">Aucune commune trouvée. Vérifiez l&apos;orthographe, accents et traits d&apos;union compris.</p>}
+      {communes?.length === 0 && <p className="small" role="status">{t('network.town.none')}</p>}
       {communes?.length > 0 && (
-        <ul className="admin-actions" aria-label="Communes trouvées">
+        <ul className="admin-actions" aria-label={t('network.town.list')}>
           {communes.map(c => (
             <li key={c.code}>
               <button type="button" className="btn-secondary small" onClick={() => choisir(c)} disabled={!active || enCours}>
@@ -123,7 +117,7 @@ export default function Projections({ active, telecharger }) {
           ))}
         </ul>
       )}
-      {communes?.length === 20 && <p className="small muted">20 communes affichées au plus : précisez le nom.</p>}
+      {communes?.length === 20 && <p className="small muted">{t('projections.limit')}</p>}
       {gardees && <Resultats projections={gardees} />}
     </section>
   )

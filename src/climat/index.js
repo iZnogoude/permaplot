@@ -80,12 +80,12 @@ const indicateurs = jours => ({
 })
 
 async function analyserMeteoFrance({ position, altitude, departement, periode, telecharger }) {
-  if (!DEPARTEMENTS.departements.some(d => d.code === departement)) throw new Error('Choisir le département de la station.')
+  if (!DEPARTEMENTS.departements.some(d => d.code === departement)) throw new Error(i18n.t('climate.errors.department'))
   const liste = await (await obtenir(telecharger, mf.urlListe(departement))).text()
   const flux = []
   for (const url of mf.fichiersDeLaPeriode(liste, departement, periode)) flux.push((await obtenir(telecharger, url)).body)
   const choix = mf.stationLaPlusProche(await mf.lireStations(flux, periode), position)
-  if (!choix) throw new Error(`aucune station du département ${departement} n'a de série complète sur la période.`)
+  if (!choix) throw new Error(i18n.t('climate.errors.noStation', { department: departement }))
   const { station } = choix
   const alt = Number(altitude)
   return {
@@ -112,7 +112,7 @@ export async function analyserClimat({
   periode = periodeParDefaut(), telecharger = url => fetch(url), maintenant = new Date(),
 }) {
   const arrondie = arrondirPosition(position)
-  if (!arrondie) throw new Error("Renseigner d'abord la position du terrain (latitude et longitude).")
+  if (!arrondie) throw new Error(i18n.t('network.noPosition'))
   const exacte = { lat: Number(position.lat), lon: Number(position.lon) }
   const resultat = source === 'meteo-france'
     ? await analyserMeteoFrance({ position: exacte, altitude, departement, periode, telecharger })
@@ -176,7 +176,7 @@ const obtenirJson = async (telecharger, url) => (await obtenir(telecharger, url)
 /** Communes dont le nom contient `nom` : [{ code, nom }] (20 au plus). Seul `nom` part. */
 export async function chercherCommunes(nom, { telecharger = url => fetch(url) } = {}) {
   const cherche = String(nom ?? '').trim()
-  if (cherche.length < LETTRES_MIN_COMMUNE) throw new Error(`Saisir au moins ${LETTRES_MIN_COMMUNE} lettres du nom de la commune.`)
+  if (cherche.length < LETTRES_MIN_COMMUNE) throw new Error(i18n.t('climate.errors.townLetters', { letters: LETTRES_MIN_COMMUNE }))
   return proj.lireCommunes(await obtenirJson(telecharger, proj.urlRechercheCommune(cherche)))
 }
 

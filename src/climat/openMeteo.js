@@ -1,15 +1,14 @@
 // Source Open-Meteo, API historique (réanalyse ERA5 / ERA5-Land, Copernicus ; CC BY 4.0).
 // Documentation lue le 2026-12-07 : https://open-meteo.com/en/docs/historical-weather-api
 // Module interne : passer par src/climat/index.js.
+import i18n from '../i18n'
 
 export const HOTE = 'archive-api.open-meteo.com'
 
 export const ATTRIBUTION = {
-  texte: 'Données météo : Open-Meteo.com, réanalyse ERA5 / Copernicus',
   url: 'https://open-meteo.com/',
   licence: 'CC BY 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-  modifications: 'Indicateurs calculés par Permaplot à partir des données quotidiennes (températures, pluie, évapotranspiration, température du sol).',
 }
 
 // Variables quotidiennes demandées → champ de la série commune aux sources.
@@ -36,11 +35,11 @@ export function urlOpenMeteo({ lat, lon }, { debut, fin }) {
 
 /** Réponse JSON → { cellule, jours: [{ date, tmin, tmax, pluie, et0, sol }] } ; erreur lisible sinon. */
 export function lireReponseOpenMeteo(reponse) {
-  if (reponse?.error) throw new Error(`Open-Meteo a refusé la demande : ${reponse.reason ?? 'raison non donnée'}.`)
+  if (reponse?.error) throw new Error(i18n.t('network.refused', { service: 'Open-Meteo', reason: reponse.reason ?? i18n.t('network.noReason') }))
   const temps = reponse?.daily?.time
   const series = Object.entries(VARIABLES).map(([nom, champ]) => [champ, reponse?.daily?.[nom]])
   if (!Array.isArray(temps) || !temps.length || series.some(([, v]) => !Array.isArray(v) || v.length !== temps.length)) {
-    throw new Error('Open-Meteo a envoyé une réponse inattendue : analyse impossible.')
+    throw new Error(i18n.t('climate.errors.unexpected'))
   }
   return {
     cellule: { lat: reponse.latitude, lon: reponse.longitude, altitude: reponse.elevation },
